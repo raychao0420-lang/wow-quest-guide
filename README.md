@@ -89,12 +89,25 @@
 2. 一次接同一區域的多個任務，完成後在同一路線上交件。
 3. 對任務文字不確定時，先跟著指示箭頭走，再看任務說明。
 
+## 技能與天賦學習位置
+
+新手最常問的是「技能要去哪裡學」。結論是：大多數職業技能不需要找訓練師，會依等級自動學會。
+
+- **技能**：依等級自動學習，不必到職業訓練師處學。Warcraft Wiki 指出，自 5.0.4 版起新技能即自動學習。
+- **職業訓練師**：現在的功能有限，主要是讓 50 級以上角色進入「試煉場」，以及提供少數外觀或小幅功能調整；部分會發職業任務與裝備獎勵。
+- **天賦**：專精可以自由更換，攻略指出只能在休息區更換（7.0.3 版起）。
+- **Midnight 天賦點數**：等級上限提高到 90 後，職業天賦樹多 3 點、英雄天賦樹 3 點、專精天賦樹 4 點。專精天賦樹底部的「頂點天賦」（Apex Talents）於 81 級解鎖。
+
+注意：本文沒有取得各職業訓練師的具體位置，也沒有找到天賦介面的快捷鍵資料。若要知道某個職業的天賦怎麼配，請告訴我職業名稱。
+
 ## 資料來源與查證說明
 
 - 已實際開啟並讀取的頁面：
   - [GameTruth：WoW Leveling Guide 2026](https://www.gametruth.com/guides/world-of-warcraft-leveling-guide-2026-best-routes-heirlooms-and-chromie-time-tips/)（升級路線、時光漫遊、傳家寶、章節順序）
   - [Warcraft Wiki：Midnight campaign](https://warcraft.wiki.gg/wiki/Midnight_campaign)（Midnight 各區等級與前置）
   - [Warcraft Wiki：Eversong Woods](https://warcraft.wiki.gg/wiki/Eversong_Woods)（永歌森林內容）
+  - [Warcraft Wiki：Class trainer](https://warcraft.wiki.gg/wiki/Class_trainer)（技能自動學習、訓練師功能、天賦更換規則）
+- 僅出現在搜尋摘要的來源：[Icy Veins：Midnight 資料片指南](https://www.icy-veins.com/wow/midnight-expansion-guide)、[Blizzard：Midnight 前置更新說明](https://news.blizzard.com/en-us/article/24244455/midnight-pre-expansion-content-update-notes)（Midnight 天賦點數與頂點天賦數字）
 - 僅出現在搜尋摘要、未逐頁開啟的來源：
   - [Wikipedia：World of Warcraft: Midnight](https://en.wikipedia.org/wiki/World_of_Warcraft:_Midnight)（上線時間與等級上限）
   - [Lootstrategist：Midnight 新手指南 2026](https://lootstrategist.com/2026/07/16/wow-midnight-complete-beginner-guide-2026/)
