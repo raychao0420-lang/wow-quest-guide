@@ -536,10 +536,51 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'方向性概略猜測，不是精確座標，請先用遊戲內小地圖確認。'},
       ],
     },
+    westfall: {
+      label:'西部荒野',
+      mapImg:'westfall-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版西部荒野專屬攻略頁（逐字稿讀到的，不是摘要），其餘密道/祕密資訊整理自多個永恆版祕密追蹤站（umbralmarket.com、blazingboost.com、lostwow.com），這幾個站台彼此對同一個祕密的進度描述會互相矛盾（祕密本身就還在被玩家社群破解中），已在各筆caution裡註明矛盾之處。' +
+        '<ul>' +
+          '<li>⚠️<b>地理修正</b>：原本預期西部荒野可能有陸路通往赤脊山或荒蕪之地，查證後確認<b>官方經典版地理上西部荒野只跟艾爾文森林接壤</b>，沒有直接通往赤脊山/荒蕪之地的陸路，這次只放了往艾爾文森林的出入口，避免標錯方向誤導你。</li>' +
+          '<li>這次沒有查到warcrafttavern.com的「New」職業訓練師清單裡有西部荒野的項目（頁面太長只讀了前半段逐字稿+後半段摘要，摘要部分沒有保證完全沒漏，不是100%確定無任何New訓練師）。</li>' +
+          '<li><b>密道／祕密地點是這次的重點</b>（詳見下方「地標／洞穴」分類的幾筆）：有「舒適睡袋」隱藏任務鏈起點（在西部荒野，跨好幾個區域才能完成）、「Alcaz間諜偽裝」祕密鏈的西部荒野線索點（月溪鎮旅店屋頂）、Sanders船長的隱藏寶藏。這些都是永恆版玩家社群還在集體破解中的內容，有些連確切解法都還沒人找到，標出來的是「目前查到的線索/起點」，不是「保證能拿到獎勵的完整攻略」。</li>' +
+          '<li>狗頭人礦坑(Deadmines)副本入口也標出來了，但這張地圖的範圍只到入口，<b>副本內部不在這張野外地區地圖的範圍內</b>。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>Alexston Farmstead（舒適睡袋祕密鏈的起點所在農場）查不到確切座標，只知道是在西部荒野境內，這次沒有放圖釘（怕亂標誤導你），找到實際位置後麻煩截圖告訴我更新。',
+      npcs: [
+        {id:'wf-jansen', name:'Jansen Stead', role:'任務據點：Verna、Farmer Furlbrow（從艾爾文森林過來的第一站農場）', cat:'poi', district:'西部荒野北側', coords:[60,19], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-saldean', name:"Saldean's Farm", role:"任務據點：Salma、Farmer Saldean（含小雞彩蛋任務：買特製飼料餵雞）", cat:'poi', district:'西部荒野北側', coords:[56,31], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-sentinel-tower', name:'哨兵山瞭望塔', role:'任務據點：Gryan Stoutmantle、Scout Riell', cat:'poi', district:'哨兵山（Sentinel Hill）', coords:[56,47], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-sentinel-hill', name:'哨兵山', role:'任務據點：Scout Galiaan', cat:'poi', district:'哨兵山（Sentinel Hill）', coords:[53,52], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-gryphon', name:'哨兵山飛行管理員', role:'交通：飛行點（南側山坡）', cat:'transport', district:'哨兵山南坡', coords:[56,52], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide',
+          caution:'原文只說「南側山坡，大約56,52」，是概略位置不是精確讀數。'},
+        {id:'wf-alba', name:'Alba Fairmoon', role:'任務據點：「有毒土壤」任務鏈起點', cat:'poi', district:'哨兵山（Sentinel Hill）', coords:[52.5,53.0], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-lighthouse', name:'西部荒野燈塔', role:'任務據點：Captain Grayson', cat:'poi', district:'地圖西南海岸', coords:[30,86], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-daggerhills', name:'匕首嶺（Dagger Hills）', role:'任務據點：Grimbooze Thunderbrew', cat:'poi', district:'地圖南側', coords:[45,80], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-furlbrow', name:"Furlbrow's Pumpkin Farm", role:"任務據點：農舍衣櫃裡的懷錶（任務道具），屋內有Benny Blaanco跟一名迪菲亞陷阱師看守", cat:'poi', district:'西部荒野北側', coords:[49.4,19.2], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-deadmines-entrance', name:'狗頭人礦坑（The Deadmines）入口', role:'副本入口：5人地下城，官方經典版等級約15-25（永恆版各攻略站給的建議等級不一致，17-26/18-23/16+都有人講），走進去後是另一張副本地圖，不在這張野外地圖範圍內', cat:'poi', icon:'⛏️', district:'月溪鎮（Moonbrook）南邊', coords:[42,72], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide + 多站交叉比對',
+          caution:'入口本身在月溪鎮南邊的非副本礦坑通道內，走到底才會看到真正傳送進副本的門，這個點位是通道入口不是傳送門本身。'},
+        {id:'wf-deadmines-exit', name:'狗頭人礦坑海岸出口', role:'任務據點：Alba在這裡接應「毀滅狗頭人礦坑」任務', cat:'poi', district:'西南海岸', coords:[38.7,83.7], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide'},
+        {id:'wf-leprithus', name:'Leprithus', role:'稀有怪／任務目標', cat:'poi', district:'匕首嶺附近', coords:[41,29], source:'games.gg/world-of-warcraft/guides/wow-forever-westfall-guide',
+          caution:'原文座標寫「約41,29，匕首嶺附近」，但匕首嶺本身在地圖南側(45,80)，這兩個位置兜不起來，可能是原始頁面標錯其中一個，待實地核對。'},
+        {id:'wf-secret-sleepingbag', name:'「舒適睡袋」隱藏任務鏈起點', role:'密道／祕密：在Alexston Farmstead一輛燒毀的馬車上互動開始，聯盟版本要14級以上，接下來的任務鏈會跑過荒蕪之地、石爪山脈、洛克莫丹、希爾斯布萊德丘陵，最後在希爾斯布萊德/阿拉希交界的索瑞丹城牆(Thoradin\'s Wall)一個隱藏小房間結束，獎勵是可疊加經驗值buff的睡袋', cat:'poi', icon:'🔍', district:'Alexston Farmstead（確切座標查無，整個農場都在西部荒野境內，這次沒有放精確圖釘位置）', coords:[70,45], source:'blazingboost.com/wow-forever-classic/wow-forever-secrets-guide、lostwow.com/ForeverStoneKey.shtml',
+          caution:'這是永恆版玩家社群還在追的隱藏任務鏈（又稱部落版起點在巴倫地區的燒毀塔樓），Alexston Farmstead本身查不到確切座標，這個點位座標是整張地圖裡最不確定的猜測，純粹佔位用，找到真正的燒毀馬車位置後麻煩截圖告訴我校正。完成這條任務鏈還會接到「石頭鑰匙」(Stone Key)祕密鏈，但那條鏈目前整個永恆版社群都還沒破解鎖住什麼，屬於未解之謎。'},
+        {id:'wf-secret-alcaz', name:'「Alcaz間諜偽裝」祕密線索點', role:'密道／祕密：這裡本身不是起點，是Alcaz監獄（杜隆塔爾/塵泥沼澤外海的副本）裡找到的一張紙條上寫的座標，紙條內容是「WF, 43.4, 67.8」，玩家推測WF指西部荒野，這個座標剛好在月溪鎮旅店的屋頂上，要爬上去查看', cat:'poi', icon:'🔍', district:'月溪鎮旅店屋頂', coords:[43.4,67.8], source:'blazingboost.com/wow-forever-classic/wow-forever-secrets-guide',
+          caution:'這條祕密鏈本身已經被社群解開（換取Fractured Insignia信物可在拍賣場買到），爬上月溪鎮旅店屋頂具體要怎麼上去、上面有什麼，來源網站沒有講清楚操作細節，只確認了座標對應位置。'},
+        {id:'wf-moonbrook', name:'月溪鎮（Moonbrook）', role:'迪菲亞兄弟會佔領的城鎮廢墟，狗頭人礦坑入口與多個祕密線索都在這一帶', cat:'poi', district:'西部荒野南側', coords:[44,68], source:'依狗頭人礦坑入口(42,72)位置推算，games.gg原文沒有單獨給月溪鎮本身的座標',
+          caution:'這筆是推算位置，不是來源直接給的數字。'},
+        {id:'wf-route-elwynn', name:'往艾爾文森林（北）', role:'區域出入口：西部荒野→艾爾文森林', cat:'route', district:'地圖北側，Jansen Stead農場往北是從艾爾文森林過來的路口', coords:[60,4],
+          source:'依games.gg文中「Jansen Stead是從艾爾文森林過來的第一站」推算方向，無精確座標',
+          caution:'西部荒野地理上只跟艾爾文森林接壤，沒有陸路直通赤脊山或荒蕪之地——這點已經查證過，之前規劃時的預期是錯的。這筆出入口座標是方向性推估，請先用遊戲內小地圖確認；另外提醒：艾爾文森林那張地圖上標的「往西部荒野」出入口是(15,92)西南角，跟這裡北側(60,4)的x座標對不太起來，兩張圖的方向可能有一邊不準，等你實地走過可以一起校正。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn'];
+  const ZONE_ORDER = ['elwynn','westfall'];
   const ZONE_TODO = [
-    {id:'westfall', label:'西部荒野'},
     {id:'redridge', label:'赤脊山'},
     {id:'duskwood', label:'闇影之松森林'},
   ];
