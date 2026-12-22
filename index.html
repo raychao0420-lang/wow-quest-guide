@@ -843,7 +843,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版梣谷專屬攻略頁（逐字稿讀到的），但該文自己說明「每個任務的資料都取自經典版資料並交叉比對兩個資料庫」，<b>沒有明確聲明已在永恆版實機逐筆驗證</b>，文中提到永恆版的專屬改動只有「月光算圖方式不同」「沒有等級縮放」「沒有飛行坐騎」「新增露營機制」「希雅暮谷(Mount Hyjal)已開放」這幾點，座標信心度跟其他幾張經典版回退資料的地圖差不多，中等。' +
         '<ul>' +
           '<li>⚠️<b>區域名稱查證：「梣谷」是正式名稱，不是「阿斯特蘭岡」</b>——透過WoW Forever繁中官方zone頁面（wowhead.com/forever/tw/zone=331/梣谷）確認。黑海岸那頁先前把Ashenvale自創音譯成「阿斯特蘭岡」是錯的，已經回頭修正黑海岸頁面裡的三處。</li>' +
-          '<li>地理：<b>南接黑海岸（陸路，已確認，對應黑海岸頁面「往梣谷」南側出口）</b>；<b>北經摩珊壁壘(Mor\'shan Rampart，譯名未查證)通往部落方的贊達拉荒野(The Barrens)</b>。來源頁面還列了風剪谷(Stonetalon Mountains)、菲拉斯(Felwood)、荒蕪之地(Desolace)、千針石林(Thousand Needles)、塵泥沼澤(Dustwallow Marsh)、濕地(Wetlands)這幾個「相關區域」，但<b>沒有給任何一個的實際交界座標或路線描述</b>，這次沒有畫出對應圖釘，只在這裡文字記錄等之後查到更多再補。<b>另外來源頁面把「夜色鎮(Duskwood)」也列進相關區域，這點地理上明顯不合理（夜色鎮在東部王國、梣谷在卡林多，隔了一整個大陸），判斷是來源網站自己的分類錯誤或無關連結，這次沒有採用這條。</b></li>' +
+          '<li>地理：<b>南接黑海岸（陸路，已確認，對應黑海岸頁面「往梣谷」南側出口）</b>；<b>北經摩珊壁壘(Mor\'shan Rampart，譯名未查證)通往部落方的贊達拉荒野(The Barrens)</b>。來源頁面還列了石爪山脈(Stonetalon Mountains，2026-12-22翻譯校正：原寫「風剪谷」是錯的，已更正，查證見石爪山脈那頁)、菲拉斯(Felwood)、荒蕪之地(Desolace)、千針石林(Thousand Needles)、塵泥沼澤(Dustwallow Marsh)、濕地(Wetlands)這幾個「相關區域」，但<b>沒有給任何一個的實際交界座標或路線描述</b>，這次沒有畫出對應圖釘，只在這裡文字記錄等之後查到更多再補。<b>另外來源頁面把「夜色鎮(Duskwood)」也列進相關區域，這點地理上明顯不合理（夜色鎮在東部王國、梣谷在卡林多，隔了一整個大陸），判斷是來源網站自己的分類錯誤或無關連結，這次沒有採用這條。</b></li>' +
           '<li>聯盟從東部王國還有一條替代路線：搭船從濕地的米奈希爾港到塵泥沼澤的塞拉摩，再往北走陸路到阿斯特蘭納爾，但塞拉摩/塵泥沼澤這個網站還沒做圖，這次只文字記錄，沒有畫圖釘。</li>' +
           '<li><b>這次誠實查無梣谷境內有任何職業訓練師或裁縫訓練師資料</b>——梣谷是夜精靈的野外林地，不是主城，聯盟的職業訓練設施已經在達納蘇斯那頁收錄過了，這裡沒有重複的服務算正常，不是漏查。</li>' +
           '<li>🔍<b>密道/隱藏機制：這次真的找到一個——Ruuzel</b>。這位NPC不是走路或飛行能直接看到的，官方設計是要玩家在祖拉姆海岸(Zoram Strand)附近的海域「溺水」（潛到角色快淹死的狀態）才會觸發看到她，是遊戲機制上真正符合「密道」定義的彩蛋，不是單純的偏僻座標。</li>' +
@@ -866,8 +866,36 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'ash-secret-ruuzel', name:'Ruuzel（隱藏NPC）', role:'🔍密道：必須在祖拉姆海岸附近海域「溺水」（潛到角色快淹死的狀態）才會觸發看到她，不是單純走路或游泳靠近就能看到，是官方設計的隱藏機制', cat:'poi', icon:'🔍', district:'祖拉姆海岸外海小島', coords:[7.2,13.1], source:'games.gg/world-of-warcraft/guides/wow-forever-ashenvale-leveling-guide（原文明確寫drowning觸發機制）'},
       ],
     },
+    stonetalon: {
+      label:'石爪山脈',
+      mapImg:'stonetalon-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版石爪山脈專屬攻略頁（逐字稿讀到的）。這篇文章明確說明<b>「目前沒有官方宣布的石爪山脈永恆版大改版」，等於沿用經典版原本的任務線跟據點</b>，所以座標信心度跟梣谷那篇差不多（經典版回退資料，中等信心）。' +
+        '<ul>' +
+          '<li>⚠️<b>區域名稱查證：「石爪山脈」是正式名稱</b>——透過wowhead.com/tw/zone=406/石爪山脈這個繁中官方zone頁面確認（網址本身就是這個中文名）。<b>順便抓到並修正梣谷那頁的一個誤譯</b>：梣谷頁callout原本把Stonetalon Mountains寫成「風剪谷」，是錯的，已經改成「石爪山脈」（這個專案目前累計第6個被抓到/自己抓到的誤譯了）。</li>' +
+          '<li>地理：<b>東接梣谷（已確認，對應梣谷頁文字記錄的「風剪谷」提及，座標方向吻合）</b>；北邊有部落方贊達拉荒野入口（Malaka\'jin巨魔營地，約71-74,95）；南邊經「焦黑谷(The Charred Vale，譯名未查證)」接荒蕪之地(Desolace)；部落方另有往千針石林的出口。<b>聯盟方只有往梣谷/東部王國這一條路線，沒有獨立對外路線</b>，跟梣谷/黑海岸那種「單一陸路」的情況類似。</li>' +
+          '<li><b>這次誠實查無石爪山脈境內有任何職業訓練師</b>——這裡是夜精靈野外山地，不是主城，正常；來源頁面也完全沒提到訓練師資料。</li>' +
+          '<li><b>密道/隱藏機制：這次查到一個「The Den」任務區的機關</b>——不是嚴格定義的密道，但算是非顯而易見的玩法：需要從Gatekeeper Kordurus一帶取得三把鑰匙，才能開啟區域內三個隱藏儲物箱（約26,11／28,14／30,16）。跟梣谷的Ruuzel比，這個比較像「任務機關」而非「場景密道」，但一併記錄供參考。<b>除此之外沒有查到其他密道</b>，老實說沒找到。</li>' +
+          '<li>副本入口：<b>這次確認石爪山脈境內沒有地下城入口</b>——來源頁面「下一站」列表列出的都是鄰近區域的地下城（黑喉深窟、剃刀沼澤），不在石爪山脈境內，跟官方經典版的印象一致，不是漏查。</li>' +
+          '<li>飛行點：陣營各自獨立——聯盟方在石爪山脈之巔(Stonetalon Peak)，部落方在日光石營地(Sun Rock Retreat，譯名未查證)，兩邊座標都有查到。</li>' +
+          '<li>⚠️<b>溫德希爾峭壁(Windshear Crag，譯名未查證)、日光石營地、焦黑谷這幾個地名查無官方繁中譯名</b>，這次保留英文原名加註未查證，避免重蹈暮色森林/達克希爾/風剪谷這幾次自創翻譯被抓到的教訓。</li>' +
+          '<li>這次為了不要圖釘太擠，只收錄飛行點／區域出入口／密道／副本相關重點，來源頁面其實還列了更多一般任務NPC跟命名怪，沒有全部收錄，有需要可以再問我查特定任務。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'st-flight-alliance', name:'Teloren', role:'交通：飛行管理員（聯盟方），連結夜精靈飛行網（經阿斯特蘭納爾轉乘鐵爐堡／暴風城）', cat:'transport', icon:'🦅', district:'石爪山脈之巔（Stonetalon Peak）', coords:[36.4,7.2], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide'},
+        {id:'st-keeper', name:'Keeper Albagorm', role:'石爪山脈之巔守護者，任務發布人', cat:'poi', district:'石爪山脈之巔（Stonetalon Peak）', coords:[37,8], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide'},
+        {id:'st-route-ashenvale', name:'往梣谷（東，經塔隆迪普之路）', role:'區域出入口：石爪山脈→梣谷，塔隆迪普之路(Talondeep Path，譯名未查證)是一條通道，聯盟方由此進出', cat:'route', district:'地圖東側邊界', coords:[78,45], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide',
+          caution:'座標是來源頁面給的通道大致位置，不是精確交界線，去之前務必用小地圖確認方向。'},
+        {id:'st-route-barrens', name:'往贊達拉荒野（北，部落方關卡，Malaka\'jin巨魔營地）', role:'區域出入口：石爪山脈→贊達拉荒野(The Barrens)，部落方巨魔營地，這次僅記錄地理資訊方便對照整體地圖，部落內容仍依使用者指示暫緩深入查證', cat:'route', district:'地圖北側', coords:[72.5,95], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide'},
+        {id:'st-windshear', name:'溫德希爾峭壁（Windshear Crag，譯名未查證）前哨', role:'哨站：NPC Kaela Shadowspear／Gaxim Rustfizzle駐守，任務發布點', cat:'poi', district:'地圖東側', coords:[59.5,67], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide'},
+        {id:'st-secret-theden', name:'The Den：三把鑰匙開三個隱藏儲物箱', role:'🔍任務機關：從Gatekeeper Kordurus一帶的敵人取得三把鑰匙，才能開啟區域內三個隱藏儲物箱，不是場景密道但屬於非顯而易見的隱藏內容', cat:'poi', icon:'🔍', district:'The Den任務區（確切範圍查無，座標為概略估計區內一點）', coords:[27,13], source:'games.gg/world-of-warcraft/guides/wow-forever-stonetalon-mountains-guide',
+          caution:'來源頁面只給了三個儲物箱各自的座標（約26,11／28,14／30,16），這裡取中間值概略標示整個The Den區域，實際儲物箱位置請到現場用小地圖個別確認。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
