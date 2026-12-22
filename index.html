@@ -578,10 +578,52 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'西部荒野地理上只跟艾爾文森林接壤，沒有陸路直通赤脊山或荒蕪之地——這點已經查證過，之前規劃時的預期是錯的。這筆出入口座標是方向性推估，請先用遊戲內小地圖確認；另外提醒：艾爾文森林那張地圖上標的「往西部荒野」出入口是(15,92)西南角，跟這裡北側(60,4)的x座標對不太起來，兩張圖的方向可能有一邊不準，等你實地走過可以一起校正。'},
       ],
     },
+    redridge: {
+      label:'赤脊山',
+      mapImg:'redridge-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版赤脊山專屬攻略頁（逐字稿讀到的，不是摘要，信心度較高），地理鄰接關係交叉比對warcraft.wiki.gg的官方經典版資料（標示清楚是「經典版」還是「永恆版新增」）。' +
+        '<ul>' +
+          '<li>這次沒有找到赤脊山專屬的隱藏密道／彩蛋（有查WebSearch「Redridge secret」等關鍵字跟幾個永恆版祕密追蹤站），<b>目前查到的永恆版祕密都不在赤脊山</b>（「舒適睡袋」在西部荒野、另一個隱藏任務在黑石深淵），跟西部荒野不一樣，這座區域目前沒有已知密道，不是漏查，是真的沒找到。</li>' +
+          '<li><b>確認無新增副本</b>：games.gg逐字稿只提到鄰近區域的副本（濕地的挖掘場、暴風城監獄、鐵爐堡的英雄殿），赤脊山本身沒有提到任何副本入口；warcraft.wiki.gg官方資料也寫明「赤脊山沒有地下城、團隊副本或戰場」，只有一個「迷你地下城(micro dungeon)」石衛堡（Stonewatch），不是真正要排隊進去的副本，是開放世界裡的一個小型任務建築，已經收錄在地標分類裡並說明清楚。</li>' +
+          '<li><b>地理鄰接（wiki官方經典版資料）：北接燃燒平原、西南接艾爾文森林與闇影之松森林（經三岔路口Three Corners這個路口銜接）、南接悲傷沼澤</b>——這是經典版的地理資料，是否完全適用永恆版沒有100%驗證，尤其games.gg攻略另外提到「赤脊山的路上有個新岔路通往大河林地(Riverglades)，30幾級開的新區域」，這是永恆版新增內容，但沒有給出岔路的確切座標，只知道大概在「赤脊山的路上」。</li>' +
+          '<li>之前艾爾文森林那張地圖上「往赤脊山（東南）」的出入口猜測(88,88)，跟這次查到的「三岔路口在赤脊山西南角(15.3,71.5)」方向上大致吻合（艾爾文森林東南角對應赤脊山西南角，兩個區域呈對角相鄰），不需要特別修正，但两邊都還是方位推估不是精確校正過的銜接點。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這次沒有warcrafttavern.com標示「New」職業訓練師的資料（沒有查到這個頁面涵蓋赤脊山），如果之後發現有漏查的請截圖告訴我。',
+      npcs: [
+        {id:'rr-inn', name:'Innkeeper Brianna', role:'旅店老闆', cat:'poi', district:'湖木屋村（Lakeshire）', coords:[27.0,44.8], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-townhall', name:'Magistrate Solomon', role:'任務據點：湖木屋村鎮公所', cat:'poi', district:'湖木屋村（Lakeshire）', coords:[30.0,44.5], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-flight', name:'Ariena Stormfeather', role:'交通：飛行管理員（橋南側）', cat:'transport', district:'湖木屋村橋南側', coords:[30.6,59.4], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-threecorners', name:'三岔路口（Three Corners）＋Guard Parker', role:'地標：往艾爾文森林／闇影之松森林的路口交會處，新增了一個商店「Azeroth Commerce Authority」，用「商人favor」這種永恆版新貨幣交易', cat:'poi', district:'地圖西南角', coords:[15.3,71.5], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains + warcraft.wiki.gg/wiki/Redridge'},
+        {id:'rr-stonewatch1', name:"Tharil'zun", role:'任務據點：石衛堡（Stonewatch Keep）迷你地下城——不是要排隊的副本，是開放世界裡的小型任務建築，官方wiki稱為micro dungeon', cat:'poi', district:'石衛堡（Stonewatch Keep）', coords:[69.5,59.4], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-stonewatch2', name:"Gath'Ilzogg", role:'任務據點：石衛堡（Stonewatch Keep）迷你地下城', cat:'poi', district:'石衛堡（Stonewatch Keep）', coords:[69.6,55.8], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-keeshan', name:'Keeshan（黑石洞穴）', role:'任務據點：被黑石獸人囚禁的人類英雄，知名任務鏈起點之一', cat:'poi', district:'地圖北側洞穴', coords:[28.4,12.6], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains',
+          caution:'這個「黑石洞穴」只是沿用黑石山系的地名命名，跟真正的黑石深淵(Blackrock Depths)副本是不同地方，不要搞混，這裡沒有副本傳送門。'},
+        {id:'rr-blackrockchamp', name:'Blackrock Champions', role:'守衛Keeshan的黑石獸人精英', cat:'poi', district:'地圖北側洞穴附近', coords:[29.6,11.5], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-rohh', name:'Rohh the Silent', role:'稀有怪（潛行型，約26級）', cat:'poi', district:'地圖東南側', coords:[75.5,39.6], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-kazon', name:'Kazon', role:'稀有怪', cat:'poi', district:'地圖北側', coords:[34.9,8.3], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-boulderheart', name:'Boulderheart', role:'稀有怪', cat:'poi', district:'地圖東側', coords:[88.9,66.8], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-sunkenchest', name:'Sunken Chest', role:'任務據點：伊佛斯提湖（Lake Everstill）水底寶箱', cat:'poi', district:'伊佛斯提湖', coords:[41.5,54.7], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains'},
+        {id:'rr-murloc', name:'murloc聚集地', role:'任務據點：伊佛斯提湖岸邊', cat:'poi', district:'伊佛斯提湖岸邊', coords:[56,52], source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains',
+          caution:'原文只給概略位置「56,52一帶」，不是精確單點。'},
+        {id:'rr-digsite', name:'湖脊公路考古挖掘點（Lakeridge Highway）', role:'任務據點：探險者協會考古任務', cat:'poi', district:'地圖中段公路旁', coords:[39,68], source:'warcraft.wiki.gg/wiki/Redridge（官方經典版資料，永恆版是否相同未驗證）'},
+        {id:'rr-route-elwynnduskwood', name:'往艾爾文森林／闇影之松森林（西南）', role:'區域出入口：經三岔路口(Three Corners)銜接，同一個路口通兩個方向', cat:'route', district:'地圖西南角，即Three Corners所在位置', coords:[15.3,71.5],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains + warcraft.wiki.gg（wiki確認Three Corners同時銜接艾爾文森林與闇影之松森林）',
+          caution:'這是整張圖裡信心度較高的一筆出入口座標（有逐字稿座標，不是純方位猜測），但要留意這個路口同時通往兩個不同區域，實際路標請到現場確認走哪條岔路對。'},
+        {id:'rr-route-burningsteppes', name:'往燃燒平原（北）', role:'區域出入口：赤脊山→燃燒平原（部落勢力範圍，官方版30-60級高階區域）', cat:'route', district:'地圖北側（推測，查無精確座標）', coords:[70,5],
+          source:'warcraft.wiki.gg官方經典版地理資料（北接燃燒平原），永恆版是否完全相同的連接方式未驗證',
+          caution:'純方位推估，不是精確座標；而且燃燒平原是偏向部落/高危險區域，暫緩規劃（部落內容目前整個暫緩），這筆先放著當地理參考用。'},
+        {id:'rr-route-riverglades', name:'往大河林地（Riverglades，永恆版新區域）', role:'區域出入口：赤脊山公路上一個新岔路，開放等級約30幾級', cat:'route', district:'赤脊山公路沿線（確切位置查無，只知道在「赤脊山的路上」）', coords:[55,30],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-redridge-mountains（文中提到這個岔路但沒給座標）',
+          caution:'這是永恆版新增的內容，原文完全沒給座標，這個點位純粹是在地圖中段隨意佔位，真正岔路口在哪完全不知道，務必當作「某處有這條路」而不是「就是這一點」，找到後麻煩截圖告訴我。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge'];
   const ZONE_TODO = [
-    {id:'redridge', label:'赤脊山'},
     {id:'duskwood', label:'闇影之松森林'},
   ];
 
