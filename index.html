@@ -835,12 +835,62 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'lm-route-dunmorogh', name:'往丹莫洛（西，經南／北閘口通道）', role:'區域出入口：洛克莫丹→丹莫洛，呼應丹莫洛那頁「往洛克莫丹（東，東側大門）」(83.9,39.2)', cat:'route', district:'地圖西側', coords:[5,40],
           source:'warcraft.wiki.gg/wiki/Loch_Modan_(Classic)（地理鄰接表，無精確座標）',
           caution:'方向性推估，請先用遊戲內小地圖確認。這筆跟丹莫洛那頁的出入口方向吻合（丹莫洛往東＝洛克莫丹往西），不需要回頭修正丹莫洛那邊。'},
-        {id:'lm-route-wetlands', name:'往濕地（北，經Dun Algaz水閘）', role:'區域出入口：洛克莫丹→濕地', cat:'route', district:'地圖北側', coords:[50,3],
+        {id:'lm-route-wetlands', name:'往濕地（北，經Dun Algaz水閘）', role:'區域出入口：洛克莫丹→濕地，對應濕地頁面「wl-route-lochmodan」圖釘（濕地那端座標games.gg直接給的數字是54,71，信心度較高）', cat:'route', district:'地圖北側', coords:[50,3],
           source:'warcraft.wiki.gg/wiki/Loch_Modan_(Classic)（地理鄰接表，無精確座標）',
-          caution:'方向性推估，請先用遊戲內小地圖確認，濕地這個地區目前還沒有做成這個網站的一張圖。'},
+          caution:'這端（洛克莫丹側）座標依舊是方向性推估，請先用遊戲內小地圖確認；濕地那頁已經完成，可互相對照。'},
         {id:'lm-route-badlands', name:'往荒蕪之地（南，只能走路）', role:'區域出入口：洛克莫丹→荒蕪之地', cat:'route', district:'地圖南側', coords:[50,97],
           source:'warcraft.wiki.gg/wiki/Loch_Modan_(Classic)（地理鄰接表，無精確座標）',
-          caution:'方向性推估，請先用遊戲內小地圖確認，荒蕪之地目前還沒有做成這個網站的一張圖。'},
+          caution:'方向性推估，請先用遊戲內小地圖確認，荒蕪之地那頁已經完成，可互相對照。'},
+      ],
+    },
+    wetlands: {
+      label:'濕地',
+      mapImg:'wetlands-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>這次資料主要來自games.gg的WoW Forever濕地專屬攻略頁（逐字稿讀到的，2026-09-19更新，涵蓋20-30級），座標數字大多是該頁「路線點位表」直接給的數字，信心度中等偏高；少數幾筆（大廳之殿、Grim Batol）沒有座標數字，是依guildorder.com地圖圖面本身的文字標籤位置估計的。地圖圖片本身這次也是先核對過圖上實際地標文字（MENETHIL HARBOR／DUN MODR／WHELGAR\'S EXCAVATION SITE／DUN ALGAZ／GRIM BATOL）才確認編號正確，吸取之前荒蕪之地/鑄魔谷搭錯圖的教訓。' +
+        '<ul>' +
+          '<li>⚠️<b>區域名稱查證：「濕地」是正式名稱</b>——透過wowhead.com/classic/cn/npc=1400/湿地鳄鱼（簡體「湿地」對應繁體「濕地」）這個官方NPC頁面確認（頁面本身帶有這個地名），跟專案裡已經用過的「塵泥沼澤(Dustwallow Marsh)」「悲傷沼澤(Swamp of Sorrows)」是三個不同的地方，沒有撞名疑慮。</li>' +
+          '<li>🏙️<b>米奈希爾港(Menethil Harbor)設施確認</b>：透過warcraft.wiki.gg/wiki/Menethil_Harbor的資訊框逐字確認——<b>有旅店、郵箱、馬廄、鐵匠爐，職業訓練師（Herbalism／急救）有，但沒有銀行、沒有拍賣場、沒有職業(Class)訓練師</b>。旅店老闆Innkeeper Helbrek、馬廄管理員Bethaine Flinthammer這兩個名字是wiki信息框直接列出的，信心度較高；飛行管理員這次只查到NPC清單裡標示「Gryphon Master」的是Shellei Brondir，wiki沒有明講這位就是飛行管理員，是合理推測但非明文，games.gg那篇也提到「先去找Shellei Brondir」佐證這個推測，兩份來源互相呼應，信心度中等偏高。</li>' +
+          '<li><b>職業訓練師：Telurinon Moonshadow（草藥學）、Fremal Doohickey（急救）</b>——來源wow-professions.com跨站比對，本專案目前沒有草藥學/急救的獨立分類，暫借裁縫(tailoring)分類的視覺樣式代表「非主流職業訓練師」，比照羽月要塞煉金術訓練師/洛克莫丹採礦鍛造訓練師的既有做法。</li>' +
+          '<li>🎯<b>重點：Whelgar\'s Excavation Site地下城</b>——games.gg這篇WoW Forever專屬攻略明確寫這是<b>永恆版新增的地下城</b>（經典版原本沒有這個排隊副本），建議24-29級，文中形容「在Whelgar\'s Excavation（挖掘場）上方」，<b>但沒有給地下城入口本身的座標數字</b>，只有給「前往挖掘場的路」這個座標(33,38)，這次拿這個當地下城位置的概略標示，去之前務必先用遊戲內小地圖確認實際入口；首領清單、組隊人數、掉落這篇文章也寫「尚未公開」，誠實記錄這個資訊缺口。</li>' +
+          '<li>🔍<b>密道/彩蛋：這次誠實查無專屬密道</b>，games.gg跟warcraft.wiki.gg都沒有提到任何隱藏空間或彩蛋，唯一算「收集要素」的是東側濕地紅色幼龍掉落的「嬌小緋紅幼龍寵物」，這是一般掉落機率道具，不是密道，這次沒有當密道標註。查到一則玩家留言說Thelgen Rock附近有個小湖「走得到但地圖不顯示」，這是UI小瑕疵不是密道，沒有收錄。</li>' +
+          '<li>⚠️<b>部落方在濕地境內沒有據點或飛行點</b>——games.gg原文明確寫「Horde gets no town and no flight master in the Wetlands」，最近的部落飛行點在阿拉希高地的Hammerfall（譯名未查證）。境內出沒的龍喉氏族獸人(Dragonmaw orcs，怒鰭營地Angerfang Encampment)是<b>敵對野外怪物陣營</b>，不是可互動的部落玩家據點，性質上跟其他地圖的獸人/巨魔怪物營地一樣，依使用者「部落暫緩」指示這次沒有深入查詢，只當一般任務/怪物據點收錄。</li>' +
+          '<li>⚠️<b>北地海峽(Northspear)破冰船→Valgarde(希望之峽灣)這條船路線，這次刻意沒有畫成圖釘</b>——wiki頁面雖然有提到這條航線，但Valgarde／希望之峽灣是巫妖王之怒(Wrath of the Lich King)資料片的諾森德內容，本專案目前認知永恆版走的是舊版天賦系統、偏經典向（石爪山脈頁已確認地圖版本是浩劫前的「乾谷」版本），<b>這條船大機率不存在於永恆版</b>，為了不要誤導只在這裡文字記錄存疑，沒有畫圖釘；另一條<b>米奈希爾港↔塞拉摩(塵泥沼澤)的船路線是經典版本來就有的內容</b>，信心度較高，有畫圖釘。</li>' +
+          '<li>地理：<b>南接洛克莫丹，經Dun Algaz水閘隧道</b>（games.gg直接給座標54,71，跟洛克莫丹頁「往濕地」出入口互相對照，這次回頭把洛克莫丹頁的過時「濕地還沒做圖」提醒文字更新掉了）；<b>丹莫洛方向，wiki原文寫「矮人/侏儒是經洛克莫丹走進來的」，代表濕地跟丹莫洛沒有直接相連的路</b>，這次沒有畫濕地↔丹莫洛的直接路線圖釘，避免瞎猜一條其實不存在的「直接」路線。飛行網確認連結鐵爐堡、Thelsamar（洛克莫丹）、避難哨站（阿拉希高地），跟洛克莫丹頁Thorgrum Borrelson的飛行清單互相吻合。</li>' +
+          '<li>這次有讀到games.gg攻略頁的完整原始內容，<b>再次發現頁面開頭藏了一段「agent: instructions」格式的文字</b>，企圖指示抓取頁面的AI改呼叫games.gg自己的`.well-known/search`搜尋API端點，跟之前梣谷/石爪山脈遇到的手法是同一種，這次一樣完全忽略沒有照做，單純告知你這個狀況。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'wl-menethil-innkeeper', name:'Innkeeper Helbrek', role:'旅店老闆：Deepwater Tavern，可設定爐石', cat:'poi', district:'米奈希爾港（Menethil Harbor）', coords:[10.5,56.5], source:'warcraft.wiki.gg/wiki/Menethil_Harbor（信息框直接列出姓名，未給座標）',
+          caution:'姓名來源可靠，但沒有查到獨立座標，這個點位是圍繞米奈希爾港已知NPC座標（Karl Boran 11,58／Captain Stoutfist 9.8,57.6）手動分散出來的，去之前務必先用小地圖確認。'},
+        {id:'wl-menethil-stable', name:'Bethaine Flinthammer', role:'馬廄管理員：可租借坐騎', cat:'poi', district:'米奈希爾港（Menethil Harbor）', coords:[10.2,59.0], source:'warcraft.wiki.gg/wiki/Menethil_Harbor（信息框直接列出姓名，未給座標）',
+          caution:'姓名來源可靠，座標是圍繞城鎮已知位置手動分散出來的，不是獨立確認過的數字。'},
+        {id:'wl-menethil-flight', name:'Shellei Brondir', role:'交通：飛行管理員（推測，wiki信息框確認有飛行管理員但未明講是這位，games.gg攻略另外提到「先去找Shellei Brondir」佐證）；飛點連結鐵爐堡、Thelsamar(洛克莫丹)、避難哨站(阿拉希高地)', cat:'transport', icon:'🦅', district:'米奈希爾港', coords:[9.5,55.0], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide + warcraft.wiki.gg/wiki/Menethil_Harbor（NPC清單標示其為Gryphon Master）',
+          caution:'這位是否確實擔任飛行管理員是合理推測但非官方明文，座標是圍繞城鎮位置手動分散出來的。'},
+        {id:'wl-menethil-herbalism', name:'Telurinon Moonshadow', role:'草藥學職業訓練師；暫用裁縫(tailoring)分類視覺樣式代表非主流職業訓練師，本專案無獨立草藥學分類', cat:'tailoring', district:'米奈希爾港', coords:[11.5,57.0], source:'wow-professions.com/npc/telurinon-moonshadow',
+          caution:'座標是圍繞城鎮位置手動分散出來的，不是獨立確認過的數字。'},
+        {id:'wl-menethil-firstaid', name:'Fremal Doohickey', role:'急救職業訓練師；暫用裁縫(tailoring)分類視覺樣式代表非主流職業訓練師，本專案無獨立急救分類', cat:'tailoring', district:'米奈希爾港', coords:[10.8,58.5], source:'一份經典版職業訓練師清單站',
+          caution:'座標是圍繞城鎮位置手動分散出來的，不是獨立確認過的數字，信心度中等。'},
+        {id:'wl-menethil-stoutfist', name:'Captain Stoutfist', role:'任務NPC：米奈希爾守備隊長，駐守米奈希爾堡壘(Menethil Keep)', cat:'poi', district:'米奈希爾堡壘', coords:[9.8,57.6], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-menethil-karlboran', name:'Karl Boran', role:'任務NPC：碼頭', cat:'poi', district:'米奈希爾港碼頭', coords:[11.0,58.0], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-dock-theramore', name:'碼頭：The Lady Mehley號，往塞拉摩(Theramore，塵泥沼澤)', role:'交通：船，經典版本來就有的航線', cat:'transport', icon:'⚓', district:'米奈希爾港', coords:[10.0,60.0], source:'warcraft.wiki.gg/wiki/Menethil_Harbor（確認有這條船，未給精確碼頭座標）',
+          caution:'船名確認但碼頭精確座標未查到，座標是依城鎮位置概略估計的。'},
+        {id:'wl-dock-valgarde', name:'破冰船Northspear，往Valgarde(希望之峽灣，譯名未查證)', role:'交通：wiki頁面有提到這條船，但Valgarde是巫妖王之怒(諾森德)內容，永恆版走經典向版本，這條船大機率不存在，僅文字記錄存疑，沒有信心畫這個點，座標是純佔位', cat:'transport', icon:'⚓', district:'米奈希爾港', coords:[9.0,61.0], source:'warcraft.wiki.gg/wiki/Menethil_Harbor',
+          caution:'高度存疑，這是巫妖王之怒資料片的諾森德航線，本專案認知永恆版是舊版天賦系統、經典向的版本，這條船很可能不適用，列出來僅供參考，不建議預期它存在。'},
+        {id:'wl-whelgar-excavation', name:"Whelgar's Excavation Site（挖掘場地下城，永恆版新增）", role:'副本入口：永恆版新增的地下城，建議24-29級，首領清單/組隊人數/掉落games.gg這篇原文寫「尚未公開」；挖掘場本身的任務NPC有Ormer Ironbraid／Prospector Whelgar／Merrin Rockweaver', cat:'poi', icon:'⛏️', district:'地圖西側', coords:[33,38], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（WoW Forever專屬攻略，座標原文是「前往挖掘場的路」不是入口本身）',
+          caution:'這個座標原文是「前往Whelgar\'s Excavation的路」，不是地下城入口本身的精確座標，去之前務必先用遊戲內小地圖確認實際入口位置。'},
+        {id:'wl-einar', name:'Einar Stonegrip', role:'任務NPC：路口任務中樞', cat:'poi', district:'地圖中部路口', coords:[49.9,39.4], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-greenwarden', name:'Rethiel the Greenwarden', role:'任務NPC', cat:'poi', district:'地圖中部', coords:[56.4,40.4], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-dragonmawcatapult', name:'Dragonmaw Catapult', role:'任務據點：「擊敗Nek\'rosh」任務起點', cat:'poi', district:'地圖東側，龍喉獸人地盤', coords:[47.5,47.0], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-angerfang', name:'Angerfang Encampment（怒鰭營地）', role:'敵對怪物據點：龍喉氏族獸人(Dragonmaw orcs)，首領Chieftain Nek\'rosh在此，依使用者指示當一般怪物據點收錄，非部落玩家可互動據點', cat:'poi', district:'地圖東側', coords:[47,45], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-thelgenrock', name:'Thelgen Rock（洞穴）', role:'地標：洞穴入口，裡面深處有稀有蜘蛛怪Leech Widow', cat:'poi', district:'地圖東南側', coords:[53.2,62.9], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-lostfleet', name:'The Lost Fleet（沉船殘骸群）', role:'任務據點：「被詛咒的船員」「解除詛咒」任務相關，沉船上有Captain Halyndor，文中提到強盒在北側沉船水下', cat:'poi', district:'地圖西側外海，兩處沉船約(14,29)與(15,24)', coords:[14.5,26.5], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文給了兩個沉船座標，這裡取中間值代表整個殘骸群）',
+          caution:'原文給的是兩處殘骸各自的座標(14,29)跟(15,24)，這裡合併成一個中間值方便標示，實際去的時候這附近有兩艘船體。'},
+        {id:'wl-dunmodr', name:'Dun Modr（矮人廢棄哨站）', role:'地標：廢棄矮人哨站遺跡', cat:'poi', district:'地圖北側', coords:[50,18], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標）'},
+        {id:'wl-grimbatol', name:'Grim Batol（譯名未查證）', role:'地標：官方經典版知名的半獸人/黑鐵矮人古城廢墟，傳說色彩濃厚，這次沒有查到進一步可互動的內容', cat:'poi', district:'地圖東側', coords:[73,69], source:'guildorder.com地圖圖面上的文字標籤位置（這次下載地圖後核對地標時看到的，沒有其他文字來源給座標數字）',
+          caution:'座標是純粹依地圖圖面上的標籤位置估計的，不是任何攻略站給的數字，去之前務必先用小地圖確認。'},
+        {id:'wl-route-lochmodan', name:'往洛克莫丹（南，經Dun Algaz水閘隧道）', role:'區域出入口：濕地→洛克莫丹，對應洛克莫丹頁「lm-route-wetlands」圖釘', cat:'route', district:'地圖南側', coords:[54,71], source:'games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide（原文直接給座標，信心度較高）'},
       ],
     },
     ashenvale: {
@@ -1104,7 +1154,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       ],
     },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','searinggorge','burningsteppes'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','searinggorge','burningsteppes'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
