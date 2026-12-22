@@ -988,8 +988,34 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'座標是依「東側邊界」這個方向描述概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認。'},
       ],
     },
+    thousandneedles: {
+      label:'千針石林',
+      mapImg:'thousandneedles-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>這次資料來源跟菲拉斯/荒蕪之地那幾頁差不多，大多是WebSearch摘要跨站交叉比對，少數地標座標是從地圖圖面本身的標籤位置估計的，整體信心度中等偏低。' +
+        '<ul>' +
+          '<li>⚠️<b>區域名稱查證：「千針石林」是正式名稱</b>——透過wowhead.com/forever/tw/npc=5523/群居科多獸這個WoW Forever專屬繁中NPC頁面確認（頁面明確標示這隻怪物出沒地點是「千針石林」），這是目前少數幾個有「forever/tw」專屬網址可查證的例子，信心度較高。菲拉斯頁原本就正確使用「千針石林」，這次沒有發現需要修正的既有誤譯。</li>' +
+          '<li>🗺️<b>重要地理版本確認：這個伺服器的千針石林是「乾谷」版本，不是浩劫(Cataclysm)之後被淹沒的「閃光深潭」版本</b>——下載guildorder.com的地圖圖片後直接看到圖上標示「THE GREAT LIFT」「FREEWIND POST」「THE SHIMMERING FLATS」這些乾谷地名跟地形，不是被水淹沒的湖泊樣貌，可以直接從地圖本身確認，不是文字描述的間接推測。這點呼應本專案之前對永恆版「走舊版天賦系統、偏經典向」的認知，地圖版本也是舊版的。</li>' +
+          '<li>部落據點：<b>自由風哨站(Freewind Post)</b>，部落方（牛頭人）主要據點，也是全區唯一的飛行點。座標依wiki地圖模板的圖示位置(約46,50)，跟這次下載的地圖圖面上該圖示的大致位置互相吻合，交叉比對過，但<b>不是遊戲內實測座標</b>，信心度中等。依使用者「部落暫緩」指示，這次沒有深入查詢站內NPC清單。</li>' +
+          '<li>地標：<b>大升降機(The Great Lift，譯名未查證)</b>，北側通往貧瘠之地的主要通道，部落方從貧瘠之地的陶拉祖營地(Camp Taurajo)南下會先到這裡再搭電梯下降到千針石林，座標是依地圖圖面標籤位置概略估計。<b>沒有查到聯盟方在千針石林境內有任何據點或飛行點</b>——查到的資料顯示聯盟方是搭飛行直接到塔納利斯的加基森(Gadgetzan)，再從加基森方向進出，千針石林本身是部落方單邊基礎設施，誠實記錄這個不對稱狀況，不是漏查。</li>' +
+          '<li>🔍<b>密道/隱藏機制：這次認真查過，沒有查到千針石林境內任何已知的密道或隱藏彩蛋</b>，跟梣谷(Ruuzel)、石爪山脈(The Den)、厄運之槌(Lariss Pavilion)不一樣，誠實回報沒找到，不是省略不查。</li>' +
+          '<li><b>境內沒有地下城入口</b>——瑪拉頓(Maraudon)的入口其實在淒涼之地境內（已在淒涼之地頁標示），不是千針石林；剃刀沼澤(Razorfen Downs)等地城在貧瘠之地（部落暫緩，尚未建頁），千針石林本身沒有獨立的地下城，不是漏查。</li>' +
+          '<li>地理：<b>西接菲拉斯</b>（已在菲拉斯頁確認是陸路，與Thalanaar/Camp Mojache交界處對應）；<b>北接貧瘠之地</b>（陸路，經大升降機）；<b>東南接塔納利斯(Tanaris)</b>，查到的資料說「可步行或部落方搭飛行到加基森」，代表<b>有陸路可通</b>，不是只能飛行，這點之後做塔納利斯時要對應確認。另外下載到的地圖圖面西南角有看到「UN\'GORO CRATER」這個地名標示在圖面邊緣，但沒有查到任何實際路線描述，<b>這次沒有畫出千針石林↔烏羅戈洞穴的路線圖釘，避免瞎猜</b>，只在這裡文字記錄這個地圖標籤線索。</li>' +
+          '<li>這次主要靠WebSearch摘要查資料，沒有讀到完整原始頁面，所以沒有觀察到prompt injection的狀況，但這不代表頁面乾淨，只是沒有機會讀到，提醒之後如果用web-fetch重新查這頁要留意。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'tn-freewindpost', name:'自由風哨站（Freewind Post）', role:'部落方（牛頭人）主要據點，全區唯一飛行點，聯盟方在這座城查無任何據點或飛行點', cat:'transport', icon:'🦅', district:'地圖中部', coords:[46,50], source:'warcraft.wiki.gg地圖模板圖示位置＋guildorder.com地圖圖面交叉比對',
+          caution:'座標是跨兩個地圖來源交叉比對出的概略位置，不是遊戲內實測座標，去之前務必先用小地圖確認。依使用者指示這次沒有深入查詢站內部落方NPC清單。'},
+        {id:'tn-greatlift', name:'大升降機（The Great Lift，譯名未查證）', role:'區域出入口：千針石林→貧瘠之地，部落方從貧瘠之地陶拉祖營地南下會先到這裡再搭電梯下降進入千針石林', cat:'route', district:'地圖北側', coords:[29,22], source:'guildorder.com地圖圖面標籤位置（概略估計，查無精確座標數字）',
+          caution:'座標是依地圖圖面上的文字標籤位置概略估計的，不是任何站台給的實際數字，去之前務必先用小地圖確認。'},
+        {id:'tn-route-tanaris', name:'往塔納利斯（東南，可步行或部落方搭飛行到加基森）', role:'區域出入口：千針石林→塔納利斯，查到的資料顯示有陸路可通（不是只能飛行），部落方也可直接飛到加基森', cat:'route', district:'地圖東南側', coords:[85,62], source:'warcraft.wiki.gg/wiki/Thousand_Needles_(Classic)（WebSearch摘要，無精確交界座標數字）',
+          caution:'座標是依「東南方向」這個方向描述概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認方向。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
