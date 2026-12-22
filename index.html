@@ -955,8 +955,41 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'來源給的x座標是0，剛好在地圖最左邊緣，可能代表「緊貼西側邊界」，信心度中等偏低，去之前務必先用小地圖確認。'},
       ],
     },
+    feralas: {
+      label:'菲拉斯',
+      mapImg:'feralas-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>這次查到的資料大多是WebSearch摘要跨站交叉比對，少數幾筆（厄運之槌入口）有找到WoW Forever專屬攻略頁的具體座標，整體信心度跟荒蕪之地那頁差不多（中等）。' +
+        '<ul>' +
+          '<li>⚠️<b>區域名稱查證：「菲拉斯」是正式名稱</b>——透過wowhead.com/tw/npc=53604/菲拉斯哨兵這個繁中官方NPC頁面確認（網址本身帶有這個中文名）。這頁其實不是新譯名，是沿用淒涼之地頁原本就已經正確使用的「菲拉斯」，這次沒有發現需要修正的既有誤譯。</li>' +
+          '<li>🎯<b>重點：厄運之槌(Dire Maul)地下城入口</b>——這個地下城繁中正式名稱「厄運之槌」透過wowhead.com/wotlk/tw/zone=2557/厄運之槌確認。主要入口（東區，Warpwood Quarter，不需鑰匙即可進入）座標(59,45)，來源是games.gg的WoW Forever專屬「Dire Maul East」攻略頁，信心度中等。西區入口在同一個建築群的西側內庭院城牆，沒有查到獨立座標，只能用方向描述；進西區/北區需要「Crescent Key」鑰匙（從東區的Pusillin取得）。</li>' +
+          '<li>🔍<b>密道/隱藏機制：這次找到一個——厄運之槌北區(Gordok)的隱藏後門</b>，位於「Lariss Pavilion」涼亭建築底下，是一條不用繞到正門就能直接進北區的密道，一樣需要先拿到Crescent Key才能用。這是官方經典版就有記錄的機制，座標上跟主入口是同一個建築群位置，沒有查到獨立數字，這次沒有另外畫圖釘，只在這裡文字記錄。</li>' +
+          '<li>聯盟據點：<b>羽月要塞(Feathermoon Stronghold)</b>，位於地圖西側外海小島，夜精靈聯盟方主要據點，飛行點座標約(30.3,43.3)。<b>這次沒有查到任何職業訓練師資料</b>，符合野外據點規模，不是漏查，但沒有像尼耶爾前哨站那樣明確查到旅店/銀行等設施清單，這部分資料比淒涼之地那頁薄弱。</li>' +
+          '<li>聯盟據點：<b>Thalanaar（譯名未查證）</b>，位於地圖東側邊界（菲拉斯／千針石林交界），飛行點座標約(89.5,45.9)，連結羽月要塞跟卡林多東側飛行網。<b>有個版本線索值得記錄</b>：查到的資料顯示「這個舊版Thalanaar營地在正式服4.0.3a版（浩劫版）被移除，但經典版(Classic Era)有保留」——永恆版既然是走舊版天賦系統的經典向私服，這個營地大機率存在，但這次沒有查到WoW Forever專屬資料直接確認，信心度中等。</li>' +
+          '<li>部落據點：<b>Camp Mojache（譯名未查證）</b>，位於地圖東側，飛行點座標約(75.4,44.3)，依使用者「部落暫緩」指示，只記錄地理位置方便對照全圖，沒有深入查詢內部NPC。</li>' +
+          '<li><b>這次誠實查無菲拉斯境內有任何職業訓練師</b>——這裡是夜精靈/部落爭議的野外叢林地帶，不是主城，聯盟訓練設施已經在達納蘇斯頁收錄過了，這裡沒有是正常的。</li>' +
+          '<li>地理：<b>北接淒涼之地</b>（已在淒涼之地頁確認是海路，經尼耶爾前哨站南下騎馬＋羽月渡輪轉乘，不是陸路相鄰）；<b>東接千針石林</b>，陸路可通，部落方另有Camp Mojache→Freewind Post飛行路線，Thalanaar也緊鄰這個交界處；南側跟西側是薩多島(Sardor Isle)、恐懼島(Isle of Dread)一帶的外海區域，沒有再往南/西延伸的陸路。</li>' +
+          '<li>這次沒有查到這張圖的prompt injection狀況（多數來源是WebSearch摘要，沒有讀到完整原始頁面），提醒之後如果用web-fetch重新查這頁要留意。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'fe-feathermoon', name:'羽月要塞（Feathermoon Stronghold）', role:'聯盟／夜精靈主要據點，位於外海小島，查無職業訓練師資料（符合野外據點規模）', cat:'poi', district:'地圖西側外海小島', coords:[30.3,43.3], source:'metabot.gg/en/wow-forever/zones/feralas',
+          caution:'只查到飛行管理員座標，旅店/銀行/商人等設施清單沒有查到完整資料，比淒涼之地的尼耶爾前哨站資料薄弱，建議之後補查。'},
+        {id:'fe-feathermoon-flight', name:'羽月要塞飛行點', role:'交通：飛行管理員（聯盟方），連結Thalanaar／卡林多西側飛行網', cat:'transport', icon:'🦅', district:'羽月要塞', coords:[30.3,43.3], source:'metabot.gg/en/wow-forever/zones/feralas'},
+        {id:'fe-thalanaar', name:'Thalanaar（譯名未查證）', role:'聯盟／夜精靈據點，飛行點，連結羽月要塞與卡林多東側飛行網；位於菲拉斯/千針石林交界', cat:'transport', icon:'🦅', district:'地圖東側邊界', coords:[89.5,45.9], source:'games.gg/world-of-warcraft/guides/wow-forever-feralas-leveling-guide、warcraft.wiki.gg/wiki/Thalanaar',
+          caution:'這個舊版營地在正式服浩劫版(4.0.3a)被移除，但經典版(Classic Era)有保留。永恆版走舊版天賦系統，大機率也保留，但沒有查到WoW Forever專屬資料直接確認存在，信心度中等。'},
+        {id:'fe-mojache', name:'Camp Mojache（譯名未查證）', role:'部落方據點，飛行點，依使用者指示部落內容暫緩深入查證，僅記錄地理位置方便對照全圖', cat:'transport', icon:'🦅', district:'地圖東側', coords:[75.4,44.3], source:'metabot.gg/en/wow-forever/zones/feralas'},
+        {id:'fe-diremaul-main', name:'厄運之槌（Dire Maul）東區入口', role:'副本入口：3個獨立分區的大型地下城，東區(Warpwood Quarter)不需鑰匙即可進入', cat:'poi', icon:'⛏️', district:'地圖中部', coords:[59,45], source:'games.gg/world-of-warcraft/guides/wow-forever-dire-maul-east-guide/（WoW Forever專屬攻略）',
+          caution:'只查到這一份WoW Forever專屬資料給的座標，信心度中等，去之前務必先用遊戲內小地圖確認，西區/北區入口在同一個建築群但需要Crescent Key（從東區王Pusillin取得），沒有查到西區/北區各自獨立座標。'},
+        {id:'fe-diremaul-secret', name:'厄運之槌北區隱藏後門（Lariss Pavilion地底）', role:'🔍密道：不用繞到北區正門，從Lariss Pavilion涼亭建築底下有一條隱藏通道可以直接進北區(Gordok)，一樣需要先取得Crescent Key', cat:'poi', icon:'🔍', district:'厄運之槌建築群內（與主入口同一帶，無獨立座標）', coords:[59,46], source:'warcraft.wiki.gg/wiki/Dire_Maul（官方經典版記錄的機制）',
+          caution:'座標沿用厄運之槌主入口附近位置估計，不是這個後門本身的獨立座標數字，去之前務必先用小地圖確認，這次沒有查到WoW Forever是否保留這個機制的專屬資料。'},
+        {id:'fe-route-thousandneedles', name:'往千針石林（東，陸路＋部落方飛行路線）', role:'區域出入口：菲拉斯→千針石林，有陸路可通，部落方另有Camp Mojache→Freewind Post的飛行路線，Thalanaar也緊鄰這個交界處', cat:'route', district:'地圖東側邊界', coords:[92,46], source:'warcraft.wiki.gg/wiki/Feralas_(Classic)、games.gg/world-of-warcraft/guides/wow-forever-feralas-leveling-guide（跨站交叉比對，無精確交界座標數字）',
+          caution:'座標是依「東側邊界」這個方向描述概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
