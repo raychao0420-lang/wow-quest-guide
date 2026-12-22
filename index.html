@@ -374,9 +374,10 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       callout:
         '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（warcrafttavern.com/forever、metabot.gg），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
         '<ul>' +
-          '<li>這座城是部落第一座，術士/法師/盜賊/戰士四個分類都查到逐字稿座標（warcrafttavern.com的表格資料，信心度較高，不是跨站目測比對），<b>跟種族限制預期一致</b>：獸人/巨魔可以選這四個職業，沒有德魯伊、聖騎士資料是正常的（兩個種族都不能選），不是漏查。</li>' +
+          '<li>這座城是部落第一座，術士/法師/盜賊/戰士四個分類都查到逐字稿座標（warcrafttavern.com的表格資料，信心度較高，不是跨站目測比對），沒有德魯伊資料符合預期（獸人/巨魔都不能選德魯伊）。</li>' +
+          '<li>⚠️<b>後來做幽暗城時發現：永恆版其實有讓部落選聖騎士（刻意新增的內容，不是官方經典版就有）</b>，但來源網站列出的「部落聖騎士訓練師」據點是死亡之息、碧玉、班達里恩堡、幽暗城、雷霆崖，<b>沒有包含奧格瑪</b>，所以奧格瑪這座城沒有聖騎士訓練師不是因為部落不能選，是單純這座城沒有設點，實際上部落聖騎士是存在的，要練要去幽暗城或雷霆崖找訓練師。</li>' +
           '<li>法師訓練師查到4位（這裡只收錄3位主要的，第4位Uthel\'nay跟傳送門訓練師Thuul性質比較特殊，暫時沒放，有需要再補）。</li>' +
-          '<li>裁縫訓練師只查到初級(Snang)／中級(Magar)，<b>查無專家級</b>——這點跟暴風城以外的其他城市（鐵爐堡、達納蘇斯）狀況一樣，部落這邊的裁縫專家訓練師查到是在幽暗城，要晉級可能得跑一趟。</li>' +
+          '<li>裁縫訓練師只查到初級(Snang)／中級(Magar)，<b>查無專家級</b>——部落這邊的裁縫專家訓練師查到是在幽暗城的Josef Gregorian(70.8,30.6，魔法區)，要晉級得跑一趟幽暗城（幽暗城頁面目前暫緩製作，這筆資料先記在這裡）。</li>' +
           '<li>銀行、背包商人（3位）、施法材料商人（4位）座標都來自metabot.gg的地圖標記資料，信心度較高。</li>' +
           '<li><b>交通：查到奧格瑪有飛艇塔通往幽暗城、荊棘谷Grom\'gol，但查無確切座標</b>，這次沒有放交通圖釘（怕亂標誤導你），等查到座標或你截圖提供再補上。</li>' +
           '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
@@ -458,8 +459,9 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       ],
     },
   };
-  const CITY_ORDER = ['stormwind','ironforge','darnassus','orgrimmar','undercity'];
+  const CITY_ORDER = ['stormwind','ironforge','darnassus','orgrimmar'];
   const TODO_CITIES = [
+    {id:'undercity', label:'幽暗城'},
     {id:'thunderbluff', label:'雷霆崖'},
   ];
 
