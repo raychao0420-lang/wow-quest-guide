@@ -6,6 +6,7 @@
   --ink:#3b2a1a; --ink-soft:#73604a; --border:#cbb48a;
   --warlock:#6a3fa0; --tailor:#1f7a68; --bank:#a8761f; --transport:#2868c7;
   --mage:#1fa7c4; --druid:#6b8e23; --rogue:#5a6270; --warrior:#a13d2e; --paladin:#d4af17;
+  --route:#c23b7a; --poi:#7a5230;
   --caution-bg:#fbe9d0; --caution-border:#c77a2e; --caution-ink:#6b3c10;
   --chip-bg:#e9dab3; --chip-ink:#3b2a1a;
   --font-display:'Noto Serif TC',serif; --font-body:'Noto Sans TC',sans-serif; --font-mono:'JetBrains Mono',monospace;
@@ -16,6 +17,7 @@
     --ink:#ecdfc2; --ink-soft:#b8a780; --border:#5a4a30;
     --warlock:#b48ee0; --tailor:#5fc9ae; --bank:#e0b24a; --transport:#7fb2f5;
     --mage:#6fd4ea; --druid:#a8c766; --rogue:#9aa4b5; --warrior:#e2795f; --paladin:#f0d06a;
+    --route:#f08fb3; --poi:#c9986a;
     --caution-bg:#3a2a16; --caution-border:#c77a2e; --caution-ink:#f0c893;
     --chip-bg:#3a2e1c; --chip-ink:#ecdfc2;
     color-scheme:dark;
@@ -26,6 +28,7 @@
   --ink:#ecdfc2; --ink-soft:#b8a780; --border:#5a4a30;
   --warlock:#b48ee0; --tailor:#5fc9ae; --bank:#e0b24a; --transport:#7fb2f5;
   --mage:#6fd4ea; --druid:#a8c766; --rogue:#9aa4b5; --warrior:#e2795f; --paladin:#f0d06a;
+  --route:#f08fb3; --poi:#c9986a;
   --caution-bg:#3a2a16; --caution-border:#c77a2e; --caution-ink:#f0c893;
   --chip-bg:#3a2e1c; --chip-ink:#ecdfc2;
   color-scheme:dark;
@@ -51,6 +54,13 @@ h1{font-size:28px}
 }
 .city-chip.current{background:var(--warlock); color:#fff; border-color:transparent}
 .city-chip.todo{opacity:.55; cursor:not-allowed}
+
+.group-tabs{display:flex; gap:6px; font-size:13px}
+.group-tab{
+  font-family:var(--font-body); font-weight:600; padding:5px 14px; border-radius:8px 8px 0 0;
+  border:1px solid var(--border); border-bottom:none; background:var(--surface-2); color:var(--ink-soft); cursor:pointer;
+}
+.group-tab[aria-pressed="true"]{background:var(--surface); color:var(--ink); border-color:var(--warlock)}
 
 .callout{border:1px solid var(--caution-border); background:var(--caution-bg); color:var(--caution-ink); border-radius:10px; padding:14px 16px; font-size:13.5px}
 .callout b{font-weight:700}
@@ -108,6 +118,8 @@ h1{font-size:28px}
 .pin.rogue{background:var(--rogue)}
 .pin.warrior{background:var(--warrior)}
 .pin.paladin{background:var(--paladin)}
+.pin.route{background:var(--route); border-radius:3px}
+.pin.poi{background:var(--poi); border-radius:50%; width:15px; height:15px; margin:-7.5px 0 0 -7.5px; font-size:10px}
 .pin.transport{background:var(--transport); border-radius:4px; width:14px; height:14px; margin:-7px 0 0 -7px; font-size:9px}
 .pin[aria-pressed="true"]{outline:2.5px solid var(--ink); outline-offset:1.5px}
 .pin-tip{
@@ -142,6 +154,8 @@ h1{font-size:28px}
 .tag.rogue{background:color-mix(in srgb, var(--rogue) 20%, transparent); color:var(--rogue)}
 .tag.warrior{background:color-mix(in srgb, var(--warrior) 20%, transparent); color:var(--warrior)}
 .tag.paladin{background:color-mix(in srgb, var(--paladin) 20%, transparent); color:var(--paladin)}
+.tag.route{background:color-mix(in srgb, var(--route) 20%, transparent); color:var(--route)}
+.tag.poi{background:color-mix(in srgb, var(--poi) 20%, transparent); color:var(--poi)}
 
 .detail{margin-top:14px; padding-top:14px; border-top:1px dashed var(--border); font-size:13.5px}
 .detail .caution{margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--caution-bg); border:1px solid var(--caution-border); color:var(--caution-ink); font-size:12.5px}
@@ -157,8 +171,12 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   <header class="top">
     <span class="eyebrow">WoW Forever · 永恆版</span>
     <h1 id="pageTitle">主城職業指南</h1>
-    <p class="sub">術士／法師／德魯伊／盜賊／戰士／聖騎士／裁縫／銀行／交通相關NPC座標整理，點地圖上的圖釘或下方清單查看詳情。</p>
-    <div class="city-select" id="citySelect" role="group" aria-label="主城選擇"></div>
+    <p class="sub">術士／法師／德魯伊／盜賊／戰士／聖騎士／裁縫／銀行／交通／路線／地標相關座標整理，點地圖上的圖釘或下方清單查看詳情。</p>
+    <div class="group-tabs" id="groupTabs" role="group" aria-label="城市／地區切換">
+      <button class="group-tab" type="button" data-group="city" aria-pressed="true">主城</button>
+      <button class="group-tab" type="button" data-group="zone" aria-pressed="false">野外地區</button>
+    </div>
+    <div class="city-select" id="citySelect" role="group" aria-label="地點選擇"></div>
   </header>
 
   <div class="callout" id="callout"></div>
@@ -190,6 +208,8 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         <span><span class="dot" style="background:var(--tailor)"></span>裁縫相關</span>
         <span><span class="dot" style="background:var(--bank)"></span>銀行／背包</span>
         <span><span class="dot" style="background:var(--transport)"></span>交通（碼頭／地鐵）</span>
+        <span><span class="dot" style="background:var(--route)"></span>區域出入口</span>
+        <span><span class="dot" style="background:var(--poi)"></span>地標／洞穴</span>
       </div>
     </div>
 
@@ -208,6 +228,8 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         <button class="filter-chip" data-cat="tailoring" aria-pressed="false">裁縫</button>
         <button class="filter-chip" data-cat="bank" aria-pressed="false">銀行／背包</button>
         <button class="filter-chip" data-cat="transport" aria-pressed="false">交通</button>
+        <button class="filter-chip" data-cat="route" aria-pressed="false">區域出入口</button>
+        <button class="filter-chip" data-cat="poi" aria-pressed="false">地標／洞穴</button>
       </div>
       <div class="roster" id="roster"></div>
 
@@ -217,7 +239,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
 
   <div class="panel" id="extraNotes" style="font-size:13px; color:var(--ink-soft)"></div>
 
-  <footer>整理日期 2026-12-22 · 下一步：幽暗城／雷霆崖陸續補上</footer>
+  <footer>整理日期 2026-12-22 · 下一步：野外地區（西部荒野／赤脊山／闇影之松森林）陸續補上，部落城市暫緩</footer>
 </div>
 
 <script>
@@ -465,6 +487,64 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
     {id:'thunderbluff', label:'雷霆崖'},
   ];
 
+  const ZONES = {
+    elwynn: {
+      label:'艾爾文森林',
+      mapImg:'elwynn-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>這是第一張野外區域地圖，跟城市地圖是分開的資料結構，座標一樣整理自第三方資料站（warcrafttavern.com/forever、games.gg），還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li>⚠️<b>哥德莊園(Goldshire)查到9位標「New」的訓練師</b>（warcrafttavern.com的class-trainers頁面明確標示這些是永恆版新增的NPC），但<b>來源頁面沒有說明每一位個別教哪個職業</b>，只給了名字跟座標，所以這9筆先統一歸在「地標／洞穴」分類、職責寫「教授職業不明」，不是亂分類，是真的查不到對應職業，要知道確切教什麼建議直接去問NPC或截圖給我。</li>' +
+          '<li>北方修道院(Northshire Abbey)也查到1位同樣標「New」、教授職業不明的訓練師(Tordrin Sternblade)。</li>' +
+          '<li><b>查證結果：這個版本的艾爾文森林裡沒有新增副本／地下城</b>——查了永恆版新增的9個地下城清單，入口都在其他區域（例如鐵爐堡/丹莫羅地下的Hall of Thanes、提瑞斯法林地的Ruins of Lordaeron、大河林地的Krol\'dok Stronghold等），沒有一個在艾爾文森林，所以這份清單裡沒有放副本入口，不是漏查。</li>' +
+          '<li>Fargodeep Mine／Jasperlode Mine這兩個礦坑洞穴的座標<b>只查到官方經典版玩家社群留言的概略數字（約61,54一帶），且兩個礦坑的座標被不同留言搞混，無法分開標成兩個精確點</b>，這次先用一個概略點位代表這一帶礦坑區域，座標是否適用永恆版完全沒驗證，務必當作「大概在那附近」。</li>' +
+          '<li>Westbrook Garrison的任務發派點(Deputy Rainer)有查到座標，但也是查到的經典版資料，一樣沒有驗證永恆版是否相同。</li>' +
+          '<li><b>區域出入口（往暴風城／西部荒野／赤脊山／闇影之松森林）這四個全部查無精確座標</b>，純粹是依照官方經典版地理方位放的方向性大概位置，可信度是整張地圖裡最低的，去之前務必先用遊戲內小地圖確認方向。</li>' +
+          '<li>找不到人或走錯路的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這張地圖是「地區」資料層，跟上面的「主城」資料層是分開的兩組資料，架構並行、互不影響；之後西部荒野／赤脊山／闇影之松森林等地區會陸續用同樣方式加進來。',
+      npcs: [
+        {id:'ef-new1', name:'Josephine Carson', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）／獅鬃旅店附近', coords:[41.2,66.2], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new2', name:'Isaac Chan', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[41.7,66.4], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new3', name:'Zaldimar Wefhellt', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[43.3,66.2], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new4', name:'Brother Wilhelm', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[41.2,66.1], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new5', name:'Priestess Josetta', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[43.5,65.9], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new6', name:'Keryn Sylvius', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[43.8,65.9], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）',
+          caution:'這個座標跟官方經典版「獅鬃旅店」旅店老闆Innkeeper Farley的位置幾乎一樣，有可能是這位訓練師剛好站在旅店旁邊，不代表是同一個NPC，去現場時可以順便確認旅店老闆是不是也在附近。'},
+        {id:'ef-new7', name:'Maximillian Crowe', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[44.4,66.0], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new8', name:'Cylina Darkheart', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[44.5,66.0], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-new9', name:'Lyria Du Lac', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'哥德莊園（Goldshire）', coords:[41.1,65.9], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）',
+          caution:'哥德莊園這批「New」訓練師總共9位，全部都查不到個別教哪個職業，統一用這個caution說明：很可能是永恆版為了方便新手不用跑暴風城而加的便利訓練站，但詳細分工沒有公開資料，建議直接去現場點每個NPC確認。'},
+        {id:'ef-northshire1', name:'Tordrin Sternblade', role:'永恆版新增訓練師（教授職業不明）', cat:'poi', district:'北方修道院（Northshire Abbey）人類新手起始區', coords:[51.2,40.8], source:'warcrafttavern.com/forever/guides/class-trainers（頁面標示New，未標示教授職業）'},
+        {id:'ef-mine1', name:'Fargodeep／Jasperlode礦坑區域', role:'洞穴入口：採礦／任務連鎖礦坑（兩個洞穴座標被社群留言搞混，暫用一點代表整個礦區）', cat:'poi', district:'哥德莊園南方，石原農場（Stonefield）與麥克魯農場（Maclure）之間', coords:[61.6,54.1], source:'classicdb.ch玩家留言（經典版資料，非永恆版官方資料）',
+          caution:'這個座標來自官方經典版玩家留言，不是永恆版官方資料，也沒有精確區分Fargodeep跟Jasperlode兩個洞穴各自的入口，兩者查到的留言數字幾乎一樣、互相矛盾，這次先合併成一個概略點位，實際去之前務必先用小地圖確認，找到後麻煩截圖告訴我兩個洞穴分開的精確座標。'},
+        {id:'ef-westbrook1', name:'Deputy Rainer', role:'任務據點：Westbrook Garrison Needs Help!（接續礦坑任務鏈）', cat:'poi', district:'西布魯克要塞（Westbrook Garrison）', coords:[24.2,74.5], source:'games.gg/world-of-warcraft/guides/wow-forever-elwynn-forest（永恆版專屬攻略頁提到的座標，但原始頁面有反爬蟲機制擋掉直接讀取，座標來自WebSearch摘要轉述，未能讀到逐字稿核對）',
+          caution:'這筆座標來源是搜尋引擎摘要轉述、不是我直接讀到頁面原文確認過的，信心度中等，建議到現場核對。'},
+        {id:'ef-route-stormwind', name:'往暴風城（北）', role:'區域出入口：艾爾文森林→暴風城', cat:'route', district:'地圖北側（推測，查無精確座標）', coords:[50,6],
+          source:'依官方經典版地理方位推估，無法在永恆版專屬資料站查到任何出入口座標',
+          caution:'這四個區域出入口全部都是方向性的概略猜測，不是實測或查到的精確座標，去之前務必先用遊戲內小地圖確認實際路口位置，找到後歡迎截圖「游標：X，Y」給我校正。'},
+        {id:'ef-route-westfall', name:'往西部荒野（南／西南）', role:'區域出入口：艾爾文森林→西部荒野', cat:'route', district:'地圖西南側（推測，查無精確座標）', coords:[15,92],
+          source:'依官方經典版地理方位推估，無法在永恆版專屬資料站查到任何出入口座標',
+          caution:'方向性概略猜測，不是精確座標，請先用遊戲內小地圖確認。'},
+        {id:'ef-route-redridge', name:'往赤脊山（東南）', role:'區域出入口：艾爾文森林→赤脊山', cat:'route', district:'地圖東南側（推測，查無精確座標）', coords:[88,88],
+          source:'依官方經典版地理方位推估，無法在永恆版專屬資料站查到任何出入口座標',
+          caution:'方向性概略猜測，不是精確座標，請先用遊戲內小地圖確認。'},
+        {id:'ef-route-duskwood', name:'往闇影之松森林（南）', role:'區域出入口：艾爾文森林→闇影之松森林', cat:'route', district:'地圖南側（推測，查無精確座標）', coords:[56,97],
+          source:'依官方經典版地理方位推估，無法在永恆版專屬資料站查到任何出入口座標',
+          caution:'方向性概略猜測，不是精確座標，請先用遊戲內小地圖確認。'},
+      ],
+    },
+  };
+  const ZONE_ORDER = ['elwynn'];
+  const ZONE_TODO = [
+    {id:'westfall', label:'西部荒野'},
+    {id:'redridge', label:'赤脊山'},
+    {id:'duskwood', label:'闇影之松森林'},
+  ];
+
+  const groupTabs = document.getElementById('groupTabs');
   const citySelect = document.getElementById('citySelect');
   const pageTitle = document.getElementById('pageTitle');
   const callout = document.getElementById('callout');
@@ -481,28 +561,43 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   const zoomLabel = document.getElementById('zoomLabel');
 
   let currentCity = 'stormwind';
+  let activeGroup = 'city';
   let NPCS = [];
   let activeCat = 'all';
   let activeId = null;
   let scale = 1, tx = 0, ty = 0;
 
+  function getData(group){ return group === 'city' ? CITIES : ZONES; }
+  function getOrder(group){ return group === 'city' ? CITY_ORDER : ZONE_ORDER; }
+  function getTodo(group){ return group === 'city' ? TODO_CITIES : ZONE_TODO; }
+
   function renderCitySelect(){
     citySelect.innerHTML = '';
-    CITY_ORDER.forEach(id=>{
+    const data = getData(activeGroup);
+    getOrder(activeGroup).forEach(id=>{
       const btn = document.createElement('button');
       btn.className = 'city-chip' + (id === currentCity ? ' current' : '');
       btn.type = 'button';
-      btn.textContent = CITIES[id].label;
-      btn.addEventListener('click', ()=>{ if(id !== currentCity) mountCity(id); });
+      btn.textContent = data[id].label;
+      btn.addEventListener('click', ()=>{ if(id !== currentCity) mountPlace(activeGroup, id); });
       citySelect.appendChild(btn);
     });
-    TODO_CITIES.forEach(c=>{
+    getTodo(activeGroup).forEach(c=>{
       const span = document.createElement('span');
       span.className = 'city-chip todo';
       span.textContent = c.label + '（製作中）';
       citySelect.appendChild(span);
     });
   }
+
+  groupTabs.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.group-tab');
+    if(!btn) return;
+    const g = btn.dataset.group;
+    if(g === activeGroup) return;
+    [...groupTabs.children].forEach(c=>c.setAttribute('aria-pressed', String(c===btn)));
+    mountPlace(g, getOrder(g)[0]);
+  });
 
   function createPins(){
     pinLayer.innerHTML = '';
@@ -536,7 +631,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   function catLabel(cat){
     const labels = {
       warlock:'術士', mage:'法師', druid:'德魯伊', rogue:'盜賊', warrior:'戰士', paladin:'聖騎士',
-      tailoring:'裁縫', bank:'銀行／背包', transport:'交通',
+      tailoring:'裁縫', bank:'銀行／背包', transport:'交通', route:'區域出入口', poi:'地標／洞穴',
     };
     return labels[cat] || cat;
   }
@@ -698,16 +793,17 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   });
   search.addEventListener('input', renderRoster);
 
-  function mountCity(cityId){
-    currentCity = cityId;
-    const city = CITIES[cityId];
-    NPCS = city.npcs;
-    pageTitle.textContent = city.label + '職業指南';
-    callout.innerHTML = city.callout;
-    extraNotes.innerHTML = city.extra;
-    mapImg.src = city.mapImg;
-    mapImg.alt = city.label + '地圖';
-    mapCredit.textContent = city.credit;
+  function mountPlace(group, placeId){
+    activeGroup = group;
+    currentCity = placeId;
+    const place = getData(group)[placeId];
+    NPCS = place.npcs;
+    pageTitle.textContent = place.label + (group === 'city' ? '職業指南' : '區域指南');
+    callout.innerHTML = place.callout;
+    extraNotes.innerHTML = place.extra;
+    mapImg.src = place.mapImg;
+    mapImg.alt = place.label + '地圖';
+    mapCredit.textContent = place.credit;
 
     activeCat = 'all';
     activeId = null;
@@ -722,6 +818,6 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
     renderDetail();
   }
 
-  mountCity('stormwind');
+  mountPlace('city', 'stormwind');
 })();
 </script>
