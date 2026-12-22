@@ -749,8 +749,51 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'td-rare-blackmoss', name:'Blackmoss the Fetid（13級命名怪）', role:'命名怪：暗蔽湖(Lake Mirkfallon)', cat:'poi', district:'暗蔽湖', coords:[44.0,30.2], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
       ],
     },
+    darkshore: {
+      label:'黑海岸',
+      mapImg:'darkshore-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版黑海岸專屬攻略頁（逐字稿讀到的，但文章自己承認「官方還沒公布永恆版黑海岸任務清單」，Forever專屬的新航線說法是這篇作者自己寫的，沒有其他來源能交叉驗證，信心度中等）。' +
+        '<ul>' +
+          '<li>⚠️<b>使用者說「奧伯丁有三個碼頭」，這次把三條對外路線都查了，但只確認到兩個是真正的「船」，第三個其實是飛行點，不是船：</b>' +
+            '①<b>暴風城港口航線</b>——來源說「新的暴風城港口船現在改停奧伯丁」，停靠位置只寫「鎮西側碼頭」，沒有精確座標，這次用西側概略位置佔位；' +
+            '②<b>米奈希爾港／南海鎮航線</b>——來源說「第二條新船從濕地的米奈希爾港開到南海鎮、再到奧伯丁」，<b>但只提到這個方向，完全沒提到回程或循環路線</b>；<b>這點跟你之前轉述Gemini說的「單向循環船：米奈希爾港→南海鎮→奧伯丁→回米奈希爾港」不一樣</b>——Gemini說是會繞回去的循環船，這篇games.gg只講去程，兩個說法沒有完全對上，需要你之後實際去問問看船班或截圖確認到底是不是循環的；' +
+            '③<b>蘿薩琳村（泰達希爾）方向</b>——來源明確寫這是<b>騎飛行獅鷲(Hippogryph)過去，不是搭船</b>，所以奧伯丁這端沒有獨立的「第三個碼頭」，是跟一般飛行點共用或在附近的飛行獅鷲乘降點，跟你說的「三個碼頭」字面上的「船」不完全一樣，但如果把飛行點也算進「對外出入口」的話，確實是三條對外路線沒錯。' +
+          '</li>' +
+          '<li>這三條路線在奧伯丁鎮上的精確碼頭座標<b>來源都沒有給座標</b>，只給了方向性描述（西側碼頭、南側碼頭等），這次的圖釘位置都是依描述跟附近已知NPC座標推算的概略位置，信心度是整張地圖裡最低的幾筆，務必去之前用小地圖確認，找到後麻煩截圖「游標：X，Y」給我校正。</li>' +
+          '<li>確認<b>黑海岸沒有新增副本／地下城入口</b>（黑喉深窟Blackfathom Deeps其實在南邊的祖拉姆海岸，屬於阿斯特蘭岡區域，不在黑海岸境內）。</li>' +
+          '<li>🔍<b>密道/彩蛋：這次誠實查無專屬密道</b>，只有兩個一般性景點（骨骸海龜的潛水點、絕壁泉瀑布山洞）不算真正的隱藏機制，這次沒有當密道標註。</li>' +
+          '<li>地理：黑海岸<b>只有南邊接阿斯特蘭岡(Ashenvale)是陸路</b>，其他三個方向（暴風城、米奈希爾港/南海鎮、蘿薩琳村）都要靠船或飛行，不是走路能到的，跟之前幾張地圖「四面都有路」的狀況不一樣。</li>' +
+          '<li>「黑海岸」「奧伯丁」這兩個地名有查證過（台灣遊戲媒體TechBang的文章直接使用這兩個繁體用字），確定無誤。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這次只收錄奧伯丁鎮上最主要的幾位NPC（旅店老闆、飛行管理員、兩個入門任務），來源頁面其實還列了十幾位任務NPC座標，密密麻麻幾乎都在鎮中心同一小塊範圍，這次沒有全部收錄，怕圖釘太擠反而不好用，有需要特定任務NPC座標可以再問我查。另外來源頁面本身也有「同一個NPC(Shaussiy/Cranktoggle)座標重複」這種內部矛盾，已經忠實呈現沒有自己修改原始數字。',
+      npcs: [
+        {id:'ds-innkeeper', name:'Shaussiy', role:'旅店老闆：奧伯丁(Auberdine)，可設定爐石', cat:'poi', district:'奧伯丁鎮中心', coords:[37.0,44.1], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide'},
+        {id:'ds-flight', name:'Caylais Moonfeather', role:'交通：飛行管理員', cat:'transport', district:'奧伯丁', coords:[36.3,45.6], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide'},
+        {id:'ds-wizbang', name:'Wizbang Cranktoggle', role:'任務NPC：「嗡嗡盒827(Buzzbox 827)」，旅店樓上', cat:'poi', district:'奧伯丁旅店樓上', coords:[37.0,44.1], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide',
+          caution:'座標跟旅店老闆Shaussiy完全一樣，來源頁面本身就是這樣寫的（可能是同一棟建築不同樓層，座標系統抓不出高度差），這次忠實呈現原始數字，沒有自己改動。'},
+        {id:'ds-gwennyth', name:"Gwennyth Bly'Leggonde", role:'任務NPC：「沖上岸(Washed Ashore)」，入門任務之一', cat:'poi', district:'奧伯丁', coords:[36.6,45.6], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide'},
+        {id:'ds-dock-stormwind', name:'碼頭①：暴風城港口航線', role:'交通：船→暴風城港口，雙向對開（暴風城那端座標已確認是21.8,56.9）', cat:'transport', icon:'⚓', district:'奧伯丁鎮西側（來源只寫「西側碼頭」，無精確座標）', coords:[33,45],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide（原文只說「新的暴風城港口船現在改停奧伯丁」「鎮西側」，無座標）',
+          caution:'這是依描述方向跟附近NPC座標推算的概略位置，不是來源直接給的數字，整張圖裡信心度最低的幾筆之一，去之前務必先用小地圖確認，找到後麻煩截圖座標給我校正。'},
+        {id:'ds-dock-menethil', name:'碼頭②：米奈希爾港／南海鎮航線', role:'交通：船。來源只確認「米奈希爾港→南海鎮→奧伯丁」這個方向，⚠️是否像你聽說的那樣會循環開回米奈希爾港，這次沒有查到足夠證據確認，兩種說法先並列', cat:'transport', icon:'⚓', district:'奧伯丁南側碼頭（來源有提到"south dock"這個說法，附近有骨骸海龜潛水點32.0,46.0）', coords:[32,47],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide（提到"south dock"但沒有明確當成第三個碼頭的名字，是我方推算這可能是這條航線的碼頭）',
+          caution:'這個座標是用「south dock」字樣跟骨骸海龜潛水點位置推算的，不是來源明確指定「這就是米奈希爾航線碼頭」，推算成分較高。另外要提醒：這條航線是不是真的會繞回米奈希爾港（循環船），games.gg這篇只提到單向，跟你之前轉述的說法不一樣，兩邊沒有打架定論，需要你實際去問NPC或截圖船班資訊確認。'},
+        {id:'ds-route-rutheran', name:'對外路線③：蘿薩琳村（泰達希爾）方向', role:'交通：騎飛行獅鷲(Hippogryph)過去，不是搭船；泰達希爾那端的乘降點是Vesprystus(58.4,94.0)', cat:'transport', icon:'🦅', district:'奧伯丁（與一般飛行點同一帶，無獨立座標）', coords:[36.3,45.6],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide（明確寫是Hippogryph飛行，不是船）',
+          caution:'這筆跟碼頭①②性質不同——是飛行點不是船塢，座標暫時沿用飛行管理員Caylais Moonfeather的位置（兩者可能在同一區域），不是獨立確認過的第三個碼頭座標。如果你實際在遊戲裡看到一個真正獨立的「第三個船塢」（不是飛行點），麻煩截圖告訴我，代表這裡的認知有缺口需要修正。'},
+        {id:'ds-rare-sinslayer', name:'Lord Sinslayer（16級命名怪）', role:'命名怪', cat:'poi', district:'地圖東側', coords:[56.6,34.9], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide'},
+        {id:'ds-rare-vespira', name:'Lady Vespira（22級命名怪）', role:'命名怪', cat:'poi', district:'地圖東南側', coords:[57.8,21.4], source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide'},
+        {id:'ds-route-ashenvale', name:'往阿斯特蘭岡（南，唯一陸路出入口）', role:'區域出入口：黑海岸→阿斯特蘭岡，護送任務「送納西歐斯去瑪艾絲塔哨站」會走這條路', cat:'route', district:'地圖南側', coords:[46,97],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-darkshore-leveling-guide（原文有提到護送任務路線但沒給出口精確座標）',
+          caution:'方向性推估，請先用遊戲內小地圖確認。黑海岸是狹長地形，只有這個南邊出口是陸路，其他對外都要搭船/飛行，跟之前幾張地圖不一樣要特別注意。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
