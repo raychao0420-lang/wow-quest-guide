@@ -803,7 +803,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       callout:
         '<b>資料可靠度說明：</b>games.gg跟warcrafttavern.com都沒有查到永恆版洛克莫丹專屬的逐字稿攻略，這次改用warcraft.wiki.gg的經典版資料（已確認頁面本身有特別標注此區內容延續到Forever版本），<b>但沒有任何來源提供座標數字</b>，這張地圖的信心度整體明顯低於前幾張——資料比較接近「這裡有哪些據點、彼此方向關係」，不是精確座標查詢。' +
         '<ul>' +
-          '<li>⚠️<b>地理修正：洛克莫丹在丹莫洛的東側，不是北側</b>——wiki確認「丹莫洛在洛克莫丹的西側（經南/北閘口通道）」，跟丹莫洛那頁現有「往洛克莫丹（東，東側大門）」(83.9,39.2) 的方向剛好對得上，<b>只是這頁原本預期寫成往丹莫洛是「北」，查證後更正為「西」</b>。另外確認接壤：北接濕地(Wetlands，經Dun Algaz水閘)、南接荒蕪之地(Badlands，只能走路)、西南接燃燒平原(Searing Gorge，經Valley of Kings/Stonewraught Pass)。</li>' +
+          '<li>⚠️<b>地理修正：洛克莫丹在丹莫洛的東側，不是北側</b>——wiki確認「丹莫洛在洛克莫丹的西側（經南/北閘口通道）」，跟丹莫洛那頁現有「往洛克莫丹（東，東側大門）」(83.9,39.2) 的方向剛好對得上，<b>只是這頁原本預期寫成往丹莫洛是「北」，查證後更正為「西」</b>。另外確認接壤：北接濕地(Wetlands，經Dun Algaz水閘)、南接荒蕪之地(Badlands，只能走路)、西南接鑄魔谷(Searing Gorge，經Valley of Kings/Stonewraught Pass)。<b>（2026-12-22更正：這裡原本誤寫「燃燒平原」，那其實是Burning Steppes的中文名，跟Searing Gorge是不同的兩個區域，已更正為「鑄魔谷」）</b></li>' +
           '<li>確認<b>洛克莫丹沒有排隊副本</b>，只有「摩格洛斯堡壘(Mo\'grosh Stronghold)」這種開放世界小型地城（跟鐵爐堡「大廳之殿」不是同一類，純粹是怪物巢穴，不是排隊副本）。</li>' +
           '<li>🔍<b>密道/彩蛋：這次誠實查無</b>，查到的「小動物/love表情互動」成就類小彩蛋跟真正密道性質不同（是探索成就玩法，不是隱藏空間），沒有當密道收錄。</li>' +
           '<li>⚠️<b>「Thelsamar」這個主要城鎮這次沒有翻譯成中文</b>——WebSearch只在一個搜尋引擎自動摘要裡看過「瑟拉瑪」這個寫法，但找不到任何原始頁面逐字確認這個翻譯，為了不要重蹈之前「暮色森林/達克希爾」被抓到亂翻的教訓，這次<b>保留英文原名不翻，等你之後遊戲裡看到正式中文名稱再告訴我</b>。</li>' +
@@ -971,6 +971,39 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'來源給的x座標是0，剛好在地圖最左邊緣，可能代表「緊貼西側邊界」，信心度中等偏低，去之前務必先用小地圖確認。'},
       ],
     },
+    searinggorge: {
+      label:'鑄魔谷',
+      mapImg:'searinggorge-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>這次沒有查到永恆版專屬逐字稿攻略（games.gg的鑄魔谷頁面只讀到摘要），全靠WebSearch摘要跨站交叉比對退回經典版資料，整體信心度中等偏低，跟荒蕪之地/淒涼之地差不多。' +
+        '<ul>' +
+          '<li>⚠️<b>既有頁面誤譯更正：洛克莫丹頁原本把「鑄魔谷(Searing Gorge)」誤寫成「燃燒平原」</b>——「燃燒平原」其實是另一個完全不同的區域Burning Steppes的中文名，兩個名字撞名了，已回頭修正洛克莫丹頁那處。累計本專案誤譯抓到9個。</li>' +
+          '<li><b>聯盟方入口被鎖</b>：官方經典版規則是「從洛克莫丹南下的正門要先完成任務線拿到[鑄魔谷鑰匙]才能開」，部落方則是直接從荒蕪之地卡加斯南邊的通道進來，不需要鑰匙。這條規則這次沒有查到WoW Forever是否保留，先依本專案已確認的「永恆版走舊版地形/規則」慣例假設仍然存在，但<b>沒有專屬資料直接證實</b>，請實際嘗試時留意。</li>' +
+          '<li>🎯<b>重點：Thorium Point（索瑞姆據點，譯名未查證）</b>——這座城是整個區域的任務中樞，查到座標約(37,30)，位於地圖北側的一塊台地，雷銅兄弟會(Thorium Brotherhood)的據點。<b>這裡是聯盟/部落雙方共用的中立飛行點</b>，跟千針石林「只有部落方」的情況不同，是少數兩邊都能用的據點，值得完整記錄。</li>' +
+          '<li>Thorium Point內部NPC：旅店老闆<b>Velma Rockslide</b>、馬廄管理員<b>Karn Cragcare</b>。<b>飛行管理員姓名查到兩個互相矛盾的說法</b>——一份資料寫Doug Deepdown，另一份寫Lanie Reed，這次兩個都記錄下來但沒有選邊站，請實地核對後告訴我正確的那個。</li>' +
+          '<li>🔍<b>密道/彩蛋：這次查到一個——小地圖上的隱藏笑臉圖案</b>。兩份資料描述略有出入：一份說「在黑炭洞穴(Blackchar Cave)稍微往北、把小地圖縮到最小就能看到」，另一份說「在鑄魔谷西南角的山形本身就藏著一張臉，只有在小地圖上看得出來，不是貼圖」——兩種描述可能講的是同一個彩蛋，也可能是兩個，這次沒有自己判斷合併，兩種說法都記錄，供你探索時對照。</li>' +
+          '<li>地理：<b>北接荒蕪之地</b>（已在荒蕪之地頁確認，經卡加斯南側通道，那頁座標(0,63)是地圖邊緣極端值，這次在本頁對應位置補上較精確的(5.82,60.44)，來源是另一份WoW Forever/經典版綜合攻略，兩個數字不完全一致，信心度中等，建議以這筆較精確的為主）；<b>西南接洛克莫丹</b>（已在洛克莫丹頁確認，經Valley of Kings/Stonewraught Pass，雙方都沒有查到精確交界座標）；<b>北經黑石山(Blackrock Mountain)接燃燒平原(Burning Steppes)</b>——黑石山這個地標直接畫在這張地圖的西北側（地圖圖面本身就有標示），但<b>黑石山深處的地下城（黑石深淵/黑石塔/熔火之心）入口實際上算在鑄魔谷境內還是燃燒平原境內，這次沒有查到明確資料區分，只在地圖上標出「黑石山」這個地標本身，沒有另外猜測地下城入口的精確座標</b>，燃燒平原這個區域目前還沒有建頁，之後做燃燒平原時要回頭核對。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'sg-thoriumpoint', name:'Thorium Point（索瑞姆據點，譯名未查證）', role:'中立據點：雷銅兄弟會基地，整個區域的任務中樞，聯盟/部落雙方共用', cat:'poi', district:'地圖北側台地', coords:[37,30], source:'跨站交叉比對（WebSearch摘要，無逐字稿）'},
+        {id:'sg-innkeeper', name:'Velma Rockslide', role:'旅店老闆：可設定爐石', cat:'poi', district:'Thorium Point', coords:[37.3,30.2], source:'warcraft.wiki.gg/wiki/Searing_Gorge_NPCs（確認人在此據點，未給座標）',
+          caution:'只確認「這位NPC在Thorium Point」，沒有查到任何來源給精確座標，點位是圍繞據點概略位置手動分散的，信心度偏低，去之前務必先用小地圖確認。'},
+        {id:'sg-stable', name:'Karn Cragcare', role:'馬廄管理員：可租借坐騎', cat:'poi', district:'Thorium Point', coords:[36.7,29.8], source:'warcraft.wiki.gg/wiki/Searing_Gorge_NPCs（確認人在此據點，未給座標）',
+          caution:'同上，只確認人在此據點，沒有查到座標數字，概略分散點位，信心度偏低。'},
+        {id:'sg-flight', name:'飛行管理員：Doug Deepdown 或 Lanie Reed（兩份來源姓名矛盾，未能確認哪個正確）', role:'交通：飛行管理員，聯盟/部落雙方共用的中立飛行點', cat:'transport', icon:'🦅', district:'Thorium Point', coords:[37.1,30.4], source:'warcraft.wiki.gg/wiki/Searing_Gorge_NPCs（列Doug Deepdown）vs 另一份飛行點清單（列Lanie Reed）',
+          caution:'兩份來源對飛行管理員姓名說法不一致，這次沒有自己選邊站，兩個都記錄，實際到了現場麻煩告訴我正確姓名。座標本身也是概略估計，無精確數字來源。'},
+        {id:'sg-secret-smileyface', name:'小地圖隱藏笑臉圖案', role:'🔍密道/彩蛋：把小地圖縮到最小觀察，兩份資料描述位置略有出入——一說在黑炭洞穴(Blackchar Cave)稍微往北，一說整個鑄魔谷西南角的山形本身就是一張臉，兩種說法都記錄，未確定是否為同一處', cat:'poi', icon:'🔍', district:'黑炭洞穴附近／地圖西南角（兩種說法並列）', coords:[15,55], source:'warcraft.wiki.gg/wiki/Easter_eggs ＋ warcraft.wiki.gg/wiki/Talk:Searing_Gorge（兩份經典版資料描述不完全一致）',
+          caution:'兩份來源對這個彩蛋的確切位置描述不一致，座標是概略估計其中一種說法的位置，不保證準確，也沒有查到WoW Forever是否保留，純供參考探索。'},
+        {id:'sg-blackrockmtn', name:'黑石山（Blackrock Mountain）地標', role:'地標：地圖本身標示的山脈地標，黑石深淵/黑石塔/熔火之心等地下城都在這座山的某處，但<b>這次沒有查到這些地下城入口是算鑄魔谷境內還是燃燒平原境內</b>，只標地標本身位置，沒有猜測地下城入口座標', cat:'poi', icon:'⛏️', district:'地圖西北側', coords:[22,20], source:'guildorder.com地圖圖面本身的地標標示（概略估計標籤位置）',
+          caution:'座標是依地圖圖面上「BLACKROCK MOUNTAIN」文字標籤位置概略估計的，不是任何站台給的實際數字；地下城入口本身的座標這次沒有查到，等燃燒平原那頁之後建立時要回頭核對清楚。'},
+        {id:'sg-route-badlands', name:'往荒蕪之地（北，經卡加斯南側通道）', role:'區域出入口：鑄魔谷→荒蕪之地，對應荒蕪之地頁已記錄的「往鑄魔谷」出口，那頁座標(0,63)是地圖邊緣極端值，這裡補上較精確的數字', cat:'route', district:'地圖北側邊界', coords:[5.82,60.44], source:'跨站交叉比對（WebSearch摘要列出的進入鑄魔谷座標，與荒蕪之地頁(0,63)不完全一致）',
+          caution:'這個座標跟荒蕪之地頁記錄的(0,63)不完全一致，兩邊都沒有逐字稿來源可以篩選哪個對，先並列保留，建議實地走一趟確認哪組數字準。'},
+        {id:'sg-route-burningsteppes', name:'往燃燒平原（北，經黑石山）', role:'區域出入口：鑄魔谷→燃燒平原(Burning Steppes)，要穿過黑石山，燃燒平原這個區域目前還沒建頁', cat:'route', district:'地圖西北側，近黑石山', coords:[25,15], source:'warcraft.wiki.gg/wiki/Burning_Steppes_(Classic)（文字描述「經黑石山」，無精確交界座標）',
+          caution:'座標是純方向性猜測（黑石山附近的大概位置），不是任何來源給的實際數字，去之前務必先用小地圖確認，之後做燃燒平原那頁時要回頭對照。'},
+      ],
+    },
     feralas: {
       label:'菲拉斯',
       mapImg:'feralas-map.webp',
@@ -1037,7 +1070,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       ],
     },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','searinggorge'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
