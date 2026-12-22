@@ -807,23 +807,31 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           '<li>確認<b>洛克莫丹沒有排隊副本</b>，只有「摩格洛斯堡壘(Mo\'grosh Stronghold)」這種開放世界小型地城（跟鐵爐堡「大廳之殿」不是同一類，純粹是怪物巢穴，不是排隊副本）。</li>' +
           '<li>🔍<b>密道/彩蛋：這次誠實查無</b>，查到的「小動物/love表情互動」成就類小彩蛋跟真正密道性質不同（是探索成就玩法，不是隱藏空間），沒有當密道收錄。</li>' +
           '<li>⚠️<b>「Thelsamar」這個主要城鎮這次沒有翻譯成中文</b>——WebSearch只在一個搜尋引擎自動摘要裡看過「瑟拉瑪」這個寫法，但找不到任何原始頁面逐字確認這個翻譯，為了不要重蹈之前「暮色森林/達克希爾」被抓到亂翻的教訓，這次<b>保留英文原名不翻，等你之後遊戲裡看到正式中文名稱再告訴我</b>。</li>' +
-          '<li>Thelsamar鎮上的NPC清單（旅店老闆、飛行管理員、商人等）查到wiki列出的名字，但<b>完全沒有任何座標數據</b>，這次整個鎮只放一個「城鎮中心」概略點位代表，不是每位NPC各自的位置，信心度是這張圖裡最低的。wiki原本列出一串「術士/法師/薩滿/聖騎士」等職業訓練師，但矮人/侏儒照種族規則不能選這些職業，這份名單疑似混到非正式/過時資料，這次沒有採用，只收錄確定合理的旅店老闆/飛行管理員/採礦鍛造類專業訓練師。</li>' +
+          '<li>⚠️<b>2026-12-22補點更正：之前整批拒收的「職業訓練師清單」其實要分開看，不是全部都不合理</b>——wowpedia.fandom.com這份清單混了法師(Gindle the Green)、薩滿(Grenhild Darktalon)、術士(Solbin Shadowcog)這幾個矮人/侏儒不能選的職業（<b>薩滿在經典版本來就是部落專屬職業，矮人鎮出現薩滿訓練師明顯是資料錯誤/雜訊</b>，這點印證了之前「整批不採用」的判斷方向是對的），但清單裡其實也混了<b>盜賊(Galda Bronzeblade)、戰士(Grendin Swiftaxe)、聖騎士(Faldoc Stonefaith)</b>這三個矮人確實可以選的職業訓練師，之前因為整批一起拒收，連這三筆合理的也一起漏掉了，這次補查後確認矮人種族限制沒有問題，把這三位加回來。另外清單裡還有獵人訓練師Belda Wildheart跟牧師訓練師Priestess Baerla（矮人也能選這兩個職業），但<b>本專案目前沒有獵人／牧師這兩個獨立分類</b>，這次先不畫圖釘，只在這裡文字記錄，等之後有需要再加分類。</li>' +
+          '<li>Thelsamar鎮上的NPC清單這次改成跟尼耶爾前哨站/羽月要塞一樣，拆成多個聚集的獨立圖釘，但<b>依舊完全沒有任何來源給過座標數字</b>，每個點位都是圍繞原本「城鎮中心」概略位置手動分散出來的，信心度是這張圖裡最低的，去之前務必先用小地圖確認。</li>' +
+          '<li><b>確認Thelsamar沒有銀行、拍賣場</b>——查到的NPC清單裡只有一般商品商人(Yanni Stoutheart)、烘焙商人、漁夫、馬廄管理員(Lina Hearthstove)跟鎮長這些生活類NPC，沒有銀行員，符合小型據點規模，這次沒有另外畫圖釘（這幾位生活類NPC跟職業訓練師性質不同，優先度較低先不收錄）。「Thelsamar」這個鎮名這次也再查了一次wowhead.com/tw跟forever/tw，依舊查無任何繁中頁面收錄，維持英文原名不翻譯。</li>' +
           '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
         '</ul>',
       extra:
         '<b style="color:var(--ink)">補充：</b>這張地圖是目前八張野外地圖裡資料最薄弱的一張，主要是因為永恆版專屬的逐字稿攻略站都沒有洛克莫丹的文章，只能退回經典版wiki資料且不含座標。如果你之後實地走一趟，座標/翻譯/密道這幾塊都很需要你幫忙截圖校正。',
       npcs: [
-        {id:'lm-thelsamar', name:'Thelsamar', role:'主要城鎮：矮人聚落，中文譯名未查證不翻譯，英文原名直接標示', cat:'poi', district:'地圖西側偏南（wiki描述「位於湖的西南岸／丹莫洛以東」，無精確座標）', coords:[35,55],
+        {id:'lm-thelsamar', name:'Thelsamar', role:'主要城鎮：矮人聚落，中文譯名未查證不翻譯，英文原名直接標示（2026-12-22：鎮上細節NPC已拆成下方多個獨立圖釘，這個點位代表鎮中心大致位置）', cat:'poi', district:'地圖西側偏南（wiki描述「位於湖的西南岸／丹莫洛以東」，無精確座標）', coords:[35,55],
           source:'warcraft.wiki.gg/wiki/Thelsamar + warcraft.wiki.gg/wiki/Loch_Modan_(Classic)',
           caution:'座標是依wiki文字描述「湖西南岸」概略估計，不是任何來源給的數字，整張圖信心度最低的一筆，去之前務必先用小地圖確認方向。'},
-        {id:'lm-innkeeper', name:'Innkeeper Hearthstove', role:'旅店老闆：所在Stoutlager Inn，可設定爐石', cat:'poi', district:'Thelsamar鎮上', coords:[35,55], source:'warcraft.wiki.gg/wiki/Thelsamar',
-          caution:'座標沿用城鎮概略位置，不是這位NPC獨立的精確座標。'},
-        {id:'lm-gryphon', name:'Thorgrum Borrelson', role:'交通：飛行管理員，飛點含鐵爐堡、米奈希爾港(濕地)、避難哨站(阿拉希高地)', cat:'transport', icon:'🦅', district:'Thelsamar鎮上', coords:[35,55], source:'warcraft.wiki.gg/wiki/Thelsamar',
-          caution:'座標沿用城鎮概略位置，不是這位NPC獨立的精確座標。飛行目的地清單是wiki經典版資料，永恆版是否完全相同未驗證。'},
-        {id:'lm-mining', name:'Brock Stoneseeker', role:'專業訓練師：採礦', cat:'tailoring', district:'Thelsamar鎮上', coords:[35,55], source:'warcraft.wiki.gg/wiki/Thelsamar',
-          caution:'座標沿用城鎮概略位置。這裡的cat借用「裁縫」分類的視覺樣式代表「專業技能類」，不是真的裁縫訓練師，因為頁面目前還沒有獨立的採礦/鍛造/煉金分類，先沿用同一組顏色。'},
-        {id:'lm-blacksmith', name:'Grumnus Steelshaper', role:'專業訓練師：鍛造', cat:'tailoring', district:'Thelsamar鎮上', coords:[35,55], source:'warcraft.wiki.gg/wiki/Thelsamar',
-          caution:'座標沿用城鎮概略位置，cat借用裁縫分類樣式，說明同上。'},
+        {id:'lm-innkeeper', name:'Innkeeper Hearthstove', role:'旅店老闆：所在Stoutlager Inn，可設定爐石', cat:'poi', district:'Thelsamar鎮上', coords:[34.7,54.8], source:'warcraft.wiki.gg/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，不是這位NPC獨立的精確座標。'},
+        {id:'lm-gryphon', name:'Thorgrum Borrelson', role:'交通：飛行管理員，飛點含鐵爐堡、米奈希爾港(濕地)、避難哨站(阿拉希高地)', cat:'transport', icon:'🦅', district:'Thelsamar鎮上', coords:[35.3,54.6], source:'warcraft.wiki.gg/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，不是這位NPC獨立的精確座標。飛行目的地清單是wiki經典版資料，永恆版是否完全相同未驗證。'},
+        {id:'lm-mining', name:'Brock Stoneseeker', role:'專業訓練師：採礦', cat:'tailoring', district:'Thelsamar鎮上', coords:[34.5,55.3], source:'warcraft.wiki.gg/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的。這裡的cat借用「裁縫」分類的視覺樣式代表「專業技能類」，不是真的裁縫訓練師，因為頁面目前還沒有獨立的採礦/鍛造/煉金分類，先沿用同一組顏色。'},
+        {id:'lm-blacksmith', name:'Grumnus Steelshaper', role:'專業訓練師：鍛造', cat:'tailoring', district:'Thelsamar鎮上', coords:[35.5,55.4], source:'warcraft.wiki.gg/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，cat借用裁縫分類樣式，說明同上。'},
+        {id:'lm-rogue', name:'Galda Bronzeblade', role:'盜賊職業訓練師（矮人可以選盜賊，種族規則上合理）', cat:'rogue', district:'Thelsamar鎮上', coords:[34.8,55.6], source:'wowpedia.fandom.com/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，不是精確座標。這位NPC之前被誤歸類在「整批不合理所以不採用」的名單裡一起漏掉，這次重新核對種族規則後確認矮人可以選盜賊，補回來，但來源是wowpedia鏡像站而非warcraft.wiki.gg本站，信心度中等。'},
+        {id:'lm-warrior', name:'Grendin Swiftaxe', role:'戰士職業訓練師（矮人可以選戰士，種族規則上合理）', cat:'warrior', district:'Thelsamar鎮上', coords:[35.6,54.9], source:'wowpedia.fandom.com/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，不是精確座標。說明同盜賊訓練師那筆，之前整批漏掉這次補回來，信心度中等。'},
+        {id:'lm-paladin', name:'Faldoc Stonefaith', role:'聖騎士職業訓練師（矮人可以選聖騎士，種族規則上合理）', cat:'paladin', district:'Thelsamar鎮上', coords:[35.0,54.5], source:'wowpedia.fandom.com/wiki/Thelsamar',
+          caution:'座標是圍繞城鎮概略位置手動分散出來的，不是精確座標。說明同盜賊訓練師那筆，之前整批漏掉這次補回來，信心度中等。這份清單同時也列了法師/薩滿/術士訓練師，矮人不能選這三個職業（薩滿在經典版更是部落專屬），那三筆繼續不採用，只有盜賊/戰士/聖騎士這三個確認種族合理的訓練師被加回來。'},
         {id:'lm-route-dunmorogh', name:'往丹莫洛（西，經南／北閘口通道）', role:'區域出入口：洛克莫丹→丹莫洛，呼應丹莫洛那頁「往洛克莫丹（東，東側大門）」(83.9,39.2)', cat:'route', district:'地圖西側', coords:[5,40],
           source:'warcraft.wiki.gg/wiki/Loch_Modan_(Classic)（地理鄰接表，無精確座標）',
           caution:'方向性推估，請先用遊戲內小地圖確認。這筆跟丹莫洛那頁的出入口方向吻合（丹莫洛往東＝洛克莫丹往西），不需要回頭修正丹莫洛那邊。'},
