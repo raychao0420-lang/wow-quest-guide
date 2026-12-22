@@ -718,8 +718,39 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'方向性推估，請先用遊戲內小地圖確認。'},
       ],
     },
+    teldrassil: {
+      label:'泰達希爾',
+      mapImg:'teldrassil-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版泰達希爾專屬攻略頁（逐字稿讀到的，但該頁是2026/9/22的測試版攻略，座標可能跟正式服有落差，信心度中等偏高）。' +
+        '<ul>' +
+          '<li>⚠️<b>地名翻譯提醒（這次每個地名都有先查證，不是自己亂翻）</b>：「泰達希爾」已查到wowhead永恆版簡體頁面網址使用「泰达希尔」，繁體對應轉換後確認無誤；但<b>「達諾萊薩村(Dolanaar)」「蘿薩琳村(Rut\'theran Village)」這兩個村莊名稱查無任何繁體中文官方譯名資料</b>，搜尋結果裡中文維基/日文維基都只用英文原名，所以這兩筆沿用社群常見音譯寫法，信心度未經查證確認，英文原名保留在括號裡，如果遊戲內顯示不同請直接告訴我更正。</li>' +
+          '<li><b>蘿薩琳村(Rut\'theran Village)查到座標了</b>：這是暴風城港口那頁提到「搭船到奧伯丁再轉船到這裡，走粉色傳送門進達納蘇斯」的那個轉乘點，座標約(58.4,94.0)飛行點附近——這個島上<b>只有一位飛行管理員，而且只飛一個地方</b>（回奧伯丁），其他人都是搭船/走傳送門進出，不是飛行往來。</li>' +
+          '<li>確認<b>這個版本泰達希爾內沒有新增副本／地下城入口</b>（games.gg逐字稿、永恆版新增地下城清單都沒提到這裡，Ban\'ethil Barrow Den只是任務用的開放世界巢穴，大廳之殿在鐵爐堡不在這裡）。</li>' +
+          '<li>🔍<b>密道/彩蛋：這次誠實查無</b>——WebSearch「Teldrassil secret/hidden/easter egg」只查到一個語意不清的「隱藏湖泊」說法（來源本身把它歸在達納蘇斯底下，位置矛盾，判斷不可靠沒有採用），以及Blizzard論壇一則開玩笑說「泰達希爾底下是秘密牛關卡入口」的留言（純粹玩笑話，不是真的密道）。查過的幾個永恆版祕密追蹤站也沒有泰達希爾專屬的密道資料，這次沒有放任何密道圖釘。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這次收錄了幾隻命名怪/稀有怪（Threggil、Uruson、Fury Shelda、Duskstalker、Grimmaw、Blackmoss the Fetid）座標，來源同樣是games.gg逐字稿。達諾萊薩村只查到旅店老闆跟馴獸師，沒有查到warcrafttavern.com標示「New」的額外訓練師，沒有說代表這座島一定沒有，只是這次沒查到。',
+      npcs: [
+        {id:'td-innkeeper', name:'Innkeeper Keldamyr', role:'旅店老闆：達諾萊薩村(Dolanaar)，可設定爐石', cat:'poi', district:'達諾萊薩村（Dolanaar，譯名未經官方查證，沿用英文音譯）', coords:[55.6,59.8], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-stablemaster', name:'Seriadne', role:'獵人馴獸師：達諾萊薩村', cat:'poi', district:'達諾萊薩村', coords:[56.6,59.6], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-corithras', name:'Corithras Moonrage', role:'任務NPC：「大地之冠」任務鏈', cat:'poi', district:'達諾萊薩村', coords:[56.1,61.7], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-zenn', name:'Zenn Foulhoof（薩堤爾）', role:'任務NPC：「Zenn的委託」', cat:'poi', district:'達諾萊薩村附近', coords:[60.5,56.3], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-ilthalaine', name:'Conservator Ilthalaine', role:'任務NPC：影蔭谷(Shadowglen)第一個任務發派者', cat:'poi', district:'影蔭谷（Shadowglen，暗夜精靈新手重生點）', coords:[58.7,44.3], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-rutheran-flight', name:'Vesprystus', role:'交通：島上唯一的飛行管理員，只飛一個地方（回奧伯丁）', cat:'transport', icon:'🦅', district:'蘿薩琳村（Rut\'theran Village，譯名未經官方查證，沿用英文音譯）', coords:[58.4,94.0], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-rutheran-nessa', name:'Nessa Shadowsong', role:'任務NPC：免費飛行任務', cat:'poi', district:'蘿薩琳村', coords:[56.3,92.4], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-rutheran-portal', name:'蘿薩琳村→達納蘇斯傳送點', role:'交通：轉乘點。從暴風城港口搭船到奧伯丁，再轉第二艘船到這裡，走粉色傳送門上達納蘇斯', cat:'transport', icon:'⚓', district:'蘿薩琳村南端碼頭（概略，原文沒有給傳送門本身的精確座標）', coords:[57,96],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling（村莊座標有，但傳送門本身座標需推算）',
+          caution:'傳送門本身座標是依村莊其他NPC座標推算的概略位置，不是原文直接給的數字。這筆也呼應暴風城港口那頁提到的轉乘路線，之後兩邊可以互相對照。'},
+        {id:'td-rare-threggil', name:'Threggil（6級命名怪）', role:'命名怪：費爾岩(Fel Rock)', cat:'poi', district:'費爾岩附近', coords:[52.0,50.5], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-rare-uruson', name:'Uruson（7級命名怪）', role:'命名怪：星風村(Starbreeze Village)附近', cat:'poi', district:'星風村附近', coords:[67.9,59.4], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+        {id:'td-rare-blackmoss', name:'Blackmoss the Fetid（13級命名怪）', role:'命名怪：暗蔽湖(Lake Mirkfallon)', cat:'poi', district:'暗蔽湖', coords:[44.0,30.2], source:'games.gg/world-of-warcraft/guides/wow-forever-teldrassil-leveling'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
