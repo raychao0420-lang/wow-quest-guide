@@ -239,7 +239,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
 
   <div class="panel" id="extraNotes" style="font-size:13px; color:var(--ink-soft)"></div>
 
-  <footer>整理日期 2026-12-22 · 下一步：野外地區（西部荒野／赤脊山／闇影之松森林）陸續補上，部落城市暫緩</footer>
+  <footer>整理日期 2026-12-22 · 聯盟野外地區四張全部完成（艾爾文森林／西部荒野／赤脊山／闇影之松森林），部落城市暫緩</footer>
 </div>
 
 <script>
@@ -383,10 +383,10 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'metabot.gg這頁座標標示是「經典版(Classic)資料」，官方自己都還沒確認是不是完全適用永恆版，信心度比其他城市同類資料低，請優先核對。'},
         {id:'dn-druid2', name:'Mathrengyl Bearwalker', role:'德魯伊職業訓練師', cat:'druid', district:'德魯伊公會', coords:[35.4,8.4], source:'metabot.gg',
           caution:'同上，座標來自metabot.gg標示的經典版資料，尚未確認是否適用永恆版。'},
-        {id:'dn-warrior1', name:"Arias'ta Bladesinger", role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[58.4,34.9], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
-        {id:'dn-warrior2', name:'Darnath Bladesinger', role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[58.4,35.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
-        {id:'dn-warrior3', name:'Sildanair', role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[62.1,42.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）',
-          caution:'這三筆戰士座標跟盜賊/德魯伊一樣，各站台之間略有出入，信心度中等，建議到現場核對。'},
+        {id:'dn-warrior1', name:"Arias'ta Bladesinger", role:'戰士職業訓練師', cat:'warrior', district:'戰士台地（原譯「戰士平台」，2026-12-22翻譯校對後更正為官方慣用譯名）', coords:[58.4,34.9], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
+        {id:'dn-warrior2', name:'Darnath Bladesinger', role:'戰士職業訓練師', cat:'warrior', district:'戰士台地', coords:[58.4,35.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
+        {id:'dn-warrior3', name:'Sildanair', role:'戰士職業訓練師', cat:'warrior', district:'戰士台地', coords:[62.1,42.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）',
+          caution:'這三筆戰士座標跟盜賊/德魯伊一樣，各站台之間略有出入，信心度中等，建議到現場核對。另外這座城區域名稱原本翻成「戰士平台」，查證後英文原名是Warrior\'s Terrace，比較常見的繁中譯法是「戰士台地」，已經修正，但這次翻譯校對只能用搜尋引擎間接查證（Wowhead繁中版網站本身連不上，一直重導向失敗），信心度中等，不是100%對照官方介面確認過。'},
       ],
     },
     orgrimmar: {
@@ -621,11 +621,62 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'這是永恆版新增的內容，原文完全沒給座標，這個點位純粹是在地圖中段隨意佔位，真正岔路口在哪完全不知道，務必當作「某處有這條路」而不是「就是這一點」，找到後麻煩截圖告訴我。'},
       ],
     },
+    duskwood: {
+      label:'闇影之松森林',
+      mapImg:'duskwood-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>座標整理自games.gg的永恆版闇影之松森林專屬攻略頁（逐字稿讀到的，信心度較高），密道資訊交叉比對blazingboost.com的祕密追蹤站。' +
+        '<ul>' +
+          '<li>⚠️<b>地理矛盾未解</b>：games.gg原文寫「闇影之松森林東邊是西部荒野」，暗示兩區直接接壤有橋銜接；但<b>之前做西部荒野時已經查證過官方經典版地理上西部荒野只跟艾爾文森林接壤</b>，兩個來源互相矛盾，這次沒有自己選邊站，兩種說法都在對應的route圖釘caution裡列出，待你實地走過確認哪個是對的。</li>' +
+          '<li>確認無新增副本：games.gg逐字稿、以及永恆版新增9個地下城的完整清單裡，都沒有闇影之松森林的地下城入口，Dawning Woods Catacombs只是稀有怪Lord Malathrom的巢穴（開放世界洞穴，不是排隊副本），已說明清楚。</li>' +
+          '<li>⚠️<b>密道修正</b>：原本預期這裡有「暮色之鄉」「Addle\'s Stead」「Raven Hill Terrace」這幾個知名密道，查證後發現：暮色之鄉(Twilight Grove)其實<b>只是一個考古挖掘點，沒有任何隱藏機制</b>，不需要特殊方式進入；Addle\'s Stead是地表上的廢棄農場廢墟，<b>也沒有描述任何解謎/隱藏要素</b>；「Raven Hill Terrace」這個名字<b>查無實證，可能根本不存在</b>，這幾個原本以為是「密道」的地方其實都只是普通地標，已經改成一般地標分類，不再標成密道，避免誤導你去找根本不存在的機關。</li>' +
+          '<li>🔍<b>真正查到的密道：「Dawn Waker」祕密鏈會經過闇影之松森林</b>，需要在這裡拿到一個「守夜人火把(Night Watchman\'s Torch)」，但來源網站完全沒給這個火把的確切座標或NPC名字，只說「經過艾爾文森林、Zephras島、進入闇影之松森林，取得守夜人火把」，拿到後要帶回Zephras島點燃一座古老廢墟，才會進入下一步。這個點位用「守夜者營地(Watcher Dodds, 45,67)」的座標代替佔位，<b>是用地名聯想猜的，不是來源直接給的座標，信心度低</b>。這條「Dawn Waker」鏈跟西部荒野那張地圖提到的「舒適睡袋→石頭鑰匙(Stone Key)」鏈<b>是兩條不同的祕密鏈</b>，目前都還沒被社群完全解開。</li>' +
+          '<li>Darkshire（鎮上）<b>查無旅店老闆名字跟任何商人名字</b>，原文只提到酒館建築「猩紅渡鴉酒館(Scarlet Raven Tavern)」，沒有NPC名字，這點是這份資料最大的缺口。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這次也順便做了一輪翻譯校對，達納蘇斯「戰士平台」已更正為「戰士台地」（原名Warrior\'s Terrace），但因為Wowhead繁中版網站這次連不上（一直重導向失敗），沒辦法對整個檔案逐一比對官方介面，這只是部分校對，不是全面驗證過，之後如果你在遊戲裡看到地名跟這裡標的不一樣，麻煩直接告訴我。',
+      npcs: [
+        {id:'dw-darkshire', name:'達克希爾鎮（Darkshire）', role:'主要城鎮：猩紅渡鴉酒館(Scarlet Raven Tavern)所在地，等級20-30練功主要據點', cat:'poi', district:'地圖中段', coords:[74,46], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'查無旅店老闆或任何商人的名字，原文只確認酒館名稱跟幾位任務NPC，這是目前整份闇影之松森林資料裡最大的缺口。座標是依附近幾個已知NPC座標（Elaine Carevin 75,49等）推算的鎮中心位置，不是鎮本身的精確座標。'},
+        {id:'dw-flight', name:'達克希爾飛行管理員', role:'交通：飛行點，在鎮西側', cat:'transport', district:'達克希爾西側', coords:[77,44], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'原文只寫「roughly 77,44」，概略位置。'},
+        {id:'dw-elaine', name:'Elaine Carevin', role:'任務NPC：達克希爾', cat:'poi', district:'達克希爾', coords:[75,49], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-sirra', name:"Sirra Von'Indi", role:"任務據點：「范勒家族(Valor Family)」永恆版新增任務鏈起點", cat:'poi', district:'達克希爾', coords:[72.6,47.6], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-avette', name:'Avette Fellwood', role:'任務據點：收「血跡斑斑的信」(Remember That I Love You，永恆版新增任務，從暴風城Orphan Matron Nightingale那邊接來的)', cat:'poi', district:'達克希爾', coords:[73.1,44.6], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-ravenhill-tome', name:"闇鴉之書(Raven Hill Tome)", role:'任務道具：「范勒家族」任務鏈的下一步', cat:'poi', district:'雷文希爾（Raven Hill）', coords:[21.1,55.6], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-nightwatch', name:'守夜者營地（Night Watch camp）＋Watcher Dodds', role:'任務據點：「八腳威脅」等任務；⚠️也標成「Dawn Waker」密道鏈守夜人火把的猜測位置（詳見警示區說明，非來源直接給的座標）', cat:'poi', icon:'🔍', district:'地圖中段偏南', coords:[45,67], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide（營地座標）＋blazingboost.com（火把的猜測位置，非原文座標）'},
+        {id:'dw-sven', name:"Sven's Camp（Sven Yorgen／Lars）", role:'任務據點：「莫本特·費爾(Morbent Fel)」任務鏈、「狼群環伺」', cat:'poi', district:'地圖西南側', coords:[7.8,34.0], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-grave', name:'風化的墓穴（A Weathered Grave）', role:'任務據點：「摩根·拉迪莫爾(Morgan Ladimore)」任務鏈', cat:'poi', district:'地圖西北側', coords:[17.7,29.1], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-chest', name:'大路北側寶箱', role:'任務據點：路邊寶箱', cat:'poi', district:'地圖中段大路旁', coords:[61,29], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'原文只說「有人回報在61,29一帶」，不是確認過的精確座標。'},
+        {id:'dw-merrick', name:"梅里克之弓（Merrick's Bow）任務區：Splinter Fist食人魔", role:'任務據點：永恆版新增任務，擊殺Splinter Fist食人魔戰士/監工', cat:'poi', district:'地圖東南側', coords:[35,75], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide'},
+        {id:'dw-twilight', name:'暮色之鄉考古挖掘點（Twilight Grove Digsite）', role:'地標：夜精靈考古挖掘點，中間有大樹跟月井，地下通往翡翠夢境的傳送門之一；<b>不是密道，不需要特殊方式進入，純粹是地圖中央的一般地標</b>', cat:'poi', district:'地圖正中央', coords:[47,44], source:'warcraft.wiki.gg/wiki/Twilight_Grove（圖說標註47,44；另外wiki正文也提過一條「47,60附近有條小路可以走進樹林」，兩個數字不確定是同一個點還是不同入口，僅供參考）',
+          caution:'原本預期這裡是知名密道，查證後發現官方wiki沒有描述任何隱藏機制，只是一個考古點，已經更正說明，避免你誤以為需要特殊操作才能進去。'},
+        {id:'dw-rare-lupos', name:'Lupos（稀有怪，可馴服）', role:'23級，出沒於Darkened Bank跟Brightwood Grove一帶，重生間隔4-6小時', cat:'poi', district:'地圖西北側一帶', coords:[30,35], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'原文沒有給精確座標，只說兩個出沒區域的地名，這個點位是抓兩個地名中間的概略位置。'},
+        {id:'dw-rare-naraxis', name:'Naraxis（稀有怪，可馴服）', role:'27級，達克希爾東南方洞穴，重生間隔5-8小時', cat:'poi', district:'達克希爾東南', coords:[82,52], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'原文只說「達克希爾東南方的洞穴」，沒有精確座標，這是方向性估計。'},
+        {id:'dw-malathrom', name:'Lord Malathrom（稀有怪）', role:'31級，巢穴在Dawning Woods Catacombs（開放世界洞穴，不是排隊副本），會召喚Sloth跟Sludge', cat:'poi', district:'地圖中北側', coords:[52,30], source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide',
+          caution:'原文沒給Dawning Woods Catacombs的精確座標，這是方向性估計。'},
+        {id:'dw-route-elwynn', name:'往艾爾文森林（北）', role:'區域出入口：闇影之松森林→艾爾文森林，走路或游過河', cat:'route', district:'地圖北側', coords:[56,4],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide（文中有提到方向但無精確座標）',
+          caution:'方向性推估，請先用遊戲內小地圖確認；跟艾爾文森林那張圖的(56,97)「往闇影之松森林」出口方向上吻合。'},
+        {id:'dw-route-redridge', name:'往赤脊山（東北，經三岔路口）', role:'區域出入口：闇影之松森林→赤脊山，過橋', cat:'route', district:'地圖東北側', coords:[85,15],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide＋赤脊山頁面確認的三岔路口(Three Corners)銜接關係',
+          caution:'方向性推估，跟赤脊山那張圖的三岔路口(15.3,71.5)對應得上（赤脊山西南角對應這裡東北角），但這裡的精確座標沒有來源直接給。'},
+        {id:'dw-route-westfall', name:'往西部荒野（西，有爭議）', role:'區域出入口：⚠️games.gg說這裡有橋直接通西部荒野，但之前western做西部荒野時查證「西部荒野只跟艾爾文森林接壤」，兩邊說法矛盾，哪個對還不確定', cat:'route', district:'地圖西側（推測）', coords:[5,50],
+          source:'games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide（說是直接接壤）vs. 之前西部荒野資料查證的wiki資料（說西部荒野只接艾爾文森林）',
+          caution:'這是整張地圖裡最不確定的一筆，兩個來源互相矛盾，沒有自己選邊站，請你實地走一趟確認到底闇影之松森林跟西部荒野之間有沒有直接的路可以走，結果告訴我後我再修正其中一邊。'},
+        {id:'dw-route-deadwind', name:'往死亡之痕（西南，高等級區域）', role:'區域出入口：闇影之松森林→死亡之痕，卡拉贊所在區域', cat:'route', district:'地圖西南角（推測）', coords:[15,90],
+          source:'依官方經典版地理方位推估，無法在永恆版專屬資料站查到任何出入口座標',
+          caution:'方向性概略猜測；死亡之痕是官方版卡拉贊副本所在地，等級較高，暫時不是這份攻略的練等重點，這筆先放著當地理參考用。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge'];
-  const ZONE_TODO = [
-    {id:'duskwood', label:'闇影之松森林'},
-  ];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood'];
+  const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
   const citySelect = document.getElementById('citySelect');
