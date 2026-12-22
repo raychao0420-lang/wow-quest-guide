@@ -1,0 +1,725 @@
+<title>主城職業指南</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#f1e6c9; --surface:#fffaf4; --surface-2:#e9dab3;
+  --ink:#3b2a1a; --ink-soft:#73604a; --border:#cbb48a;
+  --warlock:#6a3fa0; --tailor:#1f7a68; --bank:#a8761f; --transport:#2868c7;
+  --mage:#1fa7c4; --druid:#6b8e23; --rogue:#5a6270; --warrior:#a13d2e; --paladin:#d4af17;
+  --caution-bg:#fbe9d0; --caution-border:#c77a2e; --caution-ink:#6b3c10;
+  --chip-bg:#e9dab3; --chip-ink:#3b2a1a;
+  --font-display:'Noto Serif TC',serif; --font-body:'Noto Sans TC',sans-serif; --font-mono:'JetBrains Mono',monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#241c12; --surface:#2f2518; --surface-2:#3a2e1c;
+    --ink:#ecdfc2; --ink-soft:#b8a780; --border:#5a4a30;
+    --warlock:#b48ee0; --tailor:#5fc9ae; --bank:#e0b24a; --transport:#7fb2f5;
+    --mage:#6fd4ea; --druid:#a8c766; --rogue:#9aa4b5; --warrior:#e2795f; --paladin:#f0d06a;
+    --caution-bg:#3a2a16; --caution-border:#c77a2e; --caution-ink:#f0c893;
+    --chip-bg:#3a2e1c; --chip-ink:#ecdfc2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#241c12; --surface:#2f2518; --surface-2:#3a2e1c;
+  --ink:#ecdfc2; --ink-soft:#b8a780; --border:#5a4a30;
+  --warlock:#b48ee0; --tailor:#5fc9ae; --bank:#e0b24a; --transport:#7fb2f5;
+  --mage:#6fd4ea; --druid:#a8c766; --rogue:#9aa4b5; --warrior:#e2795f; --paladin:#f0d06a;
+  --caution-bg:#3a2a16; --caution-border:#c77a2e; --caution-ink:#f0c893;
+  --chip-bg:#3a2e1c; --chip-ink:#ecdfc2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:24px; line-height:1.6;
+}
+h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0}
+.wrap{max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:20px}
+header.top{display:flex; flex-direction:column; gap:6px}
+.eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; color:var(--ink-soft); text-transform:uppercase}
+h1{font-size:28px}
+.sub{color:var(--ink-soft); font-size:14px; max-width:60ch}
+
+.city-select{display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--ink-soft)}
+.city-chip{
+  font-family:var(--font-mono); padding:5px 12px; border-radius:999px; border:1px solid var(--border);
+  background:var(--chip-bg); color:var(--chip-ink); cursor:pointer;
+}
+.city-chip.current{background:var(--warlock); color:#fff; border-color:transparent}
+.city-chip.todo{opacity:.55; cursor:not-allowed}
+
+.callout{border:1px solid var(--caution-border); background:var(--caution-bg); color:var(--caution-ink); border-radius:10px; padding:14px 16px; font-size:13.5px}
+.callout b{font-weight:700}
+.callout ul{margin:8px 0 0; padding-left:1.2em}
+.callout li{margin-bottom:4px}
+
+.panel{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px}
+
+.controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px}
+.controls input[type=search]{
+  flex:1 1 200px; min-width:0; padding:9px 12px; border-radius:8px; border:1px solid var(--border);
+  background:var(--surface-2); color:var(--ink); font-family:var(--font-body); font-size:14px;
+}
+.chipbar{display:flex; gap:8px; flex-wrap:wrap}
+.filter-chip{
+  font-family:var(--font-mono); font-size:12.5px; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--border); background:var(--chip-bg); color:var(--chip-ink); cursor:pointer;
+}
+.filter-chip[aria-pressed="true"]{background:var(--warlock); color:#fff; border-color:transparent}
+.filter-chip:focus-visible, .pin:focus-visible, .roster-item:focus-visible, .city-chip:focus-visible{outline:2px solid var(--warlock); outline-offset:2px}
+
+.layout{display:grid; grid-template-columns:minmax(0,1fr); gap:20px}
+@media (min-width:760px){ .layout{grid-template-columns: minmax(260px,420px) minmax(0,1fr)} }
+
+.mapcard{padding:14px}
+.map-toolbar{display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap}
+.map-toolbar button{
+  width:30px; height:30px; border-radius:8px; border:1px solid var(--border);
+  background:var(--chip-bg); color:var(--chip-ink); cursor:pointer; font-size:16px; line-height:1; padding:0;
+}
+.map-toolbar button#zoomReset{width:auto; padding:0 10px; font-size:12.5px; font-family:var(--font-mono)}
+.map-toolbar button:active{background:var(--warlock); color:#fff}
+#zoomLabel{min-width:42px; text-align:center; font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft)}
+.map-hint{font-size:11.5px; color:var(--ink-soft)}
+.mapviewport{
+  position:relative; width:100%; aspect-ratio:1002/668; border-radius:10px; overflow:hidden;
+  border:1px solid var(--border); background:var(--surface-2); touch-action:none; cursor:grab;
+}
+.mapviewport.dragging{cursor:grabbing}
+.mapwrap{position:absolute; inset:0; width:100%; height:100%; transform-origin:0 0; will-change:transform}
+.mapwrap img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; user-select:none; -webkit-user-drag:none}
+#pinLayer{position:absolute; inset:0}
+.map-credit{position:absolute; bottom:6px; right:8px; font-family:var(--font-mono); font-size:9.5px; color:#fff; background:rgba(0,0,0,.45); padding:2px 6px; border-radius:4px}
+.pin{
+  position:absolute; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%;
+  border:1.5px solid #fff; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center;
+  font-size:8px; line-height:1; transform-origin:center;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.5);
+}
+.pin.warlock{background:var(--warlock)}
+.pin.tailoring{background:var(--tailor)}
+.pin.bank{background:var(--bank)}
+.pin.mage{background:var(--mage)}
+.pin.druid{background:var(--druid)}
+.pin.rogue{background:var(--rogue)}
+.pin.warrior{background:var(--warrior)}
+.pin.paladin{background:var(--paladin)}
+.pin.transport{background:var(--transport); border-radius:4px; width:14px; height:14px; margin:-7px 0 0 -7px; font-size:9px}
+.pin[aria-pressed="true"]{outline:2.5px solid var(--ink); outline-offset:1.5px}
+.pin-tip{
+  position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:7px;
+  background:var(--ink); color:var(--bg); font-family:var(--font-mono); font-size:11px; font-weight:600;
+  padding:3px 8px; border-radius:6px; white-space:nowrap; pointer-events:none; z-index:5;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.pin-tip b{font-family:var(--font-body); font-weight:700; margin-right:5px}
+
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; margin-top:10px; color:var(--ink-soft)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.dot{width:10px; height:10px; border-radius:50%; display:inline-block}
+
+.roster{display:flex; flex-direction:column; gap:10px}
+.roster-item{
+  display:flex; flex-direction:column; gap:4px; text-align:left; width:100%;
+  background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer;
+}
+.roster-item[aria-pressed="true"]{border-color:var(--warlock)}
+.roster-row{display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+.roster-name{font-weight:700}
+.roster-role{font-size:12.5px; color:var(--ink-soft)}
+.roster-meta{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-soft); font-family:var(--font-mono); font-variant-numeric:tabular-nums}
+.tag{font-size:10.5px; padding:1px 6px; border-radius:999px; font-family:var(--font-mono)}
+.tag.warlock{background:color-mix(in srgb, var(--warlock) 20%, transparent); color:var(--warlock)}
+.tag.tailoring{background:color-mix(in srgb, var(--tailor) 20%, transparent); color:var(--tailor)}
+.tag.bank{background:color-mix(in srgb, var(--bank) 20%, transparent); color:var(--bank)}
+.tag.transport{background:color-mix(in srgb, var(--transport) 20%, transparent); color:var(--transport)}
+.tag.mage{background:color-mix(in srgb, var(--mage) 20%, transparent); color:var(--mage)}
+.tag.druid{background:color-mix(in srgb, var(--druid) 20%, transparent); color:var(--druid)}
+.tag.rogue{background:color-mix(in srgb, var(--rogue) 20%, transparent); color:var(--rogue)}
+.tag.warrior{background:color-mix(in srgb, var(--warrior) 20%, transparent); color:var(--warrior)}
+.tag.paladin{background:color-mix(in srgb, var(--paladin) 20%, transparent); color:var(--paladin)}
+
+.detail{margin-top:14px; padding-top:14px; border-top:1px dashed var(--border); font-size:13.5px}
+.detail .caution{margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--caution-bg); border:1px solid var(--caution-border); color:var(--caution-ink); font-size:12.5px}
+.detail dl{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:8px 0 0}
+.detail dt{color:var(--ink-soft)}
+.detail dd{margin:0}
+
+footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">WoW Forever · 永恆版</span>
+    <h1 id="pageTitle">主城職業指南</h1>
+    <p class="sub">術士／法師／德魯伊／盜賊／戰士／聖騎士／裁縫／銀行／交通相關NPC座標整理，點地圖上的圖釘或下方清單查看詳情。</p>
+    <div class="city-select" id="citySelect" role="group" aria-label="主城選擇"></div>
+  </header>
+
+  <div class="callout" id="callout"></div>
+
+  <section class="panel layout">
+    <div class="mapcard panel">
+      <h2 style="font-size:16px; margin-bottom:10px">城內位置示意圖</h2>
+      <div class="map-toolbar">
+        <button id="zoomOut" type="button" aria-label="縮小">－</button>
+        <span id="zoomLabel">100%</span>
+        <button id="zoomIn" type="button" aria-label="放大">＋</button>
+        <button id="zoomReset" type="button" aria-label="還原縮放">還原</button>
+        <span class="map-hint">滾輪／雙指縮放，拖曳平移（原圖解析度有限，放大上限約220%避免太模糊）</span>
+      </div>
+      <div class="mapviewport" id="mapviewport">
+        <div class="mapwrap" id="mapwrap">
+          <img id="mapImg" alt="">
+          <div id="pinLayer"></div>
+        </div>
+        <span class="map-credit" id="mapCredit"></span>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--warlock)"></span>術士相關</span>
+        <span><span class="dot" style="background:var(--mage)"></span>法師</span>
+        <span><span class="dot" style="background:var(--druid)"></span>德魯伊</span>
+        <span><span class="dot" style="background:var(--rogue)"></span>盜賊</span>
+        <span><span class="dot" style="background:var(--warrior)"></span>戰士</span>
+        <span><span class="dot" style="background:var(--paladin)"></span>聖騎士</span>
+        <span><span class="dot" style="background:var(--tailor)"></span>裁縫相關</span>
+        <span><span class="dot" style="background:var(--bank)"></span>銀行／背包</span>
+        <span><span class="dot" style="background:var(--transport)"></span>交通（碼頭／地鐵）</span>
+      </div>
+    </div>
+
+    <div class="rostercard panel">
+      <div class="controls">
+        <input type="search" id="search" placeholder="搜尋NPC名字或職責…" aria-label="搜尋">
+      </div>
+      <div class="chipbar" id="filters" role="group" aria-label="分類篩選">
+        <button class="filter-chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="filter-chip" data-cat="warlock" aria-pressed="false">術士</button>
+        <button class="filter-chip" data-cat="mage" aria-pressed="false">法師</button>
+        <button class="filter-chip" data-cat="druid" aria-pressed="false">德魯伊</button>
+        <button class="filter-chip" data-cat="rogue" aria-pressed="false">盜賊</button>
+        <button class="filter-chip" data-cat="warrior" aria-pressed="false">戰士</button>
+        <button class="filter-chip" data-cat="paladin" aria-pressed="false">聖騎士</button>
+        <button class="filter-chip" data-cat="tailoring" aria-pressed="false">裁縫</button>
+        <button class="filter-chip" data-cat="bank" aria-pressed="false">銀行／背包</button>
+        <button class="filter-chip" data-cat="transport" aria-pressed="false">交通</button>
+      </div>
+      <div class="roster" id="roster"></div>
+
+      <div class="detail" id="detail" hidden></div>
+    </div>
+  </section>
+
+  <div class="panel" id="extraNotes" style="font-size:13px; color:var(--ink-soft)"></div>
+
+  <footer>整理日期 2026-12-22 · 下一步：幽暗城／雷霆崖陸續補上</footer>
+</div>
+
+<script>
+(function(){
+  const CITIES = {
+    stormwind: {
+      label:'暴風城',
+      mapImg:'stormwind-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（metabot.gg、warcrafttavern.com/forever），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li>這類站台<b>曾經出過錯</b>：鐵爐堡「惡魔訓練師」座標查到後實際去現場，人並不在那——暴風城這邊的惡魔訓練師座標也請先當參考，去之前心裡先有個底。</li>' +
+          '<li>暴風城的「貿易區」「法師區」等區域名稱是依座標位置<b>推測</b>標註的，不是來源本身寫的，純粹方便你辨認方向。</li>' +
+          '<li><b>交通（碼頭／地鐵）兩筆完全沒查到精確座標</b>，地圖上的點位只是方向性的概略猜測，不是實測位置，請務必當作「大概在那一帶」而不是「就是這一點」。</li>' +
+          '<li><b>這次新增了法師／聖騎士／盜賊／戰士職業訓練師</b>（人類可以玩的職業都齊了）。人類本來就不能選德魯伊，所以暴風城沒有德魯伊訓練師，這是正常的，不是漏查。法師只確認到2位，聖騎士／盜賊／戰士各3/2/3位的座標是跨好幾個第三方站台交叉比對出來的，彼此之間有零點幾的誤差，當參考就好。</li>' +
+          '<li><b>2026-12-22重大修正：暴風城港口的真實位置其實在地圖西側</b>（艾爾文森林出城道路旁，城牆外一排木造棧橋），是使用者提供的遊戲內小地圖截圖才發現的，之前網路攻略沒給座標、我自己猜的「南側靠海」是錯的，已經改過來了。這也提醒：之後如果你肯截圖提供遊戲內「游標：X，Y」的實際讀數，準確度會比任何第三方網站資料都可靠，有疑慮的點位都歡迎這樣幫我校正。</li>' +
+          '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>背包商人這次補到資料了（Alyssa Griffith／Edna Mullby／Thurman Mullby），座標來源同樣是第三方站台，還沒有實地核對過。裁縫材料多半靠刷怪／拍賣場取得，暴風城內沒有另外的專屬布料商人資料。',
+      npcs: [
+        {id:'sw-trainer1', name:'Demisette Cloyce', role:'術士職業訓練師', cat:'warlock', district:'法師區', coords:[39.4,85.1], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'sw-trainer2', name:'Sandahl', role:'術士職業訓練師', cat:'warlock', district:'法師區', coords:[39.7,85.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'sw-trainer3', name:'Ursula Deline', role:'術士職業訓練師', cat:'warlock', district:'法師區', coords:[39.9,84.3], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'sw-demon1', name:'Spackle Thornberry', role:'惡魔訓練師', cat:'warlock', district:'法師區', coords:[39.8,84.6], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'同一個站台的鐵爐堡惡魔訓練師座標，實測後證實人不在那——這筆座標請先當參考，到了現場附近再找人確認，別撲空白跑。'},
+        {id:'sw-reagent1', name:'Kyra Boucher', role:'施法材料商人', cat:'warlock', district:'貿易區（推測）', coords:[63.1,74.9], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'sw-reagent2', name:'Owen Vaughn', role:'施法材料商人', cat:'warlock', district:'法師區附近（推測）', coords:[47.4,82.5], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'sw-reagent3', name:'Brother Cassius', role:'施法材料商人', cat:'warlock', district:'偏北（推測：舊城區／大教堂一帶）', coords:[53.3,45.3], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'sw-reagent4', name:'Lieutenant Jackspring', role:'施法材料商人', cat:'warlock', district:'偏東（推測：矮人區／運河一帶）', coords:[75.4,66.6], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'sw-tailor1', name:'Sellandus', role:'裁縫訓練師（初級）', cat:'tailoring', district:'法師區', coords:[52.3,83.4], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'sw-tailor2', name:'Georgio Bolero', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.3,81.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'sw-tailor3', name:'Lawrence Schneider', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.5,81.8], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'sw-bank1', name:'暴風城銀行', role:'銀行', cat:'bank', district:'貿易區附近', coords:[62.4,77.0], source:'warcrafttavern.com/forever/guides/inventory'},
+        {id:'sw-bag1', name:'Alyssa Griffith', role:'背包商人', cat:'bank', district:'貿易區附近（推測）', coords:[71.7,62.2], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'sw-bag2', name:'Edna Mullby', role:'背包商人', cat:'bank', district:'貿易區附近（推測）', coords:[64.7,71.3], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'sw-bag3', name:'Thurman Mullby', role:'背包商人', cat:'bank', district:'貿易區附近（推測）', coords:[64.8,72.2], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'sw-tram1', name:'深隆地鐵（Deeprun Tram）', role:'交通：地鐵站，目的地→鐵爐堡', cat:'transport', icon:'🚊',
+          district:'矮人區附近（推測，地圖東側運河一帶）', coords:[80,58],
+          source:'warcrafttavern.com/forever/guides/how-to-get-to-ironforge-from-stormwind（文章沒給座標，位置為概略推估）',
+          caution:'查了永恆版的到鐵爐堡攻略，文章只說「入口在矮人區」沒給座標，這個點位是用矮人區在地圖東側概略猜的，不保證準。**2026-12-22更新**：使用者提供的遊戲內小地圖截圖顯示矮人區實際位置似乎比這個y座標(58)再偏北（y值應該更小），座標還沒照這個修正，去之前務必先用遊戲內小地圖確認實際入口，方便的話麻煩截一張滑鼠停在地鐵入口正上方、左下角顯示「游標：X，Y」的畫面給我，我就能直接換成精確座標。'},
+        {id:'sw-harbor1', name:'暴風城港口（Stormwind Harbor）', role:'交通：唯一固定航線＝暴風城⇄奧伯丁（Auberdine，黑海岸），雙向對開；沒有直達濕地／南海鎮的船', cat:'transport', icon:'⚓',
+          district:'地圖西側偏南，艾爾文森林出城道路旁、城牆外一排木造棧橋碼頭（2026-12-22由使用者遊戲內小地圖截圖先確認方向，之前猜的「南側」是錯的；隨後在wowforeveratlas.com/boat-routes-guide查到明確座標數字）', coords:[21.8,56.9],
+          source:'wowforeveratlas.com/boat-routes-guide（2026-12-22查到，頁面原文："board the boat to Auberdine at the pier on the left side of the harbor (21.8, 56.9 on the Stormwind City map)"）；方向先由使用者遊戲內小地圖截圖確認；轉乘路線補充自使用者提供的Gemini整理',
+          caution:'座標 (21.8,56.9) 來自第三方攻略網站的文字敘述，不是使用者自己遊戲內游標讀數量出來的，建議有空還是去現場走一趟、滑鼠停在棧橋正上方截圖「游標：X，Y」做最終核對，但這筆資料的方向已經跟使用者截圖確認過一致（西側），信心度比之前的目測估計高很多。到奧伯丁後可以轉乘：①往魯瑟蘭村(Rut\'theran Village)再走粉色傳送門進達納蘇斯；②奧伯丁有單向循環船，順序是米奈希爾港→南海鎮→奧伯丁→回米奈希爾港，所以暴風城走海路去南海鎮要先到奧伯丁等循環船繞一圈，通常搭地鐵去鐵爐堡再跑米奈希爾港上船更快。這段轉乘資訊是使用者提供的Gemini整理內容，不是我方一手查證的來源，仍建議實地走一趟確認。'},
+        {id:'sw-mage1', name:'Elsharin', role:'法師職業訓練師', cat:'mage', district:'法師區', coords:[48.3,87.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'sw-mage2', name:'Jennea Cannon', role:'法師職業訓練師', cat:'mage', district:'法師區', coords:[49.5,86.0], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'另外查到的資料（warcraftmaps.com）還提到一位Maginor Dumas（約49.3,87.8），但跟這裡的主要來源對不上，暫時沒放進清單，去現場時可以留意法師區是不是還有第三位訓練師。'},
+        {id:'sw-paladin1', name:'Lord Grayson Shadowbreaker', role:'聖騎士職業訓練師', cat:'paladin', district:'光明大教堂', coords:[48.5,50.0], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-paladin2', name:'Arthur the Faithful', role:'聖騎士職業訓練師', cat:'paladin', district:'光明大教堂', coords:[49.6,49.5], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-paladin3', name:'Katherine the Pure', role:'聖騎士職業訓練師', cat:'paladin', district:'光明大教堂', coords:[48.5,49.1], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）',
+          caution:'這三筆聖騎士座標在不同第三方站台之間有零點幾的落差，當作「大概在光明大教堂這一帶」看待就好，不用太計較小數點。'},
+        {id:'sw-rogue1', name:'Osborne the Night Man', role:'盜賊職業訓練師', cat:'rogue', district:'SI:7', coords:[77.3,65.3], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-rogue2', name:'Lord Tony Romano', role:'盜賊職業訓練師', cat:'rogue', district:'SI:7', coords:[80.3,68.7], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-warrior1', name:'Ander Germaine', role:'戰士職業訓練師', cat:'warrior', district:'舊城區', coords:[80.2,60.0], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-warrior2', name:'Ilsa Corbin', role:'戰士職業訓練師', cat:'warrior', district:'舊城區', coords:[80.4,60.3], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'sw-warrior3', name:'Wu Shen', role:'戰士職業訓練師', cat:'warrior', district:'舊城區', coords:[80.6,60.6], source:'techsngames.com／warcraftmaps.com（跨站交叉比對）',
+          caution:'這三位戰士訓練師的資料來源只給了一個大概的聚集點（約80.4,60.3），這裡自己手動做了小幅度偏移方便三個圖釘在地圖上分開顯示，不是三位各自的精確座標，實際上三位應該就站在同一小塊區域內。'},
+      ],
+    },
+    ironforge: {
+      label:'鐵爐堡',
+      mapImg:'ironforge-map.webp',
+      credit:'地圖來源：metabot.gg（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（metabot.gg、warcrafttavern.com/forever），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li><b>已驗證的差異：鐵爐堡這間術士訓練室裡沒有惡魔訓練師</b>，你之前實際去現場確認過，房間裡只有3位術士職業訓練師。所以這份清單<b>刻意不放惡魔訓練師這筆</b>（第三方站台原本有列一筆「Jubahl Corpseseeker」，已確認是錯的，惡魔訓練師其實在暴風城）。</li>' +
+          '<li>裁縫訓練師鐵爐堡只查到初級／中級，<b>查無專家級(Expert)訓練師</b>，專家級目前查到的資料是在暴風城／達拉然，要晉級可能得跑一趟。</li>' +
+          '<li><b>深隆地鐵鐵爐堡端入口完全查不到座標</b>，地圖上那個點位是概略猜測，不是實測位置，去之前務必用遊戲內小地圖確認。</li>' +
+          '<li>銀行座標是直接取自第三方站台的銀行專頁表格，跟暴風城銀行座標同一份表格，可信度比其他推測欄位高一些，但一樣沒有實地核對過。</li>' +
+          '<li><b>這次新增了聖騎士／盜賊／戰士職業訓練師</b>（矮人可以玩的職業補齊了）。矮人本來就不能選法師、德魯伊、術士，所以鐵爐堡沒有這三類訓練師是正常的、符合種族限制，不是漏查。查到的資料裡也沒有意外出現這幾種不該有的職業，跟預期一致。</li>' +
+          '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>裁縫材料／施法材料商人座標查到2位（Barim Jurgenstaad／Ginny Longberry），座標來源是第三方站台的實測地圖標記，可信度較高，但一樣建議到現場再確認一次。',
+      npcs: [
+        {id:'if-trainer1', name:'Alexander Calder', role:'術士職業訓練師', cat:'warlock', district:'Forlorn Cavern（惡魔窟，術士訓練室）', coords:[50.8,6.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'if-trainer2', name:'Briarthorn', role:'術士職業訓練師', cat:'warlock', district:'Forlorn Cavern（惡魔窟，術士訓練室）', coords:[50.2,7.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'if-trainer3', name:'Thistleheart', role:'術士職業訓練師', cat:'warlock', district:'Forlorn Cavern（惡魔窟，術士訓練室）', coords:[50.8,6.6], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'這間訓練室你實測過只有這3位術士職業訓練師，沒有惡魔訓練師——跟官方經典版的配置不一樣，別被舊記憶誤導又去找惡魔訓練師。'},
+        {id:'if-reagent1', name:'Barim Jurgenstaad', role:'施法材料商人', cat:'warlock', district:'（推測）', coords:[19.2,56.1], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'if-reagent2', name:'Ginny Longberry', role:'施法材料商人', cat:'warlock', district:'（推測）', coords:[31.3,27.8], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'if-tailor1', name:'Uthrar Threx', role:'裁縫訓練師（初級）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[43.9,28.9], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'if-tailor2', name:'Jormund Stonebrow', role:'裁縫訓練師（中級）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[44.0,30.4], source:'warcrafttavern.com/forever/guides/profession-trainers',
+          caution:'鐵爐堡目前只查到初級／中級裁縫訓練師，要晉級專家(Expert)得去暴風城或達拉然，鐵爐堡沒有專家級訓練師。'},
+        {id:'if-bank1', name:'鐵爐堡銀行', role:'銀行', cat:'bank', district:'（實測座標）', coords:[33.7,62.9], source:'warcrafttavern.com/forever/guides/inventory'},
+        {id:'if-bag1', name:'Pithwick', role:'背包商人', cat:'bank', district:'（推測）', coords:[38,74.7], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'if-bag2', name:'Bryllia Ironbrand', role:'背包商人', cat:'bank', district:'（推測）', coords:[39.2,74.5], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'if-tram1', name:'深隆地鐵（Deeprun Tram）', role:'交通：地鐵站，目的地→暴風城', cat:'transport', icon:'🚊',
+          district:'（位置不明，概略推估）', coords:[55,62],
+          source:'warcrafttavern.com/forever/guides/how-to-get-to-ironforge-from-stormwind（文章沒給座標，位置為概略推估）',
+          caution:'查了好幾份永恆版攻略都沒給鐵爐堡端地鐵入口的座標，這個點位完全是瞎猜的佔位，準確度比其他點位都低，務必先用遊戲內小地圖確認再出發，找到後麻煩截圖告訴我更新。'},
+        {id:'if-paladin1', name:'Brandur Ironhammer', role:'聖騎士職業訓練師', cat:'paladin', district:'秘法區', coords:[23.1,6.1], source:'techsngames.com／wowfdb.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'if-paladin2', name:'Valgar Highforge', role:'聖騎士職業訓練師', cat:'paladin', district:'秘法區', coords:[23.7,5.0], source:'techsngames.com／wowfdb.com／warcraftmaps.com（跨站交叉比對）'},
+        {id:'if-paladin3', name:'Beldruk Doombrow', role:'聖騎士職業訓練師', cat:'paladin', district:'秘法區', coords:[24.6,4.5], source:'techsngames.com／wowfdb.com／warcraftmaps.com（跨站交叉比對）',
+          caution:'這三筆座標各站台給的數字略有出入（差零點幾），當作「大概在秘法區這一帶」看待即可。'},
+        {id:'if-rogue1', name:'Fenthwick', role:'盜賊職業訓練師', cat:'rogue', district:'Forlorn Cavern（惡魔窟）', coords:[51.5,15.3], source:'wowhead.com／metabot.gg（跨站交叉比對）'},
+        {id:'if-rogue2', name:'Hulfdan Blackbeard', role:'盜賊職業訓練師', cat:'rogue', district:'Forlorn Cavern（惡魔窟）', coords:[52.0,14.9], source:'wowhead.com／metabot.gg（跨站交叉比對）'},
+        {id:'if-rogue3', name:'Ormyr Flinteye', role:'盜賊職業訓練師', cat:'rogue', district:'Forlorn Cavern（惡魔窟）', coords:[52.9,15.0], source:'wowhead.com／metabot.gg（跨站交叉比對）',
+          caution:'這幾位盜賊訓練師跟術士訓練師一樣都在Forlorn Cavern這個惡魔窟區域，但是不同角落／房間，別跟術士訓練室搞混。'},
+        {id:'if-warrior1', name:'Bilban Tosslespanner', role:'戰士職業訓練師', cat:'warrior', district:'軍械大廳', coords:[65.9,88.4], source:'wowhead.com／metabot.gg（跨站交叉比對）'},
+        {id:'if-warrior2', name:'Kelstrum Stonebreaker', role:'戰士職業訓練師', cat:'warrior', district:'軍械大廳', coords:[66.9,90.2], source:'wowhead.com／metabot.gg（跨站交叉比對）'},
+        {id:'if-warrior3', name:'Kelv Sternhammer', role:'戰士職業訓練師', cat:'warrior', district:'軍械大廳', coords:[70.3,90.6], source:'wowhead.com／metabot.gg（跨站交叉比對）'},
+      ],
+    },
+    darnassus: {
+      label:'達納蘇斯',
+      mapImg:'darnassus-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（metabot.gg、warcrafttavern.com/forever），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li><b>這座城沒有術士訓練師，也沒有惡魔訓練師</b>——已查證確認，暗夜精靈這個種族在經典版／永恆版規則下本來就不能選術士，所以達納蘇斯這座城完全沒有術士職業訓練的設施，不是資料漏查，是本來就沒有。清單裡「術士」分類下只有施法材料商人（詳見下一條），沒有訓練師。</li>' +
+          '<li>施法材料商人雖然標在「術士」分類方便你跟其他城市對照，但這類商人賣的是<b>跨職業通用的施法材料</b>，不是專門給術士的，即使這座城不能練術士，路過要補貨一樣能用。</li>' +
+          '<li>裁縫訓練師只查到初級／中級，<b>查無專家級</b>，跟鐵爐堡狀況類似。</li>' +
+          '<li>銀行、背包商人座標來自網頁摘要而非逐字稿，<b>可信度比其他城市同類資料再低一些</b>，務必多留意。</li>' +
+          '<li><b>沒有標交通點位</b>：達納蘇斯對外要靠蘿薩琳村（Rut\'theran Village）的傳送點（一棵會發光的樹）轉乘，但蘿薩琳村是泰達希爾（Teldrassil）裡的獨立地點，不在達納蘇斯這張城內地圖範圍內，而且查到的資料完全沒有座標，所以這次沒有放交通圖釘，等之後查到蘿薩琳村本身的地圖或座標再處理。</li>' +
+          '<li><b>這次新增了盜賊／德魯伊／戰士職業訓練師</b>（暗夜精靈可以玩的職業補齊了）。暗夜精靈本來就不能選法師、聖騎士、術士，所以達納蘇斯沒有這三類訓練師是正常的、符合種族限制，查到的資料也沒有意外出現這幾種不該有的職業，跟預期一致。不過德魯伊訓練師那兩筆座標的來源網站本身就標示「這是經典版資料，尚未確認永恆版」，信心度比其他新增職業低，請優先核對。</li>' +
+          '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>銀行座標 (39.8, 42.6) 跟背包商人 Ellandrieth 的座標都只在網頁的摘要段落出現，不是逐字稿內容，算是這份資料裡信心最低的幾筆，建議優先用這兩筆來驗證第三方站台到底準不準。',
+      npcs: [
+        {id:'dn-reagent1', name:'Alaindia', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（推測）', coords:[29.8,69.8], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'dn-reagent2', name:'Cyroen', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（推測）', coords:[33.9,9.5], source:'metabot.gg/en/wow-forever/vendors/reagents',
+          caution:'達納蘇斯這座城沒有術士訓練師（暗夜精靈不能選術士），這兩位是賣跨職業通用施法材料的商人，不是術士專屬服務，放在術士分類純粹方便查詢。'},
+        {id:'dn-tailor1', name:'Trianna', role:'裁縫訓練師（初級）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[63.6,21.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'dn-tailor2', name:'Me\'lynn', role:'裁縫訓練師（中級）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[62.6,22.6], source:'warcrafttavern.com/forever/guides/profession-trainers',
+          caution:'達納蘇斯目前只查到初級／中級裁縫訓練師，查無專家級，要晉級可能得跑一趟暴風城。'},
+        {id:'dn-bank1', name:'達納蘇斯銀行', role:'銀行', cat:'bank', district:'（推測，資料來自頁面摘要）', coords:[39.8,42.6], source:'warcrafttavern.com/forever/guides/inventory',
+          caution:'這筆座標是從網頁的摘要段落取得，不是逐字稿內容，可信度比其他城市的銀行座標低，建議優先核對。'},
+        {id:'dn-bag1', name:'Ellandrieth', role:'背包商人', cat:'bank', district:'（推測，資料來自頁面摘要）', coords:[64.7,53], source:'metabot.gg/en/wow-forever/vendors',
+          caution:'這筆座標是從網頁的摘要段落取得，不是逐字稿內容，可信度比其他城市的背包商人座標低，建議優先核對。'},
+        {id:'dn-rogue1', name:'Erion Shadewhisper', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊公會', coords:[34.5,25.9], source:'metabot.gg／warcrafttavern.com（跨站交叉比對）'},
+        {id:'dn-rogue2', name:'Syurna', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊公會', coords:[37.0,21.9], source:'metabot.gg／warcrafttavern.com（跨站交叉比對）'},
+        {id:'dn-rogue3', name:'Anishar', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊公會', coords:[38.8,21.2], source:'metabot.gg／warcrafttavern.com（跨站交叉比對）',
+          caution:'這幾筆盜賊座標各站台數字略有差異（約零點幾），當作「大概在盜賊公會這一帶」看待即可。'},
+        {id:'dn-druid1', name:'Denatharion', role:'德魯伊職業訓練師', cat:'druid', district:'德魯伊公會', coords:[34.8,7.4], source:'metabot.gg',
+          caution:'metabot.gg這頁座標標示是「經典版(Classic)資料」，官方自己都還沒確認是不是完全適用永恆版，信心度比其他城市同類資料低，請優先核對。'},
+        {id:'dn-druid2', name:'Mathrengyl Bearwalker', role:'德魯伊職業訓練師', cat:'druid', district:'德魯伊公會', coords:[35.4,8.4], source:'metabot.gg',
+          caution:'同上，座標來自metabot.gg標示的經典版資料，尚未確認是否適用永恆版。'},
+        {id:'dn-warrior1', name:"Arias'ta Bladesinger", role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[58.4,34.9], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
+        {id:'dn-warrior2', name:'Darnath Bladesinger', role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[58.4,35.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）'},
+        {id:'dn-warrior3', name:'Sildanair', role:'戰士職業訓練師', cat:'warrior', district:'戰士平台', coords:[62.1,42.6], source:'warcrafttavern.com／metabot.gg（跨站交叉比對）',
+          caution:'這三筆戰士座標跟盜賊/德魯伊一樣，各站台之間略有出入，信心度中等，建議到現場核對。'},
+      ],
+    },
+    orgrimmar: {
+      label:'奧格瑪',
+      mapImg:'orgrimmar-map.webp',
+      credit:'地圖來源：metabot.gg（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（warcrafttavern.com/forever、metabot.gg），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li>這座城是部落第一座，術士/法師/盜賊/戰士四個分類都查到逐字稿座標（warcrafttavern.com的表格資料，信心度較高，不是跨站目測比對），<b>跟種族限制預期一致</b>：獸人/巨魔可以選這四個職業，沒有德魯伊、聖騎士資料是正常的（兩個種族都不能選），不是漏查。</li>' +
+          '<li>法師訓練師查到4位（這裡只收錄3位主要的，第4位Uthel\'nay跟傳送門訓練師Thuul性質比較特殊，暫時沒放，有需要再補）。</li>' +
+          '<li>裁縫訓練師只查到初級(Snang)／中級(Magar)，<b>查無專家級</b>——這點跟暴風城以外的其他城市（鐵爐堡、達納蘇斯）狀況一樣，部落這邊的裁縫專家訓練師查到是在幽暗城，要晉級可能得跑一趟。</li>' +
+          '<li>銀行、背包商人（3位）、施法材料商人（4位）座標都來自metabot.gg的地圖標記資料，信心度較高。</li>' +
+          '<li><b>交通：查到奧格瑪有飛艇塔通往幽暗城、荊棘谷Grom\'gol，但查無確切座標</b>，這次沒有放交通圖釘（怕亂標誤導你），等查到座標或你截圖提供再補上。</li>' +
+          '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>這座城的訓練師資料大多是warcrafttavern.com的逐字稿表格（不是跨站目測比對），跟暴風城/鐵爐堡/達納蘇斯既有的術士資料用同一份表格、同一個資料結構，可信度評等比照辦理。',
+      npcs: [
+        {id:'og-warlock1', name:'Grol\'dar', role:'術士職業訓練師', cat:'warlock', district:'暗影裂谷（Cleft of Shadow）', coords:[48.3,46.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-warlock2', name:'Mirket', role:'術士職業訓練師', cat:'warlock', district:'暗影裂谷（Cleft of Shadow）', coords:[48.6,47.0], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-warlock3', name:'Zevrost', role:'術士職業訓練師', cat:'warlock', district:'暗影裂谷（Cleft of Shadow）', coords:[48.3,46.4], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'Zevrost的座標跟Grol\'dar在來源表格裡寫的數字一模一樣，可能是來源網站自己標錯，當作同一小塊區域看待即可。'},
+        {id:'og-demon1', name:'Kurgul', role:'惡魔訓練師', cat:'warlock', district:'暗影裂谷（Cleft of Shadow）', coords:[47.8,47.3], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-mage1', name:'Deino', role:'法師職業訓練師', cat:'mage', district:'靈魂谷（Valley of Spirits）', coords:[38.6,86.0], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-mage2', name:'Enyo', role:'法師職業訓練師', cat:'mage', district:'靈魂谷（Valley of Spirits）', coords:[38.8,85.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-mage3', name:'Pephredo', role:'法師職業訓練師', cat:'mage', district:'靈魂谷（Valley of Spirits）', coords:[38.6,85.6], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'法師訓練師其實查到4位（還有Uthel\'nay）＋1位傳送門訓練師Thuul，這裡先收錄3位主要的，有需要可以再補其餘的。'},
+        {id:'og-rogue1', name:'Gest', role:'盜賊職業訓練師', cat:'rogue', district:'暗影裂谷（Cleft of Shadow）', coords:[42.8,51.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-rogue2', name:'Ormok', role:'盜賊職業訓練師', cat:'rogue', district:'暗影裂谷（Cleft of Shadow）', coords:[44.0,54.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-rogue3', name:'Shenthul', role:'盜賊職業訓練師', cat:'rogue', district:'暗影裂谷（Cleft of Shadow）', coords:[43.0,53.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-warrior1', name:'Grezz Ragefist', role:'戰士職業訓練師', cat:'warrior', district:'榮譽谷（Valley of Honor）', coords:[79.6,31.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-warrior2', name:'Sorek', role:'戰士職業訓練師', cat:'warrior', district:'榮譽谷（Valley of Honor）', coords:[80.4,31.4], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-warrior3', name:'Zel\'mak', role:'戰士職業訓練師', cat:'warrior', district:'榮譽谷（Valley of Honor）', coords:[80.2,29.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'og-tailor1', name:'Snang', role:'裁縫訓練師（初級）', cat:'tailoring', district:'龍蛇街（The Drag）', coords:[62.8,49.5], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'og-tailor2', name:'Magar', role:'裁縫訓練師（中級）', cat:'tailoring', district:'龍蛇街（The Drag）', coords:[63.7,50.0], source:'warcrafttavern.com/forever/guides/profession-trainers',
+          caution:'奧格瑪只查到初級／中級裁縫訓練師，查無專家級，專家級查到的資料是在幽暗城，要晉級可能得跑一趟。'},
+        {id:'og-bank1', name:'奧格瑪銀行', role:'銀行', cat:'bank', district:'（metabot.gg地圖標記）', coords:[49.5,69.8], source:'warcrafttavern.com/forever/guides/inventory'},
+        {id:'og-bag1', name:'Gotri', role:'背包商人', cat:'bank', district:'（metabot.gg地圖標記）', coords:[58.8,52.7], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'og-bag2', name:'Felika', role:'背包商人', cat:'bank', district:'（metabot.gg地圖標記）', coords:[60.6,48.9], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'og-bag3', name:'Trak\'gen', role:'背包商人', cat:'bank', district:'（metabot.gg地圖標記）', coords:[48.1,80.5], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'og-reagent1', name:'Horthus', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[45.4,56.5], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'og-reagent2', name:'First Sergeant Hola\'mahi', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[38.0,64.4], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'og-reagent3', name:'Hagrus', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[46.0,45.7], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'og-reagent4', name:'Magenius', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[45.7,40.9], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+      ],
+    },
+    undercity: {
+      label:'幽暗城',
+      mapImg:'undercity-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>以下座標整理自第三方資料站（warcrafttavern.com/forever、metabot.gg），非官方資料，也還沒有逐筆在遊戲裡走一趟核對。' +
+        '<ul>' +
+          '<li>⚠️<b>重大意外發現：永恆版讓部落可以選聖騎士！</b>原本預期被遺忘者不能選聖騎士（跟官方經典版一樣），但來源網站明確標註「Horde Paladin class trainers are all new」——這是永恆版<b>刻意新增</b>的內容，不是官方經典版就有的，幽暗城戰爭廣場真的有一位聖騎士訓練師 Garen Largo。這點跟原本「部落不能選聖騎士」的假設不符，已經如實收錄，之後規劃其他部落城市時要記得聖騎士可能也要查、不能直接假設沒有。</li>' +
+          '<li>術士（3位職業訓練師＋1位惡魔訓練師）、法師（3位）、盜賊（3位）、戰士（3位）都是warcrafttavern.com的逐字稿表格資料，信心度高，不是跨站目測比對。沒有德魯伊訓練師，這點符合預期（來源網站明確寫「東部王國大陸上沒有部落德魯伊訓練師」）。</li>' +
+          '<li><b>裁縫三個等級都查到了（初級/中級/專家）</b>：專家級訓練師是 Josef Gregorian，魔法區(70.8,30.6)。這也回頭確認了其他城市「查無專家級」提到的「要晉級去幽暗城」是真的，已經回去更新那幾筆警示文字。</li>' +
+          '<li>銀行座標來自warcrafttavern.com的銀行專頁表格，背包商人／施法材料商人來自metabot.gg，都是地圖標記資料，信心度較高。</li>' +
+          '<li><b>交通：確認幽暗城有飛艇通奧格瑪、荊棘谷Grom\'gol（官方經典版就有，永恆版沿用），但查無確切座標</b>，這次沒有放交通圖釘，等查到座標或你截圖提供再補上。</li>' +
+          '<li>找不到人的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      extra:
+        '<b style="color:var(--ink)">補充：</b>幽暗城的術士/法師/盜賊/戰士/裁縫資料都來自warcrafttavern.com的逐字稿表格，銀行/背包/施法材料商人來自metabot.gg地圖標記，整體信心度是目前做過的城市裡數一數二高的。',
+      npcs: [
+        {id:'uc-warlock1', name:'Kaal Soulreaper', role:'術士職業訓練師', cat:'warlock', district:'魔法區（Magic Quarter）', coords:[86.0,15.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-warlock2', name:'Luther Pickman', role:'術士職業訓練師', cat:'warlock', district:'魔法區（Magic Quarter）', coords:[86.2,15.2], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-warlock3', name:'Richard Kerwin', role:'術士職業訓練師', cat:'warlock', district:'魔法區（Magic Quarter）', coords:[88.6,16.0], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-demon1', name:'Martha Strain', role:'惡魔訓練師', cat:'warlock', district:'魔法區（Magic Quarter）', coords:[85.8,15.8], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-mage1', name:'Anastasia Hartwell', role:'法師職業訓練師', cat:'mage', district:'魔法區（Magic Quarter）', coords:[85.0,10.2], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-mage2', name:'Kaelystia Hatebringer', role:'法師職業訓練師', cat:'mage', district:'魔法區（Magic Quarter）', coords:[85.2,15.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-mage3', name:'Pierce Shackleton', role:'法師職業訓練師', cat:'mage', district:'魔法區（Magic Quarter）', coords:[85.6,14.6], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'魔法區另外還有一位傳送門訓練師Lexington Mortaim(84.6,16.8)，教的是法師傳送門技能，這裡先不收錄，暴風城/奧格瑪的對應角色（Maginor Dumas、Thuul）也是用一樣的處理方式。'},
+        {id:'uc-paladin1', name:'Garen Largo', role:'聖騎士職業訓練師（永恆版新增，部落專屬）', cat:'paladin', district:'戰爭廣場（War Quarter）', coords:[47.7,14.8], source:'warcrafttavern.com/forever/guides/class-trainers',
+          caution:'⚠️官方經典版沒有「部落聖騎士」這個設定，這位訓練師是永恆版刻意新增的內容（來源網站明確標示「New」），不是資料錯誤，是這個私服真的讓部落可以選聖騎士。'},
+        {id:'uc-rogue1', name:'Carolyn Ward', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊區（Rogues\' Quarter）', coords:[83.8,71.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-rogue2', name:'Gregory Charles', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊區（Rogues\' Quarter）', coords:[85.2,72.2], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-rogue3', name:'Miles Dexter', role:'盜賊職業訓練師', cat:'rogue', district:'盜賊區（Rogues\' Quarter）', coords:[85.0,71.2], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-warrior1', name:'Angela Curthas', role:'戰士職業訓練師', cat:'warrior', district:'戰爭廣場（War Quarter）', coords:[48.2,15.6], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-warrior2', name:'Baltus Fowler', role:'戰士職業訓練師', cat:'warrior', district:'戰爭廣場（War Quarter）', coords:[47.6,16.8], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-warrior3', name:'Christoph Walker', role:'戰士職業訓練師', cat:'warrior', district:'戰爭廣場（War Quarter）', coords:[47.8,14.8], source:'warcrafttavern.com/forever/guides/class-trainers'},
+        {id:'uc-tailor1', name:'Victor Ward', role:'裁縫訓練師（初級）', cat:'tailoring', district:'魔法區（Magic Quarter）', coords:[70.7,29.6], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'uc-tailor2', name:'Rhiannon Davis', role:'裁縫訓練師（中級）', cat:'tailoring', district:'魔法區（Magic Quarter）', coords:[70.4,29.6], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'uc-tailor3', name:'Josef Gregorian', role:'裁縫訓練師（專家）', cat:'tailoring', district:'魔法區（Magic Quarter）', coords:[70.8,30.6], source:'warcrafttavern.com/forever/guides/profession-trainers',
+          caution:'這位就是其他城市（鐵爐堡/奧格瑪/達納蘇斯）裁縫警示文字裡提到「要晉級得跑一趟幽暗城」的那位專家級訓練師。'},
+        {id:'uc-bank1', name:'幽暗城銀行', role:'銀行', cat:'bank', district:'（warcrafttavern.com銀行專頁表格）', coords:[66.0,46.0], source:'warcrafttavern.com/forever/guides/inventory'},
+        {id:'uc-bag1', name:'Jonathan Chambers', role:'背包商人', cat:'bank', district:'（metabot.gg地圖標記）', coords:[69.2,61.2], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'uc-bag2', name:'Felicia Doan', role:'雜貨商人（兼售背包）', cat:'bank', district:'（metabot.gg地圖標記）', coords:[64.1,50.6], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'uc-bag3', name:'Eleanor Rusk', role:'雜貨商人（兼售背包）', cat:'bank', district:'（metabot.gg地圖標記）', coords:[69.2,48.9], source:'metabot.gg/en/wow-forever/vendors/bags'},
+        {id:'uc-reagent1', name:'Thomas Mordan', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[69.7,39], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+        {id:'uc-reagent2', name:'Hannah Akeley', role:'施法材料商人（跨職業通用）', cat:'warlock', district:'（metabot.gg地圖標記）', coords:[82.8,15.8], source:'metabot.gg/en/wow-forever/vendors/reagents'},
+      ],
+    },
+  };
+  const CITY_ORDER = ['stormwind','ironforge','darnassus','orgrimmar','undercity'];
+  const TODO_CITIES = [
+    {id:'thunderbluff', label:'雷霆崖'},
+  ];
+
+  const citySelect = document.getElementById('citySelect');
+  const pageTitle = document.getElementById('pageTitle');
+  const callout = document.getElementById('callout');
+  const extraNotes = document.getElementById('extraNotes');
+  const mapImg = document.getElementById('mapImg');
+  const mapCredit = document.getElementById('mapCredit');
+  const mapwrap = document.getElementById('mapwrap');
+  const mapviewport = document.getElementById('mapviewport');
+  const pinLayer = document.getElementById('pinLayer');
+  const roster = document.getElementById('roster');
+  const detail = document.getElementById('detail');
+  const search = document.getElementById('search');
+  const filters = document.getElementById('filters');
+  const zoomLabel = document.getElementById('zoomLabel');
+
+  let currentCity = 'stormwind';
+  let NPCS = [];
+  let activeCat = 'all';
+  let activeId = null;
+  let scale = 1, tx = 0, ty = 0;
+
+  function renderCitySelect(){
+    citySelect.innerHTML = '';
+    CITY_ORDER.forEach(id=>{
+      const btn = document.createElement('button');
+      btn.className = 'city-chip' + (id === currentCity ? ' current' : '');
+      btn.type = 'button';
+      btn.textContent = CITIES[id].label;
+      btn.addEventListener('click', ()=>{ if(id !== currentCity) mountCity(id); });
+      citySelect.appendChild(btn);
+    });
+    TODO_CITIES.forEach(c=>{
+      const span = document.createElement('span');
+      span.className = 'city-chip todo';
+      span.textContent = c.label + '（製作中）';
+      citySelect.appendChild(span);
+    });
+  }
+
+  function createPins(){
+    pinLayer.innerHTML = '';
+    NPCS.forEach(n=>{
+      const pin = document.createElement('button');
+      pin.className = 'pin ' + n.cat;
+      pin.style.left = n.coords[0] + '%';
+      pin.style.top = n.coords[1] + '%';
+      pin.setAttribute('aria-pressed','false');
+      pin.setAttribute('aria-label', n.name + '　' + n.role);
+      pin.dataset.id = n.id;
+      if(n.icon) pin.textContent = n.icon;
+      pin.addEventListener('click', ()=>selectNpc(n.id));
+      const tip = document.createElement('span');
+      tip.className = 'pin-tip';
+      tip.hidden = true;
+      pin.appendChild(tip);
+      pinLayer.appendChild(pin);
+      n._pinEl = pin;
+      n._tipEl = tip;
+    });
+  }
+
+  function matches(n, q){
+    if(activeCat !== 'all' && n.cat !== activeCat) return false;
+    if(!q) return true;
+    q = q.toLowerCase();
+    return n.name.toLowerCase().includes(q) || n.role.toLowerCase().includes(q) || n.district.toLowerCase().includes(q);
+  }
+
+  function catLabel(cat){
+    const labels = {
+      warlock:'術士', mage:'法師', druid:'德魯伊', rogue:'盜賊', warrior:'戰士', paladin:'聖騎士',
+      tailoring:'裁縫', bank:'銀行／背包', transport:'交通',
+    };
+    return labels[cat] || cat;
+  }
+
+  // ---- 地圖縮放／平移 ----
+  function applyTransform(){
+    mapwrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    zoomLabel.textContent = Math.round(scale * 100) + '%';
+    const inv = 1 / scale;
+    NPCS.forEach(n=>{ n._pinEl.style.transform = 'scale(' + inv + ')'; });
+  }
+  function clampPan(){
+    const vw = mapviewport.clientWidth, vh = mapviewport.clientHeight;
+    const minTx = vw * (1 - scale), minTy = vh * (1 - scale);
+    tx = Math.min(0, Math.max(minTx, tx));
+    ty = Math.min(0, Math.max(minTy, ty));
+  }
+  function zoomAt(px, py, factor){
+    const newScale = Math.min(2.2, Math.max(1, scale * factor));
+    if(newScale === scale) return;
+    const cx = (px - tx) / scale, cy = (py - ty) / scale;
+    tx = px - cx * newScale;
+    ty = py - cy * newScale;
+    scale = newScale;
+    clampPan();
+    applyTransform();
+  }
+
+  document.getElementById('zoomIn').addEventListener('click', ()=>{
+    zoomAt(mapviewport.clientWidth/2, mapviewport.clientHeight/2, 1.4);
+  });
+  document.getElementById('zoomOut').addEventListener('click', ()=>{
+    zoomAt(mapviewport.clientWidth/2, mapviewport.clientHeight/2, 1/1.4);
+  });
+  document.getElementById('zoomReset').addEventListener('click', ()=>{
+    scale = 1; tx = 0; ty = 0; applyTransform();
+  });
+  mapviewport.addEventListener('wheel', (e)=>{
+    e.preventDefault();
+    const rect = mapviewport.getBoundingClientRect();
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.15 : 1/1.15);
+  }, {passive:false});
+
+  const pointers = new Map();
+  let dragStart = null, pinchStart = null;
+
+  mapviewport.addEventListener('pointerdown', (e)=>{
+    mapviewport.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pointers.size === 1){
+      dragStart = {x:e.clientX, y:e.clientY, tx, ty};
+      mapviewport.classList.add('dragging');
+    } else if(pointers.size === 2){
+      const pts = [...pointers.values()];
+      pinchStart = {dist: Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y), scale, tx, ty};
+      dragStart = null;
+    }
+  });
+  mapviewport.addEventListener('pointermove', (e)=>{
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pointers.size === 1 && dragStart){
+      tx = dragStart.tx + (e.clientX - dragStart.x);
+      ty = dragStart.ty + (e.clientY - dragStart.y);
+      clampPan();
+      applyTransform();
+    } else if(pointers.size === 2 && pinchStart){
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+      const newScale = Math.min(2.2, Math.max(1, pinchStart.scale * (dist / pinchStart.dist)));
+      const rect = mapviewport.getBoundingClientRect();
+      const midX = (pts[0].x + pts[1].x)/2 - rect.left, midY = (pts[0].y + pts[1].y)/2 - rect.top;
+      const cx = (midX - pinchStart.tx) / pinchStart.scale, cy = (midY - pinchStart.ty) / pinchStart.scale;
+      tx = midX - cx * newScale;
+      ty = midY - cy * newScale;
+      scale = newScale;
+      clampPan();
+      applyTransform();
+    }
+  });
+  function endPointer(e){
+    pointers.delete(e.pointerId);
+    if(pointers.size < 2) pinchStart = null;
+    if(pointers.size === 0){
+      dragStart = null;
+      mapviewport.classList.remove('dragging');
+    } else if(pointers.size === 1){
+      const [p] = pointers.values();
+      dragStart = {x:p.x, y:p.y, tx, ty};
+    }
+  }
+  mapviewport.addEventListener('pointerup', endPointer);
+  mapviewport.addEventListener('pointercancel', endPointer);
+  mapviewport.addEventListener('pointerleave', (e)=>{ if(pointers.has(e.pointerId)) endPointer(e); });
+
+  function renderRoster(){
+    const q = search.value.trim();
+    if(activeId !== null){
+      const activeNpc = NPCS.find(n=>n.id===activeId);
+      if(!activeNpc || !matches(activeNpc, q)){
+        activeId = null;
+        NPCS.forEach(n=>{ n._pinEl.setAttribute('aria-pressed','false'); n._tipEl.hidden = true; });
+        renderDetail();
+      }
+    }
+    roster.innerHTML = '';
+    NPCS.filter(n=>matches(n,q)).forEach(n=>{
+      const item = document.createElement('button');
+      item.className = 'roster-item';
+      item.setAttribute('aria-pressed', String(n.id === activeId));
+      item.innerHTML =
+        '<div class="roster-row"><span class="roster-name">'+n.name+'</span><span class="tag '+n.cat+'">'+catLabel(n.cat)+'</span></div>'+
+        '<div class="roster-role">'+n.role+' · '+n.district+'</div>'+
+        '<div class="roster-meta"><span>('+n.coords[0].toFixed(1)+', '+n.coords[1].toFixed(1)+')</span></div>';
+      item.addEventListener('click', ()=>selectNpc(n.id));
+      roster.appendChild(item);
+    });
+    NPCS.forEach(n=>{
+      const visible = matches(n, q);
+      n._pinEl.style.display = visible ? '' : 'none';
+    });
+  }
+
+  function selectNpc(id){
+    activeId = (activeId === id) ? null : id;
+    NPCS.forEach(n=>{
+      const active = n.id === activeId;
+      n._pinEl.setAttribute('aria-pressed', String(active));
+      n._tipEl.hidden = !active;
+      if(active){
+        n._tipEl.innerHTML = '<b>'+n.name+'</b>('+n.coords[0].toFixed(1)+', '+n.coords[1].toFixed(1)+')';
+      }
+    });
+    renderRoster();
+    renderDetail();
+  }
+
+  function renderDetail(){
+    const n = NPCS.find(x=>x.id===activeId);
+    if(!n){ detail.hidden = true; detail.innerHTML=''; return; }
+    detail.hidden = false;
+    detail.innerHTML =
+      '<h3 style="font-size:15px">'+n.name+'</h3>'+
+      '<dl>'+
+        '<dt>職責</dt><dd>'+n.role+'</dd>'+
+        '<dt>推測位置</dt><dd>'+n.district+'</dd>'+
+        '<dt>座標</dt><dd style="font-family:var(--font-mono)">'+n.coords[0].toFixed(1)+', '+n.coords[1].toFixed(1)+'</dd>'+
+        '<dt>資料來源</dt><dd style="font-size:12px">'+n.source+'</dd>'+
+      '</dl>'+
+      (n.caution ? '<div class="caution">⚠️ '+n.caution+'</div>' : '');
+  }
+
+  filters.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.filter-chip');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    [...filters.children].forEach(c=>c.setAttribute('aria-pressed', String(c===btn)));
+    renderRoster();
+  });
+  search.addEventListener('input', renderRoster);
+
+  function mountCity(cityId){
+    currentCity = cityId;
+    const city = CITIES[cityId];
+    NPCS = city.npcs;
+    pageTitle.textContent = city.label + '職業指南';
+    callout.innerHTML = city.callout;
+    extraNotes.innerHTML = city.extra;
+    mapImg.src = city.mapImg;
+    mapImg.alt = city.label + '地圖';
+    mapCredit.textContent = city.credit;
+
+    activeCat = 'all';
+    activeId = null;
+    search.value = '';
+    [...filters.children].forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.cat === 'all')));
+    scale = 1; tx = 0; ty = 0;
+
+    createPins();
+    renderCitySelect();
+    applyTransform();
+    renderRoster();
+    renderDetail();
+  }
+
+  mountCity('stormwind');
+})();
+</script>
