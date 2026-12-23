@@ -1232,7 +1232,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'這個分類顏色是借用裁縫(tailoring)代表「職業訓練師」的workaround，不是真的裁縫訓練師，另外還查到哥布林工程學專精訓練師Nixx Sprocketspring跟採礦訓練師Pikkle，這裡沒有另外畫圖釘，只文字記錄。'},
         {id:'ta-zulfarrak', name:"祖爾法拉克（Zul'Farrak）", role:'副本入口：建議等級44-54，兩份經典版攻略座標有2點落差(39,20 vs 39,18)，這裡取中間值', cat:'poi', icon:'⛏️', district:'地圖西北角', coords:[39,19], source:'warcrafttavern.com、icy-veins.com跨站交叉比對（經典版資料，座標略有出入）'},
         {id:'ta-steamwheedleport', name:'Steamwheedle Port（譯名未查證，保留英文）', role:'哥布林小港口：確認這個版本的地圖上這個聚落仍然存在（浩劫版才被淹沒摧毀，WoW Forever走舊版地形應該保留），與加基森有道路相連', cat:'poi', district:'地圖東北角海岸', coords:[64,16], source:'guildorder.com地圖圖面「STEAMWHEEDLE PORT」文字標籤（圖面本身確認存在）＋warcraft.wiki.gg文字描述'},
-        {id:'ta-steamwheedle-yehkinya', name:"Yeh'kinya", role:"任務NPC：巨魔，「莫沙魯的預言」任務鏈起點(需40級)，後續任務鏈一路通到祖爾格拉布，這裡只記錄起點，依方針不深入後續", cat:'poi', district:'Steamwheedle Port', coords:[64.3,16.4], source:'warcraft.wiki.gg/wiki/Yeh%27kinya（確認人在此港口，未給座標）'},
+        {id:'ta-steamwheedle-yehkinya', name:"Yeh'kinya", role:"任務NPC：巨魔，「莫沙魯的預言」任務鏈起點(需40級)，後續任務鏈一路通到祖爾格拉布，這裡只記錄起點，依方針不深入後續；另外他也是辛特蘭「古老的蛋(The Ancient Egg)」密道任務鏈的交付對象，詳見辛特蘭頁", cat:'poi', district:'Steamwheedle Port', coords:[64.3,16.4], source:'warcraft.wiki.gg/wiki/Yeh%27kinya（確認人在此港口，未給座標）'},
         {id:'ta-steamwheedle-jabbey', name:'Jabbey', role:'雜貨商人', cat:'poi', district:'Steamwheedle Port', coords:[63.7,15.7], source:'warcraft.wiki.gg/wiki/Jabbey（確認人在此港口，未給座標）'},
         {id:'ta-cavernsoftime', name:'時光之穴（Caverns of Time）', role:'地標：劇情地標，⚠️這次查證確認裡面的黑暗深淵／古希爾斯布萊德丘陵等地下城是後來燃燒的遠征(TBC)資料片才加入的內容，經典版原版不能真正走進去，沒有查到WoW Forever是否額外開放，先當純劇情地標處理，不是可用的副本入口', cat:'poi', district:'地圖東側海岸', coords:[64,48], source:'guildorder.com地圖圖面文字標籤位置目測估計＋warcraft.wiki.gg/wiki/Caverns_of_Time（地理描述）',
           caution:'座標是從這張地圖的圖面文字標籤位置目測估計的，不是任何第三方站台給的精確數字。'},
@@ -1377,8 +1377,48 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'另外查到一個warcraft.wiki.gg上的座標[29,21]被描述為「進入希利蘇斯的路徑入口」，但沒辦法確認那組數字是哪個地區自己座標系統下的數字（比較像是安戈洛環形山那邊「西北角」的自身座標，不是希利蘇斯這張圖上的位置），為了不要張冠李戴，這裡沒有採用那組數字，改用直接描圖面路線的方式估計，信心度中等。'},
       ],
     },
+    hinterlands: {
+      label:'辛特蘭',
+      mapImg:'hinterlands-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>區域名稱「辛特蘭」透過wowhead.com/cata/tw/zone=47/辛特蘭這個繁中官方網址（網址本身帶中文名）確認無誤，信心度高。<b>「鷹巢山」(Aerie Peak)這個聯盟據點名稱透過wowhead.com/forever/tw/faction=471（蠻錘部族聲望頁，WoW Forever專屬繁中頁面）確認——頁面原文寫「蠻錘部族的矮人居住在鷹巢山」，信心度高</b>。' +
+        '<ul>' +
+          '<li>⚠️<b>重要更正：這次查證推翻了之前對話裡提過的「避難岩哨」這個Aerie Peak譯名</b>——那個說法沒有查到任何來源佐證，這次改用有WoW Forever專屬繁中頁面背書的「鷹巢山」，之前製皮職業指南頁裡Drakk Stonehand那筆資料的「避難岩哨」文字已經一併修正。</li>' +
+          '<li>⚠️<b>重要更正：這次查證也推翻了「辛特蘭有Zul\'Jin地下城入口」這個說法</b>——查證後確認Jintha\'Alor只是一座巨魔露天城市（不是副本入口），Zul\'Jin是巨魔首領，他所在的真正副本「祖爾阿曼(Zul\'Aman)」位於幽靈地（Ghostlands），不在辛特蘭境內。辛特蘭本身**沒有任何正式5人地下城入口**，這點已查證確認，不是漏查。同理也沒有查到「塞納里奧哨站(Cenarion Outpost)」這個據點存在於辛特蘭——查到的「Cenarion Outpost／Post／Watchpost」都是外域贊加沼澤的據點，跟辛特蘭無關，這次沒有收錄這筆資料。</li>' +
+          '<li>🎯<b>底圖核對</b>：下載guildorder.com的圖（CDN ID 1425，跟本專案之前做塔納利斯時意外查到的ID記錄一致），視覺核對圖面可見「AERIE PEAK」「QUEL\'DANIL LODGE」「SKULK ROCK」「THE ALTAR OF ZUL」「JINTHA\'ALOR」「SERADANE」等地標文字，左上角也標示「WESTERN PLAGUELANDS」當方向參考，1002×668確認無誤。</li>' +
+          '<li>地理：西側經山口接赫斯佈拉德丘陵(Hillsbrad Foothills)，北側接西部瘟疫之地(Western Plaguelands)，東側為海岸線。<b>使用者之前問過的「暴風城→船→南海鎮→山口→辛特蘭」這條路線，山口座標(84,32)／(83,32)兩份來源給的數字其實都是赫斯佈拉德丘陵自己地圖的座標系統，不是這張辛特蘭地圖上的座標</b>——這點這次有查證釐清，等赫斯佈拉德丘陵頁建立時應該把這組座標放在那一頁，不是這一頁；這張辛特蘭地圖本身西側邊緣只有山脈沒有明確標示路口圖示，這裡用方向性估計標一個概略點位。另外查到一份法文WoW Forever攻略提到西部瘟疫之地的Plaguemist Ravine也有一條路可以進辛特蘭，當作次要/未十分確認的路線記錄。</li>' +
+          '<li>🏕️<b>鷹巢山(Aerie Peak)是全區唯一的聯盟方據點</b>，蠻錘部族(Wildhammer Clan)矮人城鎮，特色是矮人多半在地面蓋房子而不是鑿山（因黑石之戰後格瑞姆巴托受到汙染無法居住才搬來這裡）。旅店老闆Innkeeper Thulfram、飛行管理員查到兩個不同站台給的姓名都指向這個據點（Guthrum Thunderfist／Gryphon Master Talonaxe），兩者皆為蠻錘矮人獅鷲管理員，無法確認這個版本實際在職的是哪一位，誠實保留兩個可能性。</li>' +
+          '<li>🔍<b>密道：Jintha\'Alor城內「古老的蛋(The Ancient Egg)」任務鏈</b>——官方經典版知名度數一數二高的隱藏任務線（engadget.com文章稱其為「vanilla WoW最隱藏的任務線」），蛋藏在城市頂端一個被遺忘的競技場後方洞穴深處，入口附近有巡邏精英看守，難度頗高。查到warcraft.wiki.gg把這個物件列在「浩劫版(4.0.3a)移除內容」分類，但辛特蘭整篇區域頁本身也標註「在經典版(Classic)仍然保留」——跟本專案一貫走舊版地形的結論一致，信心度中等偏高。<b>交付對象是塔納利斯頁已經收錄的Yeh\'kinya（Steamwheedle Port）</b>，已經回頭幫塔納利斯那筆資料加了一句交叉引用。</li>' +
+          '<li>地標：<b>Jintha\'Alor</b>，巨魔森林巨魔第二大城市（僅次於祖爾阿曼），由Revantusk部族統治；<b>祖爾祭壇(The Altar of Zul，譯名未查證)</b>，位於Jintha\'Alor西側的任務據點；<b>Skulk Rock（譯名未查證）</b>，地圖中央偏北的任務聚集點；<b>Quel\'Danil Lodge（譯名未查證）</b>，查到的wowhead評論指出這是聯盟方任務線的中繼站；<b>Seradane（譯名未查證）</b>，地圖東北側一處與艾默拉爾夢境(Emerald Dream)傳送門相關的地點，查到的資料多半是後期版本(Season of Discovery/浩劫後)的世界任務內容，WoW Forever這個版本是否有這些後期機制沒有查到確切資料，這裡只標地標本身、不確定其任務機制是否存在。</li>' +
+          '<li>部落方：<b>Revantusk Village</b>，依本專案方針只記錄地理位置方便跨頁參考，不深入查證座標與任務內容；查到的單一來源座標(約77,80)在這張下載的地圖圖面上沒有看到明確標籤對應，信心度偏低。</li>' +
+          '<li>這次主要讀到的是官方wiki（warcraft.wiki.gg）跟WoW Forever專屬站台（overgear.com、rankedboost.com、wowhead.com/forever），沒有遇到prompt injection的狀況。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'hl-aeriepeak', name:'鷹巢山（Aerie Peak）', role:'聯盟方唯一據點：蠻錘部族(Wildhammer Clan)矮人城鎮，建築多蓋在地面上而非鑿山而建', cat:'poi', district:'地圖西側', coords:[13,44], source:'wowhead.com/forever/tw/faction=471（官方繁中頁面確認鷹巢山是蠻錘部族居住地）＋ssegold.com第三方攻略給的概略座標(14,44)＋地圖圖面文字標籤位置交叉確認'},
+        {id:'hl-wildhammerkeep-innkeeper', name:'Innkeeper Thulfram', role:'旅店老闆：位於蠻錘城堡(Wildhammer Keep)內，可設定爐石；浩劫版(4.0.3a)後被移除，但經典版/本版本仍保留', cat:'poi', district:'鷹巢山，蠻錘城堡(Wildhammer Keep)內', coords:[12.8,43.6], source:'warcraft.wiki.gg/wiki/Innkeeper_Thulfram（確認人在此據點與移除版本資訊，未給精確座標，座標依城鎮整體位置概略估計）',
+          caution:'精確座標未查到，只確認在鷹巢山這個城鎮範圍內的蠻錘城堡建築裡。'},
+        {id:'hl-aeriepeak-flight', name:'飛行管理員（姓名有分歧：Guthrum Thunderfist或Gryphon Master Talonaxe）', role:'交通：鷹巢山飛行點，兩份來源分別指向不同姓名，都確認任職地點是鷹巢山的獅鷲棚', cat:'transport', icon:'🦅', district:'鷹巢山獅鷲棚(Aerie Peak Aviary)', coords:[11.1,46.2], source:'leprestore.com（WoW Forever專屬攻略，給11.1,46.2並稱其為Talonaxe）＋wowwiki.fandom.com舊版鏡像頁給11,46並稱其為Guthrum Thunderfist＋warcraft.wiki.gg當前條目則把Talonaxe列在鷹巢山獅鷲棚',
+          caution:'兩個姓名的座標數字幾乎一致（代表同一個站點），但姓名本身兩份來源不一致，無法確定這個版本實際使用哪個名字，誠實保留兩種可能性，去之前可以截圖跟我確認實際NPC姓名。'},
+        {id:'hl-questdanillodge', name:"Quel'Danil Lodge（譯名未查證）", role:'任務據點：聯盟方任務線中繼站', cat:'poi', district:'地圖中西側', coords:[29,46], source:'wowhead評論區描述其為聯盟任務線節點＋地圖圖面文字標籤位置目測估計'},
+        {id:'hl-skulkrock', name:'Skulk Rock（譯名未查證）', role:'任務據點：地圖中央偏北的任務聚集點（查到的巨魔NPC「玉石軟泥怪」等多隻怪物標記都在此區域）', cat:'poi', district:'地圖中北側', coords:[56,42], source:'wowhead.com/tw/npc=2656/玉石軟泥怪（繁中頁面確認多隻同類怪物出現在辛特蘭此區域）＋地圖圖面文字標籤位置目測估計'},
+        {id:'hl-altarofzul', name:'The Altar of Zul（祖爾祭壇，譯名未查證）', role:'任務據點：位於Jintha\'Alor西側', cat:'poi', district:'地圖中部', coords:[49,61], source:'wowclassicdb.com對應任務頁描述其位置在巨魔城市西側＋地圖圖面文字標籤位置目測估計'},
+        {id:'hl-jinthaalor', name:"Jintha'Alor（譯名未查證）", role:'敵對據點：巨魔森林巨魔第二大城市（僅次於祖爾阿曼），由Revantusk部族統治，高等級精英巨魔聚集地，不是友善城鎮', cat:'poi', district:'地圖東南側', coords:[63.3,70.3], source:"warcraft.wiki.gg/wiki/Jintha'Alor（官方座標「Southeastern Hinterlands[63.3, 70.3]」）"},
+        {id:'hl-secret-ancientegg', name:'古老的蛋（The Ancient Egg，密道任務鏈）', role:"🔍密道：官方經典版知名度數一數二高的隱藏任務線，蛋藏在Jintha'Alor城市頂端被遺忘的競技場後方洞穴深處，入口附近有精英巡邏看守，難度偏高；浩劫版(4.0.3a)移除但經典版/本版本保留；交付對象是塔納利斯頁已收錄的Yeh'kinya（Steamwheedle Port）", cat:'poi', icon:'🔍', district:"Jintha'Alor城市頂端", coords:[58.5,78], source:'wowhead.com玩家留言交叉比對（約58-59,78，巨魔城市頂端洞穴）＋engadget.com文章「WoW Archivist: Vanilla WoW\'s most hidden quest line」佐證其隱密知名度＋warcraft.wiki.gg確認保留版本狀態',
+          caution:'座標來自玩家留言而非官方資料，信心度中等；任務要求40級，洞穴內有精英巡邏，請評估戰力再前往。'},
+        {id:'hl-seradane', name:'Seradane（譯名未查證）', role:'地標：與艾默拉爾夢境(Emerald Dream)傳送門相關的地點，查到的資料多半屬於後期版本(浩劫後世界任務)內容，本版本是否有這些機制未查證', cat:'poi', district:'地圖東北側', coords:[63,19], source:'地圖圖面文字標籤位置目測估計',
+          caution:'這個地標關聯的任務/世界任務機制查到的多是後期版本資料，不確定WoW Forever這個版本是否存在，這裡只標地標本身。'},
+        {id:'hl-revantusk', name:'Revantusk Village（部落方據點，譯名未查證）', role:'敵對/部落方據點：依本專案方針只記錄地理位置方便跨頁參考，不深入查證座標與任務內容', cat:'poi', district:'地圖東側海岸', coords:[77,80], source:'ssegold.com第三方攻略給的概略座標',
+          caution:'這組座標在下載的地圖圖面上沒有看到明確對應標籤，可能是地圖邊緣或未完整顯示的區域，信心度偏低，純文字記錄方便之後查詢。'},
+        {id:'hl-route-hillsbrad', name:'往赫斯佈拉德丘陵（西，經山口）', role:'區域出入口：辛特蘭→赫斯佈拉德丘陵，使用者先前詢問過的「暴風城→船→南海鎮→山口→辛特蘭」路線終點', cat:'route', district:'地圖西側邊緣', coords:[3,35], source:'overgear.com/guides/how-to-get/wow-forever/how-to-get-to-hinterlands（WoW Forever專屬攻略：山口在赫斯佈拉德丘陵境內，德努霍德要塞(Durnholde Keep)東北側、鐵幕村(Tarren Mill)以東）',
+          caution:'⚠️這次查證釐清：網路上常見的山口座標(84,32)／(83,32)其實都是「赫斯佈拉德丘陵」自己地圖的座標系統，不是這張辛特蘭地圖的座標——之前對話裡提過的(84,32)如果直接套用在這張圖上會跑到地圖東側（靠海的位置），明顯不對。這張辛特蘭地圖本身西側邊緣只有山脈，沒有明確標示路口圖示，這裡的[3,35]純粹是方向性估計，等赫斯佈拉德丘陵頁建立時，(84,32)／(83,32)這組數字應該放在那一頁的入口圖釘上。'},
+        {id:'hl-route-westernplaguelands', name:'往西部瘟疫之地（北，經Plaguemist Ravine，次要路線）', role:'區域出入口：辛特蘭→西部瘟疫之地，一份法文WoW Forever攻略提到的次要路線，未充分確認', cat:'route', district:'地圖北側邊緣', coords:[55,3], source:'gamingdeputy.com（法文WoW Forever攻略提到Plaguemist Ravine這條替代路線）＋地圖左上角「WESTERN PLAGUELANDS」文字標籤位置交叉確認方向',
+          caution:'只有單一法文攻略提到這條路線，且沒有查到Plaguemist Ravine在這張地圖上的精確位置，信心度中等偏低，去之前建議先用小地圖確認。'},
+      ],
+    },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','tanaris','ungorocrater','silithus','searinggorge','burningsteppes','swampofsorrows','blastedlands'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','tanaris','ungorocrater','silithus','searinggorge','burningsteppes','swampofsorrows','blastedlands','hinterlands'];
   const ZONE_TODO = [];
 
   const PROFESSIONS = {
@@ -1386,7 +1426,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       label:'製皮（Leatherworking）',
       callout:
         '<b>這個版本的等級制度查證結果：</b>只有傳統經典版的四級制——<b>學徒(1-75)／熟練(75-150)／專家(150-225)／工匠(225-300)</b>，<b>沒有「大師(Master)」「宗師(Grand Master)」這種後期資料片才有的更高階</b>（WoW Forever自己的製皮升級攻略標題就寫「1-300」，跟TBC/WotLK那種延伸到375/450技能上限的版本不同）。' +
-        '<p style="margin:8px 0 0">如果你在遊戲裡看到的NPC被稱為「大師」，很可能是指<b>工匠(Artisan)這個最高階</b>的訓練師——教到300技能上限，需要角色35級＋技能200才能拜師。聯盟方這位工匠訓練師是<b>Drakk Stonehand</b>，座標約(13.4,43.4)，位於<b>辛特蘭(The Hinterlands)的避難岩哨(Aerie Peak)，在Wildhammer Keep這座真正的城堡建築裡</b>——如果你說的「城堡」是這裡，位置對得上。辛特蘭這個地區目前還沒有建立專屬的野外地區頁面，所以這裡沒有地圖圖釘，只在下面表格列出文字座標。</p>' +
+        '<p style="margin:8px 0 0">如果你在遊戲裡看到的NPC被稱為「大師」，很可能是指<b>工匠(Artisan)這個最高階</b>的訓練師——教到300技能上限，需要角色35級＋技能200才能拜師。聯盟方這位工匠訓練師是<b>Drakk Stonehand</b>，座標約(13.4,43.4)，位於<b>辛特蘭(The Hinterlands)的鷹巢山(Aerie Peak)，在Wildhammer Keep這座真正的城堡建築裡</b>——如果你說的「城堡」是這裡，位置對得上。<b>2026-12-23更新：辛特蘭野外地區頁已經建立</b>，這位訓練師的圖釘也補進去了，可以直接到下方「野外地區」分頁查看地圖位置。</p>' +
         '<p style="margin:8px 0 0"><b>角色等級限制（跨站交叉比對，信心中等）</b>：熟練需角色10級，專家需20級，工匠需35級＋技能200。這是經典版行之有年的通用規則，WoW Forever這個版本的專屬資料沒有特別標注不同，暫時沿用。</p>',
       tiers: [
         {name:'學徒 Apprentice', skillRange:'1-75', levelReq:'無限制', trainers:[
@@ -1404,7 +1444,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
             caution:'這次只查到達納蘇斯這一位聯盟方專家級訓練師，暴風城／鐵爐堡查無——這點當初做裁縫資料時也遇過（兩座城裁縫都查無專家級），同一個模式再次出現，不是漏查。'},
         ]},
         {name:'工匠 Artisan', skillRange:'225-300', levelReq:'角色35級＋技能200', trainers:[
-          {name:'Drakk Stonehand', city:'辛特蘭（The Hinterlands，尚未建立野外地區頁面）', district:'避難岩哨(Aerie Peak)，Wildhammer Keep城堡內', coords:[13.4,43.4], source:'icy-veins.com/wow-forever/leatherworking＋warcraft.wiki.gg([13,43])',
+          {name:'Drakk Stonehand', city:'辛特蘭（The Hinterlands，野外地區頁已建立，可查看地圖）', district:'鷹巢山(Aerie Peak)，Wildhammer Keep城堡內', coords:[13.4,43.4], source:'icy-veins.com/wow-forever/leatherworking＋warcraft.wiki.gg([13,43])',
             caution:'這個區域目前還沒有建立地圖頁面，這筆資料只有文字座標、沒有對應的地圖圖釘。可能就是你說的「城堡」。'},
         ]},
       ],
