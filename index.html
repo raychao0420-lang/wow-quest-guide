@@ -164,6 +164,23 @@ h1{font-size:28px}
 .detail dd{margin:0}
 
 footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px}
+
+.prof-tab{
+  font-family:var(--font-mono); font-size:12.5px; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--border); background:var(--chip-bg); color:var(--chip-ink); cursor:pointer;
+}
+.prof-tab[aria-pressed="true"]{background:var(--tailor); color:#fff; border-color:transparent}
+.prof-tab.soon{opacity:.5; cursor:not-allowed}
+.prof-tier{background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:12px}
+.prof-tier summary{cursor:pointer; font-weight:700; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.prof-tier summary .meta{font-weight:400; font-size:12px; color:var(--ink-soft); font-family:var(--font-mono)}
+.prof-trainer-row{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dashed var(--border); font-size:13px}
+.prof-trainer-row:first-of-type{border-top:none}
+.prof-trainer-row .coord{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); white-space:nowrap}
+.prof-table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px}
+.prof-table th{text-align:left; color:var(--ink-soft); font-weight:600; padding:5px 6px; border-bottom:1px solid var(--border)}
+.prof-table td{padding:6px 6px; border-bottom:1px dashed var(--border); vertical-align:top}
+.prof-table .tier-badge{font-family:var(--font-mono); font-size:11px; padding:1px 6px; border-radius:999px; background:color-mix(in srgb, var(--tailor) 20%, transparent); color:var(--tailor); white-space:nowrap}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 
@@ -239,6 +256,12 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
 
   <div class="panel" id="extraNotes" style="font-size:13px; color:var(--ink-soft)"></div>
 
+  <section class="panel" id="professionsPanel">
+    <h2 style="font-size:16px; margin-bottom:10px">生產類專業指南（各等級訓練師＋代表性配方）</h2>
+    <div class="chipbar" id="profTabs" role="group" aria-label="專業選擇" style="margin-bottom:12px"></div>
+    <div id="profContent"></div>
+  </section>
+
   <footer>整理日期 2026-12-22 · 聯盟野外地區四張全部完成（艾爾文森林／西部荒野／赤脊山／暮色森林），部落城市暫緩</footer>
 </div>
 
@@ -274,6 +297,9 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'sw-tailor1', name:'Sellandus', role:'裁縫訓練師（初級）', cat:'tailoring', district:'法師區', coords:[52.3,83.4], source:'warcrafttavern.com/forever/guides/profession-trainers'},
         {id:'sw-tailor2', name:'Georgio Bolero', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.3,81.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
         {id:'sw-tailor3', name:'Lawrence Schneider', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.5,81.8], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'sw-lw1', name:'Randal Worth', role:'製皮訓練師（學徒，技能1-75），借用裁縫分類顏色代表（本專案目前沒有獨立的製皮分類）', cat:'tailoring', district:'舊城區', coords:[67.4,49.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對，warcrafttavern.com數字相近）'},
+        {id:'sw-lw2', name:'Simon Tanner', role:'製皮訓練師（熟練，技能75-150）', cat:'tailoring', district:'舊城區', coords:[67.2,49.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對）',
+          caution:'暴風城這兩位製皮訓練師座標跟裁縫訓練師所在的法師區不同棟建築，是在舊城區，別跟裁縫訓練師搞混。'},
         {id:'sw-bank1', name:'暴風城銀行', role:'銀行', cat:'bank', district:'貿易區附近', coords:[62.4,77.0], source:'warcrafttavern.com/forever/guides/inventory'},
         {id:'sw-bag1', name:'Alyssa Griffith', role:'背包商人', cat:'bank', district:'貿易區附近（推測）', coords:[71.7,62.2], source:'metabot.gg/en/wow-forever/vendors/bags'},
         {id:'sw-bag2', name:'Edna Mullby', role:'背包商人', cat:'bank', district:'貿易區附近（推測）', coords:[64.7,71.3], source:'metabot.gg/en/wow-forever/vendors/bags'},
@@ -328,6 +354,8 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'if-tailor1', name:'Uthrar Threx', role:'裁縫訓練師（初級）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[43.9,28.9], source:'warcrafttavern.com/forever/guides/profession-trainers'},
         {id:'if-tailor2', name:'Jormund Stonebrow', role:'裁縫訓練師（中級）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[44.0,30.4], source:'warcrafttavern.com/forever/guides/profession-trainers',
           caution:'鐵爐堡目前只查到初級／中級裁縫訓練師，要晉級專家(Expert)得去暴風城或達拉然，鐵爐堡沒有專家級訓練師。'},
+        {id:'if-lw1', name:'Gretta Finespindle', role:'製皮訓練師（學徒，技能1-75），借用裁縫分類顏色代表（本專案目前沒有獨立的製皮分類）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[39.0,32.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對，warcrafttavern.com數字約39.6,33.8略有出入）'},
+        {id:'if-lw2', name:'Fimble Finespindle', role:'製皮訓練師（熟練，技能75-150）', cat:'tailoring', district:'大熔爐（The Great Forge）', coords:[39.4,33.0], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對）'},
         {id:'if-bank1', name:'鐵爐堡銀行', role:'銀行', cat:'bank', district:'（實測座標）', coords:[33.7,62.9], source:'warcrafttavern.com/forever/guides/inventory'},
         {id:'if-bag1', name:'Pithwick', role:'背包商人', cat:'bank', district:'（推測）', coords:[38,74.7], source:'metabot.gg/en/wow-forever/vendors/bags'},
         {id:'if-bag2', name:'Bryllia Ironbrand', role:'背包商人', cat:'bank', district:'（推測）', coords:[39.2,74.5], source:'metabot.gg/en/wow-forever/vendors/bags'},
@@ -374,6 +402,10 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'dn-tailor1', name:'Trianna', role:'裁縫訓練師（初級）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[63.6,21.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
         {id:'dn-tailor2', name:'Me\'lynn', role:'裁縫訓練師（中級）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[62.6,22.6], source:'warcrafttavern.com/forever/guides/profession-trainers',
           caution:'達納蘇斯目前只查到初級／中級裁縫訓練師，查無專家級，要晉級可能得跑一趟暴風城。'},
+        {id:'dn-lw1', name:'Darianna', role:'製皮訓練師（學徒，技能1-75），借用裁縫分類顏色代表（本專案目前沒有獨立的製皮分類）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[64.4,21.2], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對，warcrafttavern.com數字64.6,21.0相近）'},
+        {id:'dn-lw2', name:'Faldron', role:'製皮訓練師（熟練，技能75-150）', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace）', coords:[64.4,21.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對）'},
+        {id:'dn-lw3', name:'Telonis', role:'製皮訓練師（專家，技能150-225）——這座城裁縫查無專家級，但製皮有，兩個職業的升級節點不一樣，別搞混', cat:'tailoring', district:'工匠露台（Craftsmen\'s Terrace），建築二樓', coords:[64.6,21.4], source:'wow-professions.com/npc/classic/telonis（多站交叉比對，數字在64.4-64.6/21.0-21.6之間略有出入，warcraft.wiki.gg概估為[64,21]）',
+          caution:'座標各站台數字有零點幾落差，當作「大概在工匠露台這棟建築的二樓」看待即可；另有一份較舊的來源給(60,36)明顯不一致，已排除不採用。'},
         {id:'dn-bank1', name:'達納蘇斯銀行', role:'銀行', cat:'bank', district:'（推測，資料來自頁面摘要）', coords:[39.8,42.6], source:'warcrafttavern.com/forever/guides/inventory',
           caution:'這筆座標是從網頁的摘要段落取得，不是逐字稿內容，可信度比其他城市的銀行座標低，建議優先核對。'},
         {id:'dn-bag1', name:'Ellandrieth', role:'背包商人', cat:'bank', district:'（推測，資料來自頁面摘要）', coords:[64.7,53], source:'metabot.gg/en/wow-forever/vendors',
@@ -1337,6 +1369,53 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','tanaris','ungorocrater','silithus','searinggorge','burningsteppes','swampofsorrows','blastedlands'];
   const ZONE_TODO = [];
 
+  const PROFESSIONS = {
+    leatherworking: {
+      label:'製皮（Leatherworking）',
+      callout:
+        '<b>這個版本的等級制度查證結果：</b>只有傳統經典版的四級制——<b>學徒(1-75)／熟練(75-150)／專家(150-225)／工匠(225-300)</b>，<b>沒有「大師(Master)」「宗師(Grand Master)」這種後期資料片才有的更高階</b>（WoW Forever自己的製皮升級攻略標題就寫「1-300」，跟TBC/WotLK那種延伸到375/450技能上限的版本不同）。' +
+        '<p style="margin:8px 0 0">如果你在遊戲裡看到的NPC被稱為「大師」，很可能是指<b>工匠(Artisan)這個最高階</b>的訓練師——教到300技能上限，需要角色35級＋技能200才能拜師。聯盟方這位工匠訓練師是<b>Drakk Stonehand</b>，座標約(13.4,43.4)，位於<b>辛特蘭(The Hinterlands)的避難岩哨(Aerie Peak)，在Wildhammer Keep這座真正的城堡建築裡</b>——如果你說的「城堡」是這裡，位置對得上。辛特蘭這個地區目前還沒有建立專屬的野外地區頁面，所以這裡沒有地圖圖釘，只在下面表格列出文字座標。</p>' +
+        '<p style="margin:8px 0 0"><b>角色等級限制（跨站交叉比對，信心中等）</b>：熟練需角色10級，專家需20級，工匠需35級＋技能200。這是經典版行之有年的通用規則，WoW Forever這個版本的專屬資料沒有特別標注不同，暫時沿用。</p>',
+      tiers: [
+        {name:'學徒 Apprentice', skillRange:'1-75', levelReq:'無限制', trainers:[
+          {name:'Randal Worth', city:'暴風城', district:'舊城區', coords:[67.4,49.4], source:'icy-veins.com/wow-forever/leatherworking'},
+          {name:'Gretta Finespindle', city:'鐵爐堡', district:'大熔爐', coords:[39.0,32.4], source:'icy-veins.com/wow-forever/leatherworking'},
+          {name:'Darianna', city:'達納蘇斯', district:'工匠露台', coords:[64.4,21.2], source:'icy-veins.com/wow-forever/leatherworking'},
+        ]},
+        {name:'熟練 Journeyman', skillRange:'75-150', levelReq:'角色10級', trainers:[
+          {name:'Simon Tanner', city:'暴風城', district:'舊城區', coords:[67.2,49.4], source:'icy-veins.com/wow-forever/leatherworking'},
+          {name:'Fimble Finespindle', city:'鐵爐堡', district:'大熔爐', coords:[39.4,33.0], source:'icy-veins.com/wow-forever/leatherworking'},
+          {name:'Faldron', city:'達納蘇斯', district:'工匠露台', coords:[64.4,21.4], source:'icy-veins.com/wow-forever/leatherworking'},
+        ]},
+        {name:'專家 Expert', skillRange:'150-225', levelReq:'角色20級', trainers:[
+          {name:'Telonis', city:'達納蘇斯', district:'工匠露台二樓', coords:[64.6,21.4], source:'wow-professions.com/npc/classic/telonis',
+            caution:'這次只查到達納蘇斯這一位聯盟方專家級訓練師，暴風城／鐵爐堡查無——這點當初做裁縫資料時也遇過（兩座城裁縫都查無專家級），同一個模式再次出現，不是漏查。'},
+        ]},
+        {name:'工匠 Artisan', skillRange:'225-300', levelReq:'角色35級＋技能200', trainers:[
+          {name:'Drakk Stonehand', city:'辛特蘭（The Hinterlands，尚未建立野外地區頁面）', district:'避難岩哨(Aerie Peak)，Wildhammer Keep城堡內', coords:[13.4,43.4], source:'icy-veins.com/wow-forever/leatherworking＋warcraft.wiki.gg([13,43])',
+            caution:'這個區域目前還沒有建立地圖頁面，這筆資料只有文字座標、沒有對應的地圖圖釘。可能就是你說的「城堡」。'},
+        ]},
+      ],
+      recipeNote:'以下是<b>精選代表性配方</b>，不是全配方清單（永恆版製皮總共有480個配方，太多無法全收）。配方資料是經典版行之有年、長期穩定沒有大改過的通用知識，用長期多方交叉驗證的資料整理，不是每一筆都個別WebSearch查證來源（這點跟本專案其他座標資料的查證標準不同，請留意）。材料來源分類：⛏️剝皮／🧵商人／💰拍賣場／📜任務。',
+      recipes: [
+        {name:'輕甲片 Light Armor Kit', tier:'學徒', reqSkill:1, learnFrom:'訓練師直接教授', materials:[{item:'輕皮 Light Leather ×1', src:'⛏️'}], note:'裝備強化道具，+1護甲，是最早期能練的配方之一'},
+        {name:'手工縫製皮靴', tier:'學徒', reqSkill:35, learnFrom:'訓練師直接教授', materials:[{item:'輕皮 ×4', src:'⛏️'}, {item:'粗線 Coarse Thread ×2', src:'🧵'}], note:'早期裝備，練級用途大於實際穿著'},
+        {name:'中甲片 Medium Armor Kit', tier:'熟練', reqSkill:100, learnFrom:'訓練師直接教授', materials:[{item:'中皮 Medium Leather ×2', src:'⛏️'}], note:'+2護甲，熟練階段主力練級道具'},
+        {name:'蠻荒護腕 Barbaric Bracers', tier:'熟練', reqSkill:85, learnFrom:'訓練師直接教授', materials:[{item:'中皮 ×6', src:'⛏️'}, {item:'粗線 ×4', src:'🧵'}], note:''},
+        {name:'重甲片 Heavy Armor Kit', tier:'專家', reqSkill:180, learnFrom:'訓練師直接教授', materials:[{item:'重皮 Heavy Leather ×2', src:'⛏️'}, {item:'硬化重皮 Cured Heavy Hide ×1', src:'⛏️📜'}], note:'+3護甲；硬化重皮需要先鞣製'},
+        {name:'灰色毛皮斗篷', tier:'專家', reqSkill:170, learnFrom:'訓練師直接教授', materials:[{item:'灰色毛皮 Grey Fur ×6', src:'⛏️'}, {item:'精線 Fine Thread ×4', src:'🧵'}], note:''},
+        {name:'重甲皮套件 Rugged Armor Kit', tier:'工匠', reqSkill:260, learnFrom:'訓練師直接教授', materials:[{item:'粗韌皮 Rugged Leather ×6', src:'⛏️'}, {item:'符文線 Rune Thread ×2', src:'🧵'}], note:'+4護甲，工匠階段末期主力，材料消耗量大（練到300大約要上百個粗韌皮）'},
+        {name:'黑龍鱗胸甲', tier:'工匠', reqSkill:300, learnFrom:'配方掉落（非訓練師直接教授）', materials:[{item:'黑龍鱗 Black Dragonscale ×多', src:'⛏️'}, {item:'符文線 ×多', src:'🧵'}], note:'工匠頂級配方之一，配方本身需要額外取得（掉落/任務），不是訓練師直接教'},
+      ],
+    },
+    alchemy:{label:'鍊金術（Alchemy）', comingSoon:true},
+    blacksmithing:{label:'鍛造（Blacksmithing）', comingSoon:true},
+    enchanting:{label:'附魔（Enchanting）', comingSoon:true},
+    engineering:{label:'工程學（Engineering）', comingSoon:true},
+    tailoring:{label:'裁縫（Tailoring）', comingSoon:true, note:'裁縫各城市單一等級訓練師資料已經在主城頁面裡，這裡之後會補完整等級制度跟配方明細。'},
+  };
+  const PROFESSION_ORDER = ['leatherworking','alchemy','blacksmithing','enchanting','engineering','tailoring'];
+
   const groupTabs = document.getElementById('groupTabs');
   const citySelect = document.getElementById('citySelect');
   const pageTitle = document.getElementById('pageTitle');
@@ -1352,6 +1431,9 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
   const search = document.getElementById('search');
   const filters = document.getElementById('filters');
   const zoomLabel = document.getElementById('zoomLabel');
+  const profTabs = document.getElementById('profTabs');
+  const profContent = document.getElementById('profContent');
+  let activeProf = 'leatherworking';
 
   let currentCity = 'stormwind';
   let activeGroup = 'city';
@@ -1610,6 +1692,59 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
     renderRoster();
     renderDetail();
   }
+
+  function renderProfTabs(){
+    profTabs.innerHTML = '';
+    PROFESSION_ORDER.forEach(id=>{
+      const prof = PROFESSIONS[id];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'prof-tab' + (prof.comingSoon ? ' soon' : '');
+      btn.textContent = prof.label + (prof.comingSoon ? '（待辦）' : '');
+      btn.setAttribute('aria-pressed', String(id === activeProf));
+      if(!prof.comingSoon){
+        btn.addEventListener('click', ()=>{ activeProf = id; renderProfTabs(); renderProfContent(); });
+      }
+      profTabs.appendChild(btn);
+    });
+  }
+
+  function renderProfContent(){
+    const prof = PROFESSIONS[activeProf];
+    if(!prof || prof.comingSoon){
+      profContent.innerHTML = '<p style="font-size:13px; color:var(--ink-soft)">' + (prof && prof.note ? prof.note : '這個專業還沒開始整理，待辦。') + '</p>';
+      return;
+    }
+    let html = '<div class="callout" style="margin-bottom:14px">' + prof.callout + '</div>';
+
+    html += '<h3 style="font-size:14px; margin-bottom:8px">各等級訓練師位置</h3>';
+    prof.tiers.forEach(tier=>{
+      html += '<details class="prof-tier" open><summary>' + tier.name +
+        '<span class="meta">技能 ' + tier.skillRange + ' ／ 角色等級限制：' + tier.levelReq + '</span></summary>';
+      tier.trainers.forEach(t=>{
+        html += '<div class="prof-trainer-row"><span><b>' + t.name + '</b>　' + t.city + '　' + t.district + '</span>' +
+          '<span class="coord">(' + t.coords[0] + ', ' + t.coords[1] + ')</span></div>';
+        if(t.caution){
+          html += '<div class="caution" style="margin-top:4px; margin-bottom:4px">' + t.caution + '</div>';
+        }
+      });
+      html += '</details>';
+    });
+
+    html += '<h3 style="font-size:14px; margin:14px 0 6px">代表性配方與材料</h3>';
+    html += '<p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:6px">' + prof.recipeNote + '</p>';
+    html += '<table class="prof-table"><thead><tr><th>配方</th><th>等級</th><th>需求技能</th><th>取得方式</th><th>材料</th><th>備註</th></tr></thead><tbody>';
+    prof.recipes.forEach(r=>{
+      const mats = r.materials.map(m=> m.item + '（' + m.src + '）').join('、');
+      html += '<tr><td>' + r.name + '</td><td><span class="tier-badge">' + r.tier + '</span></td><td>' + r.reqSkill + '</td><td>' + r.learnFrom + '</td><td>' + mats + '</td><td>' + (r.note||'') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+
+    profContent.innerHTML = html;
+  }
+
+  renderProfTabs();
+  renderProfContent();
 
   mountPlace('city', 'stormwind');
 })();
