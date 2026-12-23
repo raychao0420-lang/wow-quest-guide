@@ -294,9 +294,12 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {id:'sw-reagent2', name:'Owen Vaughn', role:'施法材料商人', cat:'warlock', district:'法師區附近（推測）', coords:[47.4,82.5], source:'metabot.gg/en/wow-forever/vendors/reagents'},
         {id:'sw-reagent3', name:'Brother Cassius', role:'施法材料商人', cat:'warlock', district:'偏北（推測：舊城區／大教堂一帶）', coords:[53.3,45.3], source:'metabot.gg/en/wow-forever/vendors/reagents'},
         {id:'sw-reagent4', name:'Lieutenant Jackspring', role:'施法材料商人', cat:'warlock', district:'偏東（推測：矮人區／運河一帶）', coords:[75.4,66.6], source:'metabot.gg/en/wow-forever/vendors/reagents'},
-        {id:'sw-tailor1', name:'Sellandus', role:'裁縫訓練師（初級）', cat:'tailoring', district:'法師區', coords:[52.3,83.4], source:'warcrafttavern.com/forever/guides/profession-trainers'},
-        {id:'sw-tailor2', name:'Georgio Bolero', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.3,81.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
-        {id:'sw-tailor3', name:'Lawrence Schneider', role:'裁縫訓練師（專家）', cat:'tailoring', district:'法師區', coords:[53.5,81.8], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        {id:'sw-tailor1', name:'Sellandus', role:'裁縫訓練師（熟練，技能50-150）', cat:'tailoring', district:'法師區', coords:[52.3,83.4], source:'wow-professions.com/forever/npc/sellandus',
+          caution:'2026-12-23更正：原本標成初級是錯的。這位NPC的稱號是「專家級裁縫」，但頁面本文明確寫他實際教的技能範圍是50-150（熟練），跟製皮/煉金術頁一路採用的「依實際教學範圍分級、不看頭銜」規則一致，已改成熟練。'},
+        {id:'sw-tailor2', name:'Georgio Bolero', role:'裁縫訓練師（專家，技能125-225）', cat:'tailoring', district:'法師區', coords:[53.3,81.7], source:'wow-professions.com/forever/npc/georgio-bolero',
+          caution:'暴風城/鐵爐堡/達納蘇斯都查無工匠級(225-300)裁縫訓練師，聯盟方工匠級目前只查到西部荒野賽拉摩島的Timothy Worthington，該地區尚未建置到本專案，詳見生產類專業指南頁說明。'},
+        {id:'sw-tailor3', name:'Lawrence Schneider', role:'裁縫訓練師（學徒，技能1-75）', cat:'tailoring', district:'法師區', coords:[53.5,81.8], source:'wow-professions.com/forever/npc/lawrence-schneider',
+          caution:'2026-12-23更正：原本標成專家是錯的。這位NPC的稱號是「中級裁縫」，但頁面本文寫他實際只教技能1-75（學徒），依教學範圍改成學徒。'},
         {id:'sw-lw1', name:'Randal Worth', role:'製皮訓練師（學徒，技能1-75），借用裁縫分類顏色代表（本專案目前沒有獨立的製皮分類）', cat:'tailoring', district:'舊城區', coords:[67.4,49.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對，warcrafttavern.com數字相近）'},
         {id:'sw-lw2', name:'Simon Tanner', role:'製皮訓練師（熟練，技能75-150）', cat:'tailoring', district:'舊城區', coords:[67.2,49.4], source:'icy-veins.com/wow-forever/leatherworking（跨站交叉比對）',
           caution:'暴風城這兩位製皮訓練師座標跟裁縫訓練師所在的法師區不同棟建築，是在舊城區，別跟裁縫訓練師搞混。'},
@@ -1457,10 +1460,49 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
         {name:'點金石 Philosopher\'s Stone', tier:'熟練', reqSkill:50, learnFrom:'配方用買的（塔納利斯的商人Alchemist Pestlezugg處，約80銀），不是訓練師直接教——這點是這次特別收錄的例外範例', materials:[{item:'元素之土 Elemental Earth ×1', src:'⛏️📜'}, {item:'元素之火 Elemental Fire ×1', src:'⛏️📜'}], note:'特殊道具不是消耗品，做出來可重複使用當煉金轉化(Transmute)媒介；繁中名參考wowhead.com/wotlk/tw/item=9303/配方-點金石（跨資料片沿用同名，信心中等）'},
       ],
     },
+    tailoring: {
+      label:'裁縫（Tailoring）',
+      callout:
+        '<b>等級制度查證結果：</b>跟製皮／煉金術一樣是傳統經典版四級制——<b>學徒(1-75)／熟練(75-150)／專家(150-225)／工匠(225-300)</b>，沒有更高階的大師/宗師。' +
+        '<p style="margin:8px 0 0"><b>查證時發現一個重要細節：NPC的「頭銜」常常跟他實際教的技能範圍對不上</b>（例如頭銜寫「專家裁縫」，但本文說明他實際只教50-150熟練範圍）。這裡跟製皮/煉金術頁一樣，<b>一律以「實際教學的技能範圍」分級，不看頭銜用字</b>，2026-12-23已回頭修正暴風城頁面兩筆因此標錯等級的圖釘（Sellandus、Lawrence Schneider）。</p>' +
+        '<p style="margin:8px 0 0"><b>工匠(225-300)查證結果：暴風城／鐵爐堡／達納蘇斯都查無</b>，聯盟方目前唯一查到的工匠級訓練師是<b>Timothy Worthington</b>，位於<b>西部荒野(Dustwallow Marsh)的賽拉摩島(Theramore Isle)</b>——這個地區目前還沒有建立野外地區頁面，所以沒有對應圖釘，只在這裡文字記錄。</p>',
+      tiers: [
+        {name:'學徒 Apprentice', skillRange:'1-75', levelReq:'無限制', trainers:[
+          {name:'Lawrence Schneider', city:'暴風城', district:'法師區', coords:[53.5,81.8], source:'wow-professions.com/forever/npc/lawrence-schneider',
+            caution:'頭銜寫「中級裁縫」，但本文說明他實際只教技能1-75（學徒），依教學範圍分級。'},
+          {name:'Uthrar Threx', city:'鐵爐堡', district:'大熔爐（Stonebrow\'s Clothier）', coords:[43.9,28.9], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+          {name:'Trianna', city:'達納蘇斯', district:'工匠露台', coords:[63.6,21.7], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        ]},
+        {name:'熟練 Journeyman', skillRange:'75-150', levelReq:'角色10級', trainers:[
+          {name:'Sellandus', city:'暴風城', district:'法師區', coords:[52.3,83.4], source:'wow-professions.com/forever/npc/sellandus',
+            caution:'頭銜寫「專家裁縫」，但本文說明他實際教技能50-150（熟練），依教學範圍分級，不看頭銜。'},
+          {name:'Jormund Stonebrow', city:'鐵爐堡', district:'大熔爐（Stonebrow\'s Clothier）', coords:[44.0,30.4], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+          {name:"Me'lynn", city:'達納蘇斯', district:'工匠露台', coords:[62.6,22.6], source:'warcrafttavern.com/forever/guides/profession-trainers'},
+        ]},
+        {name:'專家 Expert', skillRange:'150-225', levelReq:'角色20級', trainers:[
+          {name:'Georgio Bolero', city:'暴風城', district:'法師區', coords:[53.3,81.7], source:'wow-professions.com/forever/npc/georgio-bolero',
+            caution:'這次只查到暴風城這一位聯盟方專家級訓練師，鐵爐堡／達納蘇斯查無——跟製皮頁的模式一致（通常只有一座聯盟城市有專家級），不是漏查。'},
+        ]},
+        {name:'工匠 Artisan', skillRange:'225-300', levelReq:'角色35級＋技能200', trainers:[
+          {name:'Timothy Worthington', city:'西部荒野（Dustwallow Marsh，尚未建立野外地區頁面）', district:'賽拉摩島(Theramore Isle)樓上小屋', coords:[0,0], source:'wow-professions.com/forever/tailoring-trainers',
+            caution:'這個地區目前還沒有建立地圖頁面，座標查無精確數字，這筆只是文字記錄用，地圖上不會畫圖釘（座標先放[0,0]佔位，避免誤導成真實地圖位置）。'},
+        ]},
+      ],
+      recipeNote:'以下是<b>精選代表性配方</b>，不是全配方清單。配方資料是經典版行之有年、長期穩定沒有大改過的通用知識，用長期多方交叉驗證的資料整理，不是每一筆都個別WebSearch查證來源（跟本專案其他座標資料的查證標準不同，請留意）。材料來源分類：🧵布料（人形怪戰利品掉落，<b>不是剝皮取得</b>，這點跟製皮不同）／💰商人買的（線類材料）／📜訓練師直接教以外、需要額外取得的配方。<b>原料來源（布料掉落等級帶，跨站交叉比對，區間略有出入）：</b>亞麻布約1-15級（10-14級機率最高）、毛料約15-30級、絲綢約26-40級、魔紋布約41-50級、符文布約51-60級，皆為人形怪戰利品掉落，等級越高的布料要去打越高等級的人形怪，不是去特定礦脈或草藥點採集。',
+      recipes: [
+        {name:'亞麻布卷 Bolt of Linen Cloth', tier:'學徒', reqSkill:1, learnFrom:'訓練師直接教授', materials:[{item:'亞麻布 Linen Cloth ×2', src:'🧵'}], note:'裁縫最基礎的轉換配方，後續很多配方都要先把布料轉成布卷才能用；亞麻布來源：約1-15級人形怪戰利品掉落。'},
+        {name:'棕色亞麻衫 Brown Linen Shirt', tier:'學徒', reqSkill:1, learnFrom:'訓練師直接教授', materials:[{item:'亞麻布 Linen Cloth ×6', src:'🧵'}], note:'純粹衝技能用的練功配方，成品沒有實際穿著價值，材料來源同上。'},
+        {name:'毛料卷 Bolt of Woolen Cloth', tier:'熟練', reqSkill:50, learnFrom:'訓練師直接教授（需角色10級才能找熟練訓練師學）', materials:[{item:'毛料 Wool Cloth ×3', src:'🧵'}], note:'熟練階段的基礎轉換配方，毛料來源：約15-30級人形怪戰利品掉落。'},
+        {name:'法師長袍 Mage Robe', tier:'熟練', reqSkill:65, learnFrom:'訓練師直接教授', materials:[{item:'毛料卷 Bolt of Woolen Cloth ×4', src:'🧵'}], note:'智力長袍，是少數裁縫會實際穿上、不只是拿來衝技能的熟練階段裝備；caution:配方確切材料數量為社群長期共識，非逐筆查證，實際以遊戲內訓練師清單為準。'},
+        {name:'絲綢卷 Bolt of Silk Cloth', tier:'專家', reqSkill:125, learnFrom:'訓練師直接教授（需角色20級才能找專家訓練師學）', materials:[{item:'絲綢 Silk Cloth ×2', src:'🧵'}, {item:'絲線 Silken Thread ×1', src:'💰'}], note:'絲綢來源：約26-40級人形怪戰利品掉落；絲線是跟一般裁縫材料商人買的，不是掉落的。'},
+        {name:'法師披風 Mage Cloak', tier:'專家', reqSkill:160, learnFrom:'訓練師直接教授', materials:[{item:'絲綢卷 Bolt of Silk Cloth ×3', src:'🧵'}], note:'caution:具體配方名稱/材料數量屬社群長期共識範疇，未逐筆查證，實際請以遊戲內該等級訓練師清單為準。'},
+        {name:'魔紋布卷 Bolt of Mageweave', tier:'工匠', reqSkill:225, learnFrom:'訓練師直接教授（本專案已建置城市內查無工匠級裁縫訓練師，見上方callout說明）', materials:[{item:'魔紋布 Mageweave Cloth ×2', src:'🧵'}], note:'魔紋布來源：約41-50級人形怪戰利品掉落。'},
+        {name:'符文布卷 Bolt of Runecloth', tier:'工匠', reqSkill:275, learnFrom:'訓練師直接教授（同上，工匠訓練師據點未建置）', materials:[{item:'符文布 Runecloth ×2', src:'🧵'}, {item:'符文線 Rune Thread ×1', src:'💰'}], note:'符文布來源：約51-60級人形怪戰利品掉落，是裁縫後期最主要的原料；符文線跟材料商人買的。caution:reqSkill 275為推測數字（符文布卷通常落在工匠後段），未找到逐筆確認的確切技能需求。'},
+      ],
+    },
     blacksmithing:{label:'鍛造（Blacksmithing）', comingSoon:true},
     enchanting:{label:'附魔（Enchanting）', comingSoon:true},
     engineering:{label:'工程學（Engineering）', comingSoon:true},
-    tailoring:{label:'裁縫（Tailoring）', comingSoon:true, note:'裁縫各城市單一等級訓練師資料已經在主城頁面裡，這裡之後會補完整等級制度跟配方明細。'},
   };
   const PROFESSION_ORDER = ['leatherworking','alchemy','blacksmithing','enchanting','engineering','tailoring'];
 
