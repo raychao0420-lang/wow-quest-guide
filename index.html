@@ -1143,7 +1143,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           '<li>地標：<b>大升降機(The Great Lift，譯名未查證)</b>，北側通往貧瘠之地的主要通道，部落方從貧瘠之地的陶拉祖營地(Camp Taurajo)南下會先到這裡再搭電梯下降到千針石林，座標是依地圖圖面標籤位置概略估計。<b>沒有查到聯盟方在千針石林境內有任何據點或飛行點</b>——查到的資料顯示聯盟方是搭飛行直接到塔納利斯的加基森(Gadgetzan)，再從加基森方向進出，千針石林本身是部落方單邊基礎設施，誠實記錄這個不對稱狀況，不是漏查。</li>' +
           '<li>🔍<b>密道/隱藏機制：這次認真查過，沒有查到千針石林境內任何已知的密道或隱藏彩蛋</b>，跟梣谷(Ruuzel)、石爪山脈(The Den)、厄運之槌(Lariss Pavilion)不一樣，誠實回報沒找到，不是省略不查。</li>' +
           '<li><b>境內沒有地下城入口</b>——瑪拉頓(Maraudon)的入口其實在淒涼之地境內（已在淒涼之地頁標示），不是千針石林；剃刀沼澤(Razorfen Downs)等地城在貧瘠之地（部落暫緩，尚未建頁），千針石林本身沒有獨立的地下城，不是漏查。</li>' +
-          '<li>地理：<b>西接菲拉斯</b>（已在菲拉斯頁確認是陸路，與Thalanaar/Camp Mojache交界處對應）；<b>北接貧瘠之地</b>（陸路，經大升降機）；<b>東南接塔納利斯(Tanaris)</b>，查到的資料說「可步行或部落方搭飛行到加基森」，代表<b>有陸路可通</b>，不是只能飛行，這點之後做塔納利斯時要對應確認。另外下載到的地圖圖面西南角有看到「UN\'GORO CRATER」這個地名標示在圖面邊緣，但沒有查到任何實際路線描述，<b>這次沒有畫出千針石林↔烏羅戈洞穴的路線圖釘，避免瞎猜</b>，只在這裡文字記錄這個地圖標籤線索。</li>' +
+          '<li>地理：<b>西接菲拉斯</b>（已在菲拉斯頁確認是陸路，與Thalanaar/Camp Mojache交界處對應）；<b>北接貧瘠之地</b>（陸路，經大升降機）；<b>南接塔納利斯(Tanaris)</b>，<b>2026-12-23塔納利斯頁建好後確認更明確的路線描述：沿路南下會直接走進加基森城門</b>，是真正的陸路通道，不是只能飛行，方向已從原本「東南」修正為「南」，對應圖釘「tn-route-tanaris」已同步更新座標。另外下載到的地圖圖面西南角有看到「UN\'GORO CRATER」這個地名標示在圖面邊緣，但沒有查到任何實際路線描述，<b>這次沒有畫出千針石林↔烏羅戈洞穴的路線圖釘，避免瞎猜</b>，只在這裡文字記錄這個地圖標籤線索。</li>' +
           '<li>這次主要靠WebSearch摘要查資料，沒有讀到完整原始頁面，所以沒有觀察到prompt injection的狀況，但這不代表頁面乾淨，只是沒有機會讀到，提醒之後如果用web-fetch重新查這頁要留意。</li>' +
           '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
         '</ul>',
@@ -1152,8 +1152,50 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
           caution:'座標是跨兩個地圖來源交叉比對出的概略位置，不是遊戲內實測座標，去之前務必先用小地圖確認。依使用者指示這次沒有深入查詢站內部落方NPC清單。'},
         {id:'tn-greatlift', name:'大升降機（The Great Lift，譯名未查證）', role:'區域出入口：千針石林→貧瘠之地，部落方從貧瘠之地陶拉祖營地南下會先到這裡再搭電梯下降進入千針石林', cat:'route', district:'地圖北側', coords:[29,22], source:'guildorder.com地圖圖面標籤位置（概略估計，查無精確座標數字）',
           caution:'座標是依地圖圖面上的文字標籤位置概略估計的，不是任何站台給的實際數字，去之前務必先用小地圖確認。'},
-        {id:'tn-route-tanaris', name:'往塔納利斯（東南，可步行或部落方搭飛行到加基森）', role:'區域出入口：千針石林→塔納利斯，查到的資料顯示有陸路可通（不是只能飛行），部落方也可直接飛到加基森', cat:'route', district:'地圖東南側', coords:[85,62], source:'warcraft.wiki.gg/wiki/Thousand_Needles_(Classic)（WebSearch摘要，無精確交界座標數字）',
-          caution:'座標是依「東南方向」這個方向描述概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認方向。'},
+        {id:'tn-route-tanaris', name:'往塔納利斯（南，沿大升降機西側道路南下，直達加基森）', role:'區域出入口：千針石林→塔納利斯，對應塔納利斯頁「ta-route-thousandneedles」圖釘。2026-12-23補充：查到更明確的路線描述——沿路南下直接走進加基森城門（"follow the road south...arrive straight ahead into the town of Gadgetzan"），不是純粹東南方向猜測，已修正方向跟座標。', cat:'route', district:'地圖南側', coords:[52,97], source:'warcraft.wiki.gg/wiki/Thousand_Needles_(Classic)、Alliance leveling guide跨站交叉比對（描述路線但無精確座標數字）',
+          caution:'座標是依路線描述（沿路南下、直達加基森）概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認。'},
+      ],
+    },
+    tanaris: {
+      label:'塔納利斯',
+      mapImg:'tanaris-map.webp',
+      credit:'地圖來源：guildorder.com（WoW Forever）',
+      callout:
+        '<b>資料可靠度說明：</b>區域名稱「塔納利斯」透過wowhead.com/classic/tw/zone=440/塔納利斯這個官方繁中zone頁面確認（網址本身帶中文名），信心度高。' +
+        '<ul>' +
+          '<li>🎯<b>底圖核對</b>：guildorder.com自家網址是 guildorder.com/games/wow_classic/maps/forever/tanaris-1446，加上下載後圖面地標文字核對（ZUL\'FARRAK／STEAMWHEEDLE PORT／GADGETZAN／ABYSSAL SANDS／CAVERNS OF TIME／THE GREAT SEA，西側邊界還標了UN\'GORO CRATER、南側標了ULDUM當方向參考），雙重確認無誤，1002×668。</li>' +
+          '<li><b>加基森(Gadgetzan)是中立城鎮，聯盟/部落雙方共用</b>——跟鑄魔谷的Thorium Point是同一種處理方式。地面哥布林城鎮座標(51,28)來自warcraft.wiki.gg官方資料「Northern Tanaris[51, 28]」，信心度較高；城內個別NPC座標目前沒有查到任何站台給精確數字，下面列的都是依城鎮中心位置手動做小幅偏移方便圖釘分開顯示，不是實測座標，去之前務必先用小地圖確認。旅店老闆Innkeeper Fizzgrimble（The Road Warrior旅店）、銀行員Gimblethorn／Qizzik、拍賣員Auctioneer Beardo（查到的描述是「從南側入口進去，地下室建築，在Marin Noggenfogger旁邊」）、馬廄管理員Laziphus都有查到姓名但無座標。</li>' +
+          '<li><b>飛行點：聯盟方是Bera Stonehammer（Gryphon Master），部落方另有Bulkrek Ragefist（Wind Rider Master）</b>，依本專案方針部落方只記錄存在、不深入查證座標。飛行點本身座標查到一份WoW Forever專屬資料（metabot.gg）給(51.6,25.5)，但沒有明講對應哪個NPC姓名，這裡先用這個數字代表飛行點位置，信心度中等。</li>' +
+          '<li><b>工程學職業訓練師Buzzek Bracketswing</b>，座標(52.2,27.6)來自第三方職業訓練師座標表格，信心度較高；另外查到哥布林工程學專精訓練師Nixx Sprocketspring跟採礦訓練師Pikkle，這裡沒有另外畫圖釘，只在這裡文字記錄。<b>本專案目前沒有「工程學／採礦」這個獨立分類，沿用之前羽月要塞煉金術訓練師的workaround——借用裁縫(tailoring)顏色代表職業訓練師</b>，之後若要加專屬顏色再調整。加基森本身<b>沒有查到任何術士/法師/德魯伊/盜賊/戰士/聖騎士這類主流職業訓練師</b>，符合預期——這裡本來就是哥布林貿易城鎮，不是種族首都，主流職業訓練設施不會在這裡，不是漏查。</li>' +
+          '<li><b>祖爾法拉克(Zul\'Farrak，譯名引用metaforge.app繁中任務資料庫地區篩選清單的用字，無法找到專屬zone頁面雙重確認，信心度中等)</b>地下城入口，位於地圖西北角，兩份經典版攻略座標分別給(39,20)與(39,18)，相差2，這裡取中間值(39,19)，等級44-54，符合之前跟使用者討論裝備/練功路線時提到的範圍。</li>' +
+          '<li><b>Steamwheedle Port（譯名未查證，保留英文）</b>：地圖東北角海岸的哥布林小港口，<b>這次確認這個版本的地圖上這個聚落確實存在</b>（不像濕地的Marshtide Watch、詛咒之地的Surwich那樣是浩劫版才新增、被這次誠實排除的案例）——查到的資料顯示Steamwheedle Port在浩劫版才被海水淹沒摧毀，代表WoW Forever這個走舊版(1.x)地形的版本理論上應該還保留著，這次下載的地圖圖面上也確實看得到「STEAMWHEEDLE PORT」這個地標文字，兩者互相印證。查到任務NPC Yeh\'kinya（巨魔，「莫沙魯的預言」任務鏈起點，後續任務鏈一路通到祖爾格拉布，這裡只記錄起點，不深入後續外城任務）跟雜貨商人Jabbey，座標都查無精確數字，依地圖圖面標籤位置概略估計。</li>' +
+          '<li>🔍<b>時光之穴(Caverns of Time，譯名引用自暴雪官方zh-tw新聞網站同名爐石戰記資料片的用字，雖然不是直接的WoW頁面，但確認是同一個官方繁中在地化團隊的固定譯法，信心度中等偏高)</b>：地圖東側海岸邊的地標，圖面上有看到對應圖示跟文字。<b>重要：這次查證確認「時光之穴」本身可進入的地下城（如黑暗深淵／古希爾斯布萊德丘陵）是當年的燃燒的遠征(TBC)資料片才加入的內容，經典版(Classic/1.x)原版並不能真正走進去**，只是一個劇情地標。這次沒有查到WoW Forever這個版本是否額外開放了這塊內容，先當作純劇情地標處理，不當作可用的副本入口**，跟詛咒之地頁「黑暗之門先當純劇情地標」是同一個處理原則。</li>' +
+          '<li>🔍<b>密道/彩蛋：查到一個流傳已久但從未正式證實的都市傳說——「沉沒的地精村莊」</b>，據稱在塔納利斯東南方外海、超出常規游泳範圍（疲勞線）的海底，是艾澤拉斯最古老的未解之謎之一，從原版經典時期就有玩家討論，但<b>沒有任何管道證實這是真的可互動地點還是純粹背景美術、也完全沒有查到確切座標</b>，這裡只用一個概略方向性的點位標示大致方位，信心度非常低，純粹記錄這個都市傳說讓你知道，不是確認存在的密道。沒有查到這個版本（WoW Forever）額外新增的密道，跟悲傷沼澤/詛咒之地那幾頁不一樣，這次沒有找到比較「實在」的密道資料。</li>' +
+          '<li>地理：<b>北接千針石林</b>（查到的資料明確描述「沿路南下直達加基森城門」，是真正的陸路，不是只能飛行，這次已回頭修正千針石林頁對應的路線圖釘跟方向描述）；地圖西側邊界標示「UN\'GORO CRATER」、南側標示「ULDUM」當方向參考，但這兩個區域都還沒建頁，這裡只記錄地理方向文字，沒有瞎畫路線圖釘。</li>' +
+          '<li>這次主要讀到的是官方wiki（warcraft.wiki.gg）、WoW Forever專屬站台（rankedboost.com、metabot.gg）跟metaforge.app繁中資料庫，沒有遇到prompt injection的狀況。</li>' +
+          '<li>找不到人或座標對不上的話，直接截圖告訴我，我再重新查。</li>' +
+        '</ul>',
+      npcs: [
+        {id:'ta-gadgetzan', name:'加基森（Gadgetzan）', role:'中立城鎮：哥布林蒸氣鼴鼠商會(Steamwheedle Cartel)據點，聯盟/部落雙方共用，全區主要任務與交通中樞', cat:'poi', district:'地圖北側', coords:[51,28], source:'warcraft.wiki.gg官方資料「Northern Tanaris[51, 28]」'},
+        {id:'ta-gadgetzan-innkeeper', name:'Innkeeper Fizzgrimble', role:'旅店老闆：The Road Warrior旅店，可設定爐石', cat:'poi', district:'加基森', coords:[50.3,27.4], source:'warcraft.wiki.gg/wiki/Innkeeper_Fizzgrimble（確認人在此城鎮，未給座標）',
+          caution:'座標是以加基森城鎮中心(51,28)做小幅偏移估計的，不是實測座標，去之前務必先用小地圖確認。'},
+        {id:'ta-gadgetzan-bank', name:'加基森銀行（Gimblethorn／Qizzik）', role:'銀行：兩位銀行員姓名已查到，座標未查到', cat:'bank', district:'加基森', coords:[51.6,28.6], source:'warcraft.wiki.gg/wiki/Gadgetzan（確認有銀行設施與銀行員姓名，未給座標）',
+          caution:'座標是以加基森城鎮中心做小幅偏移估計的，不是實測座標。'},
+        {id:'ta-gadgetzan-auction', name:'Auctioneer Beardo', role:'拍賣場：查到的描述是「從南側入口進去，地下室建築，在Marin Noggenfogger旁邊」', cat:'bank', district:'加基森南側入口附近', coords:[50.6,29.1], source:'跨站攻略文字描述（無精確座標數字，依描述方位估計）'},
+        {id:'ta-gadgetzan-stable', name:'Stable Master Laziphus', role:'馬廄管理員：可租借坐騎', cat:'poi', district:'加基森', coords:[52.0,27.0], source:'warcraft.wiki.gg/wiki/Gadgetzan（確認人在此城鎮，未給座標）'},
+        {id:'ta-gadgetzan-flight', name:'飛行管理員：聯盟方Bera Stonehammer（Gryphon Master），部落方另有Bulkrek Ragefist（Wind Rider Master，依方針不深入）', role:'交通：中立城鎮飛行點，聯盟/部落雙方共用', cat:'transport', icon:'🦅', district:'加基森', coords:[51.6,25.5], source:'metabot.gg的WoW Forever專屬飛行點資料（未明講對應哪個NPC姓名，座標信心度中等）'},
+        {id:'ta-gadgetzan-engineer', name:'Buzzek Bracketswing', role:'工程學職業訓練師（本專案沒有獨立的工程學分類，借用裁縫顏色代表職業訓練師，是視覺workaround不是真的裁縫）', cat:'tailoring', district:'加基森', coords:[52.2,27.6], source:'wow-professions.com職業訓練師座標表格（跨站比對）',
+          caution:'這個分類顏色是借用裁縫(tailoring)代表「職業訓練師」的workaround，不是真的裁縫訓練師，另外還查到哥布林工程學專精訓練師Nixx Sprocketspring跟採礦訓練師Pikkle，這裡沒有另外畫圖釘，只文字記錄。'},
+        {id:'ta-zulfarrak', name:"祖爾法拉克（Zul'Farrak）", role:'副本入口：建議等級44-54，兩份經典版攻略座標有2點落差(39,20 vs 39,18)，這裡取中間值', cat:'poi', icon:'⛏️', district:'地圖西北角', coords:[39,19], source:'warcrafttavern.com、icy-veins.com跨站交叉比對（經典版資料，座標略有出入）'},
+        {id:'ta-steamwheedleport', name:'Steamwheedle Port（譯名未查證，保留英文）', role:'哥布林小港口：確認這個版本的地圖上這個聚落仍然存在（浩劫版才被淹沒摧毀，WoW Forever走舊版地形應該保留），與加基森有道路相連', cat:'poi', district:'地圖東北角海岸', coords:[64,16], source:'guildorder.com地圖圖面「STEAMWHEEDLE PORT」文字標籤（圖面本身確認存在）＋warcraft.wiki.gg文字描述'},
+        {id:'ta-steamwheedle-yehkinya', name:"Yeh'kinya", role:"任務NPC：巨魔，「莫沙魯的預言」任務鏈起點(需40級)，後續任務鏈一路通到祖爾格拉布，這裡只記錄起點，依方針不深入後續", cat:'poi', district:'Steamwheedle Port', coords:[64.3,16.4], source:'warcraft.wiki.gg/wiki/Yeh%27kinya（確認人在此港口，未給座標）'},
+        {id:'ta-steamwheedle-jabbey', name:'Jabbey', role:'雜貨商人', cat:'poi', district:'Steamwheedle Port', coords:[63.7,15.7], source:'warcraft.wiki.gg/wiki/Jabbey（確認人在此港口，未給座標）'},
+        {id:'ta-cavernsoftime', name:'時光之穴（Caverns of Time）', role:'地標：劇情地標，⚠️這次查證確認裡面的黑暗深淵／古希爾斯布萊德丘陵等地下城是後來燃燒的遠征(TBC)資料片才加入的內容，經典版原版不能真正走進去，沒有查到WoW Forever是否額外開放，先當純劇情地標處理，不是可用的副本入口', cat:'poi', district:'地圖東側海岸', coords:[64,48], source:'guildorder.com地圖圖面文字標籤位置目測估計＋warcraft.wiki.gg/wiki/Caverns_of_Time（地理描述）',
+          caution:'座標是從這張地圖的圖面文字標籤位置目測估計的，不是任何第三方站台給的精確數字。'},
+        {id:'ta-secret-sunkenvillage', name:'傳說中的「沉沒的地精村莊」（未證實）', role:'🔍都市傳說：據稱在塔納利斯東南方外海、超出疲勞線的海底，艾澤拉斯最古老的未解之謎之一，從原版經典時期就有玩家討論，但沒有任何管道證實是真的可互動地點還是純粹背景美術，也沒有查到WoW Forever是否有額外新增的密道內容', cat:'poi', icon:'🔍', district:'地圖東南方外海', coords:[90,78], source:'gamespot.com「22 World of Warcraft Easter Eggs and Secrets」（泛經典版流傳的都市傳說，非WoW Forever專屬資料，也無確切座標）',
+          caution:'信心度非常低——這只是一個長年流傳、從未正式證實的都市傳說，座標純粹是方向性的概略位置，不是確認存在的密道，列出來純粹讓你知道這個傳說，不代表真的能找到或互動。'},
+        {id:'ta-route-thousandneedles', name:'往千針石林（北，沿路北上）', role:'區域出入口：塔納利斯→千針石林，對應千針石林頁「tn-route-tanaris」圖釘，查到的資料描述是「沿路南下直達加基森城門」，代表這條是真正的陸路通道，不是只能飛行', cat:'route', district:'地圖北側邊緣', coords:[52,3], source:'warcraft.wiki.gg/wiki/Thousand_Needles_(Classic)、Alliance leveling guide跨站交叉比對（描述路線但無精確座標數字）',
+          caution:'座標是依路線描述（沿路北上、加基森正北方）概略估計的，不是任何來源給的實際數字，去之前務必先用小地圖確認。'},
       ],
     },
     swampofsorrows: {
@@ -1225,7 +1267,7 @@ footer{font-size:12px; color:var(--ink-soft); text-align:center; padding-top:6px
       ],
     },
   };
-  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','searinggorge','burningsteppes','swampofsorrows','blastedlands'];
+  const ZONE_ORDER = ['elwynn','westfall','redridge','duskwood','dunmorogh','teldrassil','darkshore','lochmodan','wetlands','ashenvale','stonetalon','desolace','badlands','feralas','thousandneedles','tanaris','searinggorge','burningsteppes','swampofsorrows','blastedlands'];
   const ZONE_TODO = [];
 
   const groupTabs = document.getElementById('groupTabs');
